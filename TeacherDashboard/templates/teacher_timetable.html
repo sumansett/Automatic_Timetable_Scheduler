@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}My Timetable{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 p-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-8 mb-8 text-white">
+            <h1 class="text-4xl font-bold">My Timetable</h1>
+            <p class="mt-2 text-indigo-100">
+                View your complete teaching schedule.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+            <div class="p-6 border-b">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    Teaching Schedule
+                </h2>
+            </div>
+
+<div class="overflow-x-auto ">
+
+    <table class="min-w-full bg-white">
+
+        <thead>
+
+            <tr class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white uppercase text-sm tracking-wider">
+
+                <th class="px-6 py-4 text-left">
+                    Day
+                </th>
+
+                <th class="px-6 py-4 text-center">
+                    Start Time
+                </th>
+
+                <th class="px-6 py-4 text-center">
+                    End Time
+                </th>
+
+                <th class="px-6 py-4 text-center">
+                    Subject
+                </th>
+                <th class="px-6 py-4 text-center">
+                    Subject Type
+                </th>
+                <th class="px-6 py-4 text-center">
+                    Semester
+                </th>
+
+                <th class="px-6 py-4 text-center">
+                    Section
+                </th>
+                <th class ="px-6 py-4 text-center">
+                    Building
+                </th>
+                <th class ="px-6 py-4 text-center">
+                    Room
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody class="divide-y divide-gray-200">
+
+            {% for tt in timetables %}
+
+            <tr class="hover:bg-indigo-50 transition duration-200">
+
+                <td class="px-6 py-4 font-semibold text-indigo-700 text-left" >
+                    {{ tt.time_slot.day }}
+                </td>
+
+                <td class="px-6 py-4 text-gray-700 text-center">
+    {{ tt.time_slot.start_time|time:"h:i A" }}
+</td>
+
+<td class="px-6 py-4 text-gray-700 text-center">
+    {{ tt.time_slot.end_time|time:"h:i A" }}
+</td>
+
+               <td class="px-6 py-4 text-center">
+
+    <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold inline-block">
+    {{ tt.subject.subject_name }}
+
+    {% if tt.subject.subject_code %}
+        <br>
+        <span class="text-xs text-indigo-500">
+            {{ tt.subject.subject_code }}
+        </span>
+    {% endif %}
+</span>
+</td>
+                
+                <td class="px-6 py-4 text-center">
+
+                   <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">
+    {{ tt.subject.subject_type|title }}
+</span>
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
+                        Sem-{{ tt.section.semester }}
+                    </span>
+
+                </td>
+
+                <td class="px-6 py-4 font-medium text-gray-800 text-center">
+                    {{ tt.section.section_name }}
+                </td>
+                                <td class="px-6 py-4 text-center">
+
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                       {{ tt.room.building.building_name}} - {{tt.room.building.building_number}}
+                    </span>
+
+                </td>
+                <td class="px-6 py-4 text-center">
+
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                        {{ tt.room.room_number }}
+                    </span>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7" class="text-center py-12">
+
+                    <div class="flex flex-col items-center">
+
+                        
+
+                        <p class="text-lg font-semibold text-gray-500">
+                            No Timetable Assigned
+                        </p>
+
+                        <p class="text-sm text-gray-400 mt-1">
+                            Your teaching schedule will appear here.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

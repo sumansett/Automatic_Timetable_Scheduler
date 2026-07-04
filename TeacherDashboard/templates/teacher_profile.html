@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Profile{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-xl p-8 text-white mb-8">
+
+            <h1 class="text-4xl font-bold">
+                My Profile
+            </h1>
+
+            <p class="mt-2 text-indigo-100">
+                View your academic and professional information.
+            </p>
+
+        </div>
+
+        <!-- Main Profile Card -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+            <div class="p-8">
+
+                <div class="flex flex-col lg:flex-row items-center gap-8">
+
+                    <!-- Profile Image -->
+                    <div>
+
+                        {% if teacher.profile_picture %}
+                            <img
+                                src="{{ teacher.profile_picture.url }}"
+                                alt="Teacher Photo"
+                                class="w-44 h-44 rounded-full object-cover border-4 border-indigo-600 shadow-lg"
+                            >
+                        {% else %}
+                            <img
+                                src="https://ui-avatars.com/api/?name={{ teacher.name }}&size=300"
+                                alt="Teacher Photo"
+                                class="w-44 h-44 rounded-full border-4 border-indigo-600 shadow-lg"
+                            >
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Details -->
+                    <div class="flex-1">
+
+                        <h2 class="text-3xl font-bold text-gray-800">
+                            {{ teacher.name }}
+                        </h2>
+
+                        <p class="text-gray-500 mt-2">
+                            Faculty Member
+                        </p>
+
+                        <div class="grid md:grid-cols-2 gap-5 mt-8">
+
+                            <div class="bg-gray-50 p-4 rounded-xl">
+                                <h4 class="text-sm text-gray-500">
+                                    Teacher ID
+                                </h4>
+
+                                <p class="font-semibold text-lg text-gray-800">
+                                    {{ teacher.id }}
+                                </p>
+                            </div>
+
+                            <div class="bg-gray-50 p-4 rounded-xl">
+                                <h4 class="text-sm text-gray-500">
+                                    Department
+                                </h4>
+
+                                <p class="font-semibold text-lg text-gray-800">
+                                    {{ teacher.department }}
+                                </p>
+                            </div>
+
+                         <div class="bg-gray-50 p-4 rounded-xl">
+    <h4 class="text-sm text-gray-500">
+        Subjects
+    </h4>
+
+    <p class="font-semibold text-lg text-gray-800">
+    {% for sub in teacher.subjects.all %}
+        {{ sub.subject_name|title }}-Sem{{ sub.semester }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        No subjects assigned
+    {% endfor %}
+</p>
+</div>
+
+                            <div class="bg-gray-50 p-4 rounded-xl">
+                                <h4 class="text-sm text-gray-500">
+                                    Username
+                                </h4>
+
+                                <p class="font-semibold text-lg text-gray-800">
+                                    {{ teacher.user.username }}
+                                </p>
+                            </div>
+
+                          <div class="bg-gray-50 p-4 rounded-xl">
+    <h4 class="text-sm text-gray-500">
+        Maximum Hours / Week
+    </h4>
+
+    <p class="font-semibold text-lg text-gray-800">
+        {{ teacher.max_weekly_hours }}
+    </p>
+</div>
+
+<div class="bg-gray-50 p-4 rounded-xl">
+    <h4 class="text-sm text-gray-500">
+        Allotted Hours / Week
+    </h4>
+
+    <p class="font-semibold text-lg text-gray-800">
+        {{ teacher.allotted_weekly_hours }}
+    </p>
+</div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex flex-wrap gap-4 mt-8">
+
+                            <a href="{% url 'password_reset' %}"
+                               class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg">
+
+                                Reset Password
+
+                            </a>
+
+                            <a href="{% url 'teacher_dashboard' %}"
+                               class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg">
+
+                                Back to Dashboard
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Information Cards -->
+    
+
+    </div>
+
+</div>
+
+{% endblock %}
+

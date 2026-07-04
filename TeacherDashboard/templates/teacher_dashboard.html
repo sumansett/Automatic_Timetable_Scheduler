@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-slate-100 py-10 px-4">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+
+        <div class="bg-white shadow-xl rounded-2xl p-6 mb-8 border-l-8 border-indigo-700 flex flex-col md:flex-row md:items-center md:justify-between">
+
+            <div>
+
+                <h1 class="text-3xl font-bold text-slate-800">
+                    Teacher Dashboard
+                </h1>
+
+                <p class="text-slate-500 mt-2">
+                    Welcome, {{ teacher.name }}
+                </p>
+
+            </div>
+
+            <div class="mt-4 md:mt-0">
+
+                <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">
+                    Department: {{ request.user.department }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Summary Cards -->
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+    <!-- Timetable -->
+
+    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+
+        <div>
+    <h3 class="text-xl font-semibold text-slate-800 mb-3">
+        View Timetable
+    </h3>
+
+    <p class="text-slate-500 text-sm mb-4">
+        Check your teaching schedule.
+    </p>
+</div>
+
+<a href="{% url 'teacher_timetable' %}"
+   class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+
+    Open
+
+</a>
+</div>
+    <!-- Subjects -->
+
+    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+
+        <div>
+            <h3 class="text-xl font-semibold text-slate-800 mb-3">
+                My Subjects
+            </h3>
+
+            <p class="text-slate-500 text-sm mb-4">
+                View assigned subjects.
+            </p>
+        </div>
+
+        <a href="{% url 'view_subjects' %}"
+           class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+
+            Open
+
+        </a>
+
+    </div>
+
+    <!-- Settings -->
+
+    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+
+        <div>
+            <h3 class="text-xl font-semibold text-slate-800 mb-3">
+                Profile Settings
+            </h3>
+
+            <p class="text-slate-500 text-sm mb-4">
+                Manage account settings.
+            </p>
+        </div>
+
+        <a href="{% url 'teacher_profile' %}"
+           class="inline-block text-center bg-slate-700 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition">
+
+            Open
+
+        </a>
+
+    </div>
+
+</div>
+        <!-- Today's Schedule -->
+
+        <div class="bg-white shadow-xl rounded-2xl p-6 border-t-4 border-slate-700">
+
+            <h2 class="text-2xl font-semibold text-slate-800 mb-4">
+                Today's Schedule
+            </h2>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full border border-slate-200">
+
+                    <thead class="bg-slate-800 text-white">
+
+                        <tr>
+
+                            <th class="px-4 py-3 text-center">
+                                Day
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                Start Time
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                End Time
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                Subject
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                Semester
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                Section
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                                 Building
+                            </th>
+
+                            <th class="px-4 py-3 text-center">
+                               Room
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for tt in timetables %}
+
+                        <tr class="border-b hover:bg-slate-50 text-center">
+
+                            <td class="px-4 py-3">
+                                {{ tt.time_slot.day }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                                {{ tt.time_slot.start_time|time:"h:i A" }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                               {{ tt.time_slot.end_time|time:"h:i A" }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                                {{ tt.subject.subject_name }}-{{ tt.subject.subject_type |title }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                                {{ tt.section.semester }}
+                            </td>
+
+                            <td class="px-4 py-3">
+                                {{ tt.section.section_name }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{tt.room.building.building_name}}-{{ tt.room.building.building_number }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ tt.room.room_number }}
+                            </td>
+
+                    
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8" class="text-center py-6 text-slate-500">
+
+                                No classes scheduled today.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

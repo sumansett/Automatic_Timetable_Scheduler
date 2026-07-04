@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}TTG | Home{% endblock %}
+{% block content %}
+    <section id="home" class="relative overflow-hidden bg-gradient-to-r from-indigo-700 via-blue-700 to-cyan-600 text-white mt-5">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+            <div class="grid lg:grid-cols-2 gap-50 items-center">
+                
+                <div>
+                    <p class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-medium mb-5">
+                        Smart Academic Scheduling System
+                    </p>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Generate Timetables
+                        <span class="text-yellow-300">Faster, Smarter, Better</span>
+                    </h1>
+
+                    <p class="mt-6 text-lg text-blue-100 leading-relaxed max-w-xl">
+                        Time Table Scheduler helps colleges and departments automatically create
+                        organized class routines for teachers, students, HODs, and admins without clashes.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="{% url 'account' %}" class="bg-white text-indigo-700 px-6 py-3 rounded-xl font-semibold shadow-lg hover:bg-gray-100 transition">
+                            Get Started
+                        </a>
+                        <a href="{% url 'about' %}" class="border border-white px-6 py-3 rounded-xl font-semibold hover:bg-white hover:text-indigo-700 transition">
+                            Learn More
+                        </a>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4">
+                            <h3 class="text-2xl font-bold">4+</h3>
+                            <p class="text-sm text-blue-100">User Roles</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4">
+                            <h3 class="text-2xl font-bold">100%</h3>
+                            <p class="text-sm text-blue-100">Organized Scheduling</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4">
+                            <h3 class="text-2xl font-bold">24/7</h3>
+                            <p class="text-sm text-blue-100">Easy Access</p>
+                        </div>
+                    </div>
+                </div> 
+
+                <div class="relative">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border border-white/20">
+                        <img src="{% static 'images/home_scheduler.png' %}" alt="Scheduler" class="w-full  rounded-2xl max-w-md mx-auto drop-shadow-2xl">
+                    </div>
+
+                    <div class="absolute -top-6 -left-4 bg-yellow-300 text-indigo-900 px-5 py-3 rounded-2xl shadow-xl font-semibold">
+                        Auto Routine
+                    </div>
+
+                    <div class="absolute -bottom-6 -right-4 bg-white text-indigo-700 px-5 py-3 rounded-2xl shadow-xl font-semibold">
+                        No Time Clash
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Why Use Time Table Scheduler?</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    Our platform makes timetable creation easy, fast, and conflict-free for academic institutions.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3">Fast Generation</h3>
+                    <p class="text-gray-600">Create class routines quickly without manual arrangement.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">🏫</div>
+                    <h3 class="text-xl font-semibold mb-3">Room Management</h3>
+                    <p class="text-gray-600">Avoid room clashes across departments and sections.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">👨‍🏫</div>
+                    <h3 class="text-xl font-semibold mb-3">Teacher Handling</h3>
+                    <p class="text-gray-600">Assign subjects and periods according to teacher availability.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl shadow-sm hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-semibold mb-3">Role Based Access</h3>
+                    <p class="text-gray-600">Separate access for admin, HOD, teacher, and student.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">How It Works</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-lg mb-4">1</div>
+                    <h3 class="text-xl font-semibold mb-3">Add Data</h3>
+                    <p class="text-gray-600">Upload teachers, students, rooms, subjects, and department information.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-lg mb-4">2</div>
+                    <h3 class="text-xl font-semibold mb-3">Apply Constraints</h3>
+                    <p class="text-gray-600">Set maximum classes, lunch break, lab periods, and teacher limits.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-md">
+                    <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-lg mb-4">3</div>
+                    <h3 class="text-xl font-semibold mb-3">Generate Routine</h3>
+                    <p class="text-gray-600">System creates an optimized timetable automatically for all roles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

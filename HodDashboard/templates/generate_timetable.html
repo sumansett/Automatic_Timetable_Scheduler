@@ -1,0 +1,587 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'hod_sidebar.html' %}
+
+<div class="min-h-screen bg-slate-100 py-10 px-4">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-10 text-white mb-8">
+
+            <h1 class="text-5xl font-bold mb-3">
+                Generate Timetable
+            </h1>
+
+            <p class="text-lg text-indigo-100">
+                Select Year, Semester and Section to check basic resources or generate timetable.
+            </p>
+
+        </div>
+
+        
+        <!-- Form Card -->
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="grid md:grid-cols-2 gap-6">
+
+                    <!-- Year -->
+                    <div>
+
+                        <label class="block text-lg font-semibold text-gray-700 mb-2">
+                            Select Year
+                        </label>
+
+                        <select
+                            name="year"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
+                        >
+
+                            <option value="">
+                                Choose Year
+                            </option>
+
+                            <option value="1" {% if selected_year == "1" %}selected{% endif %}>
+                                1st Year
+                            </option>
+
+                            <option value="2" {% if selected_year == "2" %}selected{% endif %}>
+                                2nd Year
+                            </option>
+
+                            <option value="3" {% if selected_year == "3" %}selected{% endif %}>
+                                3rd Year
+                            </option>
+
+                            <option value="4" {% if selected_year == "4" %}selected{% endif %}>
+                                4th Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Semester -->
+                    <div>
+
+                        <label class="block text-lg font-semibold text-gray-700 mb-2">
+                            Select Semester
+                        </label>
+
+                        <select
+                            name="semester"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
+                        >
+
+                            <option value="">
+                                Choose Semester
+                            </option>
+
+                            {% for i in "12345678" %}
+
+                                <option value="{{ i }}" {% if selected_semester == i %}selected{% endif %}>
+                                    Semester {{ i }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Load Sections Button -->
+                <div class="mt-6">
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="load"
+                        formnovalidate
+                        class="bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white py-4 rounded-xl font-bold text-lg w-full"
+                    >
+                        Load Sections
+                    </button>
+
+                </div>
+
+                <!-- Section -->
+                <div class="mt-8">
+
+                    <label class="block text-lg font-semibold text-gray-700 mb-2">
+                        Select Section
+                    </label>
+
+                    <select
+                        name="section"
+                        required
+                        class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
+                    >
+
+                        <option value="">
+                            Choose Section
+                        </option>
+
+                        {% for section in sections %}
+
+                            <option
+                                value="{{ section.id }}"
+                                {% if selected_section == section.id|stringformat:"s" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Section {{ section.section_name }}
+                            </option>
+
+                        {% empty %}
+
+                            <option disabled>
+                                No Sections Found
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        First select Year and Semester, then click Load Sections.
+                    </p>
+
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid md:grid-cols-2 gap-4 mt-8">
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="check"
+                        class="bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg"
+                    >
+                        Check Resources
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="generate"
+                        class="bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white py-4 rounded-xl font-bold text-lg"
+                    >
+                        Generate Timetable
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Generation Error Details -->
+        {% if generation_error %}
+
+            <div class="bg-red-50 border border-red-200 rounded-3xl shadow-xl p-8 mt-8">
+
+                <h2 class="text-3xl font-bold text-red-700 mb-4">
+                    Timetable Generation Failed
+                </h2>
+
+                {% if generation_error.problem %}
+
+                    <p class="text-red-700 font-semibold mb-4">
+                        {{ generation_error.problem }}
+                    </p>
+
+                {% else %}
+
+                    <p class="text-red-700 font-semibold mb-4">
+                        {{ generation_error.message }}
+                    </p>
+
+                {% endif %}
+
+                {% if generation_error.possible_reasons %}
+
+                    <div class="bg-white rounded-2xl p-5 border mb-5">
+
+                        <h3 class="font-bold text-red-700 mb-3">
+                            Possible Reasons
+                        </h3>
+
+                        <ul class="list-disc ml-5 text-gray-700">
+
+                            {% for reason in generation_error.possible_reasons %}
+
+                                <li class="mb-2">
+                                    {{ reason }}
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                {% endif %}
+
+                {% if generation_error.solutions %}
+
+                    <div class="bg-white rounded-2xl p-5 border">
+
+                        <h3 class="font-bold text-blue-700 mb-3">
+                            Solutions
+                        </h3>
+
+                        <ol class="list-decimal ml-5 text-gray-700">
+
+                            {% for solution in generation_error.solutions %}
+
+                                <li class="mb-2">
+                                    {{ solution }}
+                                </li>
+
+                            {% endfor %}
+
+                        </ol>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Resource Information -->
+        {% if resource_data %}
+
+            <div class="bg-white rounded-3xl shadow-xl p-8 mt-8">
+
+                <!-- Resource Header -->
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
+
+                    <div>
+
+                        <h2 class="text-3xl font-bold text-indigo-700">
+                            Resource Check Result
+                        </h2>
+
+                        <p class="text-gray-500 mt-2">
+                            This fast check shows missing teachers, rooms, students, and lab-hour problems.
+                        </p>
+
+                    </div>
+
+                    {% if resource_data.ok %}
+
+                        <div class="bg-green-100 text-green-700 px-6 py-3 rounded-full font-bold border border-green-300">
+                            READY TO GENERATE
+                        </div>
+
+                    {% else %}
+
+                        <div class="bg-red-100 text-red-700 px-6 py-3 rounded-full font-bold border border-red-300">
+                            ACTION REQUIRED
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid md:grid-cols-5 gap-4 mb-8">
+
+                    <div class="bg-indigo-50 p-5 rounded-2xl">
+
+                        <p class="text-sm text-gray-500">
+                            Section
+                        </p>
+
+                        <p class="font-bold text-indigo-700 mt-1">
+                            {{ resource_data.section }}
+                        </p>
+
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl">
+
+                        <p class="text-sm text-gray-500">
+                            Students
+                        </p>
+
+                        <p class="text-2xl font-bold text-indigo-700 mt-1">
+                            {{ resource_data.student_count }}
+                        </p>
+
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl">
+
+                        <p class="text-sm text-gray-500">
+                            Allocated Weekly Hours
+                        </p>
+
+                        <p class="text-2xl font-bold text-green-700 mt-1">
+                            {{ resource_data.total_weekly_hours }}
+                        </p>
+
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl">
+
+                        <p class="text-sm text-gray-500">
+                            Max Weekly Hours
+                        </p>
+
+                        <p class="text-2xl font-bold text-orange-700 mt-1">
+                            {{ resource_data.max_weekly_hours }}
+                        </p>
+
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl">
+
+                        <p class="text-sm text-gray-500">
+                            Working Days
+                        </p>
+
+                        <p class="text-2xl font-bold text-purple-700 mt-1">
+                            {{ resource_data.working_days|default:"5" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Final Status Message -->
+                {% if resource_data.ok %}
+
+                    <div class="bg-green-50 border border-green-200 text-green-700 p-5 rounded-2xl mb-8 font-semibold">
+                        {{ resource_data.final_message }}
+                    </div>
+
+                {% else %}
+
+                    <div class="bg-red-50 border border-red-200 text-red-700 p-5 rounded-2xl mb-8 font-semibold">
+                        {{ resource_data.final_message }}
+                    </div>
+
+                {% endif %}
+
+                <!-- Main Problems -->
+                {% if resource_data.problems %}
+
+                    <div class="bg-red-50 border border-red-200 rounded-2xl p-6 mb-8">
+
+                        <h3 class="text-xl font-bold text-red-700 mb-4">
+                            Main Problems
+                        </h3>
+
+                        <ul class="list-disc ml-6 text-red-700">
+
+                            {% for problem in resource_data.problems %}
+
+                                <li class="mb-2">
+                                    {{ problem }}
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Subject Wise Resource Cards -->
+                <div class="space-y-6">
+
+                    {% for row in resource_data.problem_resources %}
+
+                        <div class="rounded-3xl border p-6 bg-red-50 border-red-200">
+
+                            <!-- Subject Header -->
+                            <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-5">
+
+                                <div>
+
+                                    <h3 class="text-2xl font-bold text-gray-800">
+                                        {{ row.subject }}
+                                    </h3>
+
+                                    <p class="text-gray-600 mt-1">
+                                        Type: {{ row.subject_type|title }}
+                                        |
+                                        Weekly Hours: {{ row.weekly_hours }}
+                                    </p>
+
+                                </div>
+
+                                <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full font-bold text-center border border-red-300">
+                                    PROBLEM
+                                </span>
+
+                            </div>
+
+                            <!-- Teacher and Room Info -->
+                            <div class="grid md:grid-cols-2 gap-4 mb-5">
+
+                                <div class="bg-white rounded-2xl p-4 border">
+
+                                    <p class="text-sm text-gray-500">
+                                        Assigned Teachers
+                                    </p>
+
+                                    <p class="text-xl font-bold text-indigo-700">
+                                        {{ row.assigned_teachers }}
+                                    </p>
+
+                                    {% if row.teacher_names %}
+
+                                        <p class="text-sm text-gray-600 mt-2">
+                                            {{ row.teacher_names|join:", " }}
+                                        </p>
+
+                                    {% else %}
+
+                                        <p class="text-sm text-red-600 mt-2">
+                                            No teacher assigned
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="bg-white rounded-2xl p-4 border">
+
+                                    <p class="text-sm text-gray-500">
+                                        Available Rooms
+                                    </p>
+
+                                    <p class="text-xl font-bold text-indigo-700">
+                                        {{ row.available_rooms }}
+                                    </p>
+
+                                    {% if row.room_names %}
+
+                                        <p class="text-sm text-gray-600 mt-2">
+                                            {{ row.room_names|join:", " }}
+                                        </p>
+
+                                    {% else %}
+
+                                        <p class="text-sm text-red-600 mt-2">
+                                            No suitable room found
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <!-- Problem / Solution / Steps -->
+                            <div class="grid md:grid-cols-3 gap-4">
+
+                                <!-- Problem -->
+                                <div class="bg-white rounded-2xl p-5 border">
+
+                                    <h4 class="font-bold text-red-700 mb-3">
+                                        Problem
+                                    </h4>
+
+                                    <ul class="list-disc ml-5 text-gray-700">
+
+                                        {% for problem in row.problems %}
+
+                                            <li class="mb-2">
+                                                {{ problem }}
+                                            </li>
+
+                                        {% endfor %}
+
+                                    </ul>
+
+                                </div>
+
+                                <!-- Solution -->
+                                <div class="bg-white rounded-2xl p-5 border">
+
+                                    <h4 class="font-bold text-blue-700 mb-3">
+                                        Solution
+                                    </h4>
+
+                                    <ul class="list-disc ml-5 text-gray-700">
+
+                                        {% for solution in row.solutions %}
+
+                                            <li class="mb-2">
+                                                {{ solution }}
+                                            </li>
+
+                                        {% endfor %}
+
+                                    </ul>
+
+                                </div>
+
+                                <!-- Quick Fix Steps -->
+                                <div class="bg-white rounded-2xl p-5 border">
+
+                                    <h4 class="font-bold text-purple-700 mb-3">
+                                        Quick Fix Steps
+                                    </h4>
+
+                                    <ol class="list-decimal ml-5 text-gray-700">
+
+                                        {% for step in row.quick_fix_steps %}
+
+                                            <li class="mb-2">
+                                                {{ step }}
+                                            </li>
+
+                                        {% endfor %}
+
+                                    </ol>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="bg-green-50 border border-green-200 p-8 rounded-2xl text-center">
+
+                            <h3 class="text-2xl font-bold text-green-700">
+                                All resources are ready
+                            </h3>
+
+                            <p class="text-gray-600 mt-2">
+                                You can generate the timetable now.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

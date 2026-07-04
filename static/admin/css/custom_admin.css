@@ -1,0 +1,1514 @@
+/* =====================================================
+   ScheduleIQ Django Admin - Professional Clean Design
+   File path in project: static/admin/css/custom_admin.css
+===================================================== */
+
+root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --secondary: #9333ea;
+    --cyan: #0891b2;
+    --teal: #0f766e;
+    --green: #16a34a;
+    --yellow: #ca8a04;
+    --red: #dc2626;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e5e7eb;
+    --card: #ffffff;
+    --soft: #f8fafc;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(147, 51, 234, 0.16), transparent 30%),
+        linear-gradient(135deg, #eef2ff, #f8fafc, #ecfeff) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    color: var(--text) !important;
+}
+
+#container {
+    background: transparent !important;
+}
+
+a {
+    transition: all 0.2s ease !important;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+#header {
+    background:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.18), transparent 25%),
+        linear-gradient(90deg, #4f46e5 0%, #7e22ce 48%, #0891b2 100%) !important;
+    min-height: 96px !important;
+    padding: 22px 42px !important;
+    border-bottom: none !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    box-shadow:
+        0 18px 45px rgba(79, 70, 229, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.campusiq-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+}
+
+.campusiq-logo {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.12)) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 34px !important;
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.25),
+        inset 0 0 18px rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+#branding h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 34px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.3px !important;
+    line-height: 1.1 !important;
+}
+
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.22) !important;
+}
+
+.campusiq-brand p {
+    margin: 7px 0 0 !important;
+    color: #e0f2fe !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+#user-tools {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.4px !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#user-tools a {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    text-decoration: none !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+#user-tools a:hover {
+    color: #fef08a !important;
+    border-bottom-color: #fef08a !important;
+}
+
+/* =====================================================
+   BREADCRUMBS
+===================================================== */
+
+div.breadcrumbs {
+    background: rgba(255, 255, 255, 0.78) !important;
+    color: #4338ca !important;
+    padding: 14px 42px !important;
+    border-bottom: 1px solid #ddd6fe !important;
+    backdrop-filter: blur(12px);
+}
+
+div.breadcrumbs a {
+    color: #4f46e5 !important;
+    font-weight: 800 !important;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+#content {
+    width: calc(100% - 90px) !important;
+    max-width: 1360px !important;
+    margin: 42px auto !important;
+    padding: 0 !important;
+}
+
+#content-main {
+    width: 100% !important;
+    float: none !important;
+}
+
+#content h1 {
+    color: #312e81 !important;
+    font-size: 34px !important;
+    font-weight: 900 !important;
+    margin: 0 0 24px 0 !important;
+    letter-spacing: 0.2px !important;
+}
+
+/* =====================================================
+   FIX DASHBOARD WIDTH / CENTER DESIGN
+===================================================== */
+
+.dashboard #content {
+    width: calc(100% - 80px) !important;
+    max-width: 1180px !important;
+    margin: 40px auto !important;
+    padding: 0 !important;
+
+    display: block !important;
+}
+
+/* Main dashboard content */
+.dashboard #content-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 0 auto !important;
+}
+
+/* Recent actions should come below nicely */
+.dashboard #content-related {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin-top: 30px !important;
+}
+
+/* Main admin module card */
+.dashboard .module {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Fix large empty right space */
+.dashboard #content-main,
+.dashboard .app-auth,
+.dashboard .app-core,
+.dashboard .app-HodDashboard,
+.dashboard .app-StudentDashboard,
+.dashboard .app-TeacherDashboard {
+    width: 100% !important;
+}
+.dashboard #content > h1 {
+    grid-area: title !important;
+}
+
+.dashboard #content-main {
+    grid-area: main !important;
+}
+
+.dashboard #content-related {
+    grid-area: sidebar !important;
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* =====================================================
+   MODULE CARDS
+===================================================== */
+
+.module {
+    background: var(--card) !important;
+    border: none !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    margin-bottom: 26px !important;
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.12),
+        0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    color: white !important;
+    padding: 16px 22px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.module table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.module table th,
+.module table td {
+    padding: 15px 20px !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: 14px !important;
+    vertical-align: middle !important;
+}
+
+.module table tr:last-child th,
+.module table tr:last-child td {
+    border-bottom: none !important;
+}
+
+.module table tr:hover {
+    background: #eef2ff !important;
+}
+
+.module table th a,
+.module table td a {
+    font-weight: 900 !important;
+}
+
+/* =====================================================
+   LINKS AND ICON LINKS
+===================================================== */
+
+.addlink {
+    color: var(--green) !important;
+    font-weight: 900 !important;
+}
+
+.changelink {
+    color: var(--yellow) !important;
+    font-weight: 900 !important;
+}
+
+.deletelink {
+    color: var(--red) !important;
+    font-weight: 900 !important;
+}
+
+/* =====================================================
+   LEFT SIDEBAR
+===================================================== */
+
+#nav-sidebar {
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.16), transparent 35%),
+        linear-gradient(180deg, #f8fafc, #eef2ff) !important;
+    border-right: 1px solid #e5e7eb !important;
+    padding: 18px 14px !important;
+    box-shadow: 12px 0 35px rgba(15, 23, 42, 0.08) !important;
+}
+
+#nav-filter {
+    width: 100% !important;
+    height: 44px !important;
+    border-radius: 16px !important;
+    border: 2px solid #ddd6fe !important;
+    background: #ffffff !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+    margin-bottom: 18px !important;
+}
+
+#nav-filter:focus {
+    outline: none !important;
+    border-color: #7c3aed !important;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15) !important;
+}
+
+#nav-sidebar .module {
+    background: #ffffff !important;
+    border-radius: 26px !important;
+    margin-bottom: 22px !important;
+}
+
+#nav-sidebar .module h2,
+#nav-sidebar .module caption {
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.28), transparent 30%),
+        linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    color: #ffffff !important;
+    padding: 18px 24px !important;
+}
+
+#nav-sidebar .module table tr:hover {
+    background: linear-gradient(90deg, #eef2ff, #f5f3ff) !important;
+    transform: translateX(3px) !important;
+}
+
+#nav-sidebar .addlink {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background-image: none !important;
+}
+
+#nav-sidebar .addlink::before {
+    content: "+" !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #dcfce7 !important;
+    color: #16a34a !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+}
+
+#toggle-nav-sidebar {
+    background: linear-gradient(135deg, #4f46e5, #9333ea) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* =====================================================
+   RECENT ACTIONS
+===================================================== */
+
+#content-related {
+    background: transparent !important;
+    border-radius: 30px !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+#recent-actions-module {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-radius: 30px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.16),
+        0 8px 22px rgba(15, 23, 42, 0.08) !important;
+    backdrop-filter: blur(14px) !important;
+}
+
+#content-related .module {
+    margin: 0 !important;
+    border-radius: 30px !important;
+    box-shadow: none !important;
+}
+
+#recent-actions-module h2,
+#content-related h2 {
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.22), transparent 30%),
+        linear-gradient(90deg, #0f766e, #0891b2) !important;
+    color: #ffffff !important;
+    padding: 22px 28px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.7px !important;
+    text-transform: uppercase !important;
+}
+
+#recent-actions-module h3,
+#content-related h3 {
+    padding: 26px 28px 8px !important;
+    color: #334155 !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+}
+
+#recent-actions-module ul,
+#recent-actions-module .actionlist {
+    padding: 10px 28px 30px !important;
+    margin: 0 !important;
+}
+
+#recent-actions-module li {
+    list-style: none !important;
+    position: relative !important;
+    padding: 16px 16px 16px 46px !important;
+    margin-bottom: 12px !important;
+    border-radius: 18px !important;
+    border: 1px solid #e5e7eb !important;
+    background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+    transition: all 0.25s ease !important;
+}
+
+#recent-actions-module li:hover {
+    transform: translateY(-3px) !important;
+    background: linear-gradient(135deg, #eef2ff, #ffffff) !important;
+    box-shadow: 0 14px 28px rgba(79, 70, 229, 0.16) !important;
+}
+
+#recent-actions-module li::before {
+    position: absolute !important;
+    left: 16px !important;
+    top: 17px !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+#recent-actions-module li.addlink::before {
+    content: "+" !important;
+    background: #dcfce7 !important;
+    color: #16a34a !important;
+}
+
+#recent-actions-module li.changelink::before {
+    content: "✎" !important;
+    background: #fef3c7 !important;
+    color: #ca8a04 !important;
+}
+
+#recent-actions-module li.deletelink::before {
+    content: "×" !important;
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+#recent-actions-module li.addlink,
+#recent-actions-module li.changelink,
+#recent-actions-module li.deletelink {
+    background-image: none !important;
+}
+
+#recent-actions-module li a {
+    color: #2563eb !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    text-decoration: none !important;
+}
+
+/* =====================================================
+   CHANGE LIST / SEARCH / ACTION BAR
+===================================================== */
+
+#changelist {
+    background: white !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12) !important;
+}
+
+#toolbar {
+    background: #f8fafc !important;
+    padding: 18px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+#toolbar form #searchbar {
+    width: 420px !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+    border: 2px solid #dbeafe !important;
+    padding: 8px 16px !important;
+    font-size: 15px !important;
+}
+
+#changelist .actions {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 22px !important;
+    padding: 16px 22px !important;
+    margin: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex-wrap: wrap !important;
+    box-shadow:
+        0 14px 35px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+#changelist .actions label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    color: #334155 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+#changelist .actions select {
+    width: 320px !important;
+    min-width: 320px !important;
+    height: 46px !important;
+    border: 2px solid #ddd6fe !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    padding: 0 16px !important;
+    color: #0f172a !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    outline: none !important;
+}
+
+#changelist .actions select:focus {
+    border-color: #7c3aed !important;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.16) !important;
+}
+
+#changelist .actions button,
+#changelist .actions input[type="submit"] {
+    height: 46px !important;
+    min-width: 72px !important;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 0 24px !important;
+    background: linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.30) !important;
+    cursor: pointer !important;
+}
+
+#changelist .actions .action-counter {
+    background: #eef2ff !important;
+    color: #4338ca !important;
+    border: 1px solid #c7d2fe !important;
+    border-radius: 999px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+    background: linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 13px !important;
+    padding: 10px 18px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28) !important;
+    transition: all 0.25s ease !important;
+}
+
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: linear-gradient(90deg, #3730a3, #7e22ce) !important;
+    transform: translateY(-1px);
+}
+
+.object-tools a.addlink {
+    background: linear-gradient(135deg, #16a34a, #22c55e) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 12px 22px !important;
+    min-height: 44px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    box-shadow:
+        0 12px 28px rgba(34, 197, 94, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.object-tools a.addlink::after {
+    content: "+" !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 20px !important;
+}
+
+/* =====================================================
+   GENERAL INPUTS
+===================================================== */
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+textarea,
+select,
+.vTextField {
+    border: 2px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    box-sizing: border-box !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+    outline: none !important;
+}
+
+/* =====================================================
+   PROFESSIONAL ADD / CHANGE FORMS
+   Works for Django admin normal fields, select fields,
+   related widgets, text inputs, textarea and readonly.
+===================================================== */
+
+body.change-form #content {
+    width: calc(100% - 80px) !important;
+    max-width: 1250px !important;
+    margin: 40px auto !important;
+}
+
+body.change-form #content h1 {
+    color: #312e81 !important;
+    font-size: 42px !important;
+    font-weight: 900 !important;
+    margin-bottom: 18px !important;
+}
+
+body.change-form #content h2 {
+    color: #334155 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    margin-bottom: 18px !important;
+}
+
+body.change-form #content-main > form {
+    background: #ffffff !important;
+    border-radius: 30px !important;
+    overflow: hidden !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15) !important;
+}
+
+body.change-form fieldset.module {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+
+body.change-form .form-row,
+body.change-form .aligned .form-row {
+    padding: 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+}
+
+body.change-form .form-row:hover {
+    background: linear-gradient(90deg, #f8fafc, #eef2ff) !important;
+}
+
+/* Main row layout - FLEX is safer than grid for Django admin */
+body.change-form .form-row > div {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    padding: 22px 28px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Labels */
+body.change-form .form-row label {
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    min-width: 190px !important;
+    padding: 0 !important;
+    color: #111827 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+}
+
+/* Field containers */
+body.change-form .form-row .flex-container,
+body.change-form .form-row .related-widget-wrapper {
+    flex: 0 1 680px !important;
+    max-width: 680px !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* Inputs */
+body.change-form input[type="text"],
+body.change-form input[type="password"],
+body.change-form input[type="email"],
+body.change-form input[type="url"],
+body.change-form input[type="number"],
+body.change-form select,
+body.change-form textarea,
+body.change-form .vTextField {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    min-width: 280px !important;
+    min-height: 50px !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    box-sizing: border-box !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.change-form textarea {
+    min-height: 120px !important;
+    resize: vertical !important;
+}
+
+/* Focus */
+body.change-form input:focus,
+body.change-form select:focus,
+body.change-form textarea:focus {
+    border-color: #6366f1 !important;
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.16),
+        inset 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+    outline: none !important;
+}
+
+/* Related widget buttons */
+body.change-form .related-widget-wrapper-link {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: #eef2ff !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10) !important;
+}
+
+body.change-form .related-widget-wrapper-link:hover {
+    background: #ddd6fe !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Help and readonly */
+body.change-form .help,
+body.change-form .helptext {
+    color: #64748b !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin-top: 6px !important;
+}
+
+body.change-form .readonly {
+    background: #f8fafc !important;
+    border: 2px dashed #cbd5e1 !important;
+    border-radius: 14px !important;
+    padding: 12px 16px !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* History */
+body.change-form .object-tools {
+    margin-top: -55px !important;
+}
+
+body.change-form .object-tools a.historylink {
+    background: linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 12px 24px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    border: none !important;
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.28) !important;
+}
+
+/* Submit row */
+body.change-form .submit-row {
+    background: #ffffff !important;
+    border-top: 1px solid #e5e7eb !important;
+    padding: 24px 28px !important;
+    margin: 0 !important;
+    border-radius: 0 0 30px 30px !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex-wrap: wrap !important;
+}
+
+body.change-form .submit-row input[type="submit"] {
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 13px 24px !important;
+    min-height: 48px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    background: linear-gradient(90deg, #0f766e, #0891b2) !important;
+    box-shadow: 0 10px 24px rgba(8, 145, 178, 0.25) !important;
+    transition: all 0.25s ease !important;
+}
+
+body.change-form .submit-row input.default {
+    background: linear-gradient(90deg, #4f46e5, #9333ea) !important;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.30) !important;
+}
+
+body.change-form .submit-row input[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+}
+
+body.change-form .submit-row .deletelink {
+    margin-left: auto !important;
+    background: linear-gradient(90deg, #dc2626, #ef4444) !important;
+    color: #ffffff !important;
+    border-radius: 14px !important;
+    padding: 13px 24px !important;
+    min-height: 48px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    text-decoration: none !important;
+    box-shadow: 0 10px 24px rgba(239, 68, 68, 0.28) !important;
+}
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+.login #content {
+    max-width: 520px !important;
+    width: calc(100% - 40px) !important;
+    margin: 60px auto !important;
+}
+
+.login .module {
+    border-radius: 28px !important;
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.16),
+        0 8px 22px rgba(15, 23, 42, 0.08) !important;
+}
+
+.login .form-row {
+    border-bottom: none !important;
+    padding: 14px 24px !important;
+}
+
+.login .submit-row {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 22px 0 8px 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.login .submit-row input[type="submit"] {
+    border-radius: 16px !important;
+    padding: 14px 38px !important;
+    font-size: 16px !important;
+}
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.messagelist li {
+    border-radius: 15px !important;
+    padding: 14px 20px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10) !important;
+}
+
+.messagelist li.success {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.messagelist li.error {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+    .dashboard #content {
+        display: block !important;
+    }
+
+    #content-related {
+        margin-top: 30px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body.change-form .form-row > div {
+        display: block !important;
+        padding: 18px 20px !important;
+    }
+
+    body.change-form .form-row label {
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin-bottom: 10px !important;
+    }
+
+    body.change-form .form-row .flex-container,
+    body.change-form .form-row .related-widget-wrapper {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    body.change-form input[type="text"],
+    body.change-form input[type="password"],
+    body.change-form input[type="email"],
+    body.change-form input[type="url"],
+    body.change-form input[type="number"],
+    body.change-form select,
+    body.change-form textarea,
+    body.change-form .vTextField {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body.change-form .object-tools {
+        margin-top: 10px !important;
+        float: none !important;
+    }
+
+    body.change-form .submit-row {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    body.change-form .submit-row .deletelink {
+        margin-left: 0 !important;
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #content {
+        width: calc(100% - 30px) !important;
+        margin: 24px auto !important;
+    }
+
+    #header {
+        padding: 18px 22px !important;
+        display: block !important;
+    }
+
+    #branding h1 {
+        font-size: 26px !important;
+    }
+
+    .campusiq-logo {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    #user-tools {
+        margin-top: 14px !important;
+        display: block !important;
+        line-height: 1.8 !important;
+        padding-top: 0 !important;
+    }
+
+    #changelist .actions {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    #changelist .actions select,
+    #toolbar form #searchbar {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #recent-actions-module h2 {
+        font-size: 16px !important;
+        padding: 18px 22px !important;
+    }
+}
+/* =====================================================
+   GLOSSY RED LOGOUT BUTTON - DJANGO ADMIN HEADER
+===================================================== */
+
+/* Django logout button */
+#user-tools #logout-form {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#user-tools #logout-form button {
+    background:
+        linear-gradient(135deg, #ef4444, #dc2626, #991b1b) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 999px !important;
+
+    padding: 8px 18px !important;
+
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+        0 10px 25px rgba(220, 38, 38, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -8px 18px rgba(127, 29, 29, 0.35) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+/* Hover effect */
+#user-tools #logout-form button:hover {
+    background:
+        linear-gradient(135deg, #f87171, #ef4444, #b91c1c) !important;
+
+    transform: translateY(-2px) !important;
+
+    box-shadow:
+        0 14px 32px rgba(220, 38, 38, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -8px 18px rgba(127, 29, 29, 0.38) !important;
+}
+
+/* Click effect */
+#user-tools #logout-form button:active {
+    transform: translateY(0) !important;
+    box-shadow:
+        0 6px 16px rgba(220, 38, 38, 0.40),
+        inset 0 2px 8px rgba(127, 29, 29, 0.45) !important;
+}
+
+/* If your Django admin shows logout as a normal link */
+#user-tools a[href*="logout"] {
+    background:
+        linear-gradient(135deg, #ef4444, #dc2626, #991b1b) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 999px !important;
+
+    padding: 8px 18px !important;
+
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+
+    text-decoration: none !important;
+    border-bottom: none !important;
+
+    box-shadow:
+        0 10px 25px rgba(220, 38, 38, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -8px 18px rgba(127, 29, 29, 0.35) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+#user-tools a[href*="logout"]:hover {
+    background:
+        linear-gradient(135deg, #f87171, #ef4444, #b91c1c) !important;
+
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+
+    box-shadow:
+        0 14px 32px rgba(220, 38, 38, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -8px 18px rgba(127, 29, 29, 0.38) !important;
+}
+
+
+
+
+
+/* =====================================================
+   FINAL CORRECT GROUP PERMISSION SELECTOR DESIGN
+   For Add Group / Change Group page
+===================================================== */
+
+/* Make permission field full width */
+body.change-form .field-permissions {
+    width: 100% !important;
+}
+
+/* Permissions row */
+body.change-form .field-permissions .flex-container {
+    display: block !important;
+    width: 100% !important;
+    padding: 28px 32px !important;
+    box-sizing: border-box !important;
+}
+
+/* Permission label */
+body.change-form .field-permissions > div > label,
+body.change-form .field-permissions label {
+    display: block !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    margin: 0 0 18px 0 !important;
+    padding: 0 !important;
+
+    color: #111827 !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
+
+/* Remove normal related widget restriction */
+body.change-form .field-permissions .related-widget-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Main selector layout */
+body.change-form .field-permissions .selector {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(430px, 1fr) 88px minmax(430px, 1fr) !important;
+    gap: 28px !important;
+
+    align-items: start !important;
+
+    float: none !important;
+    clear: both !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Available / chosen cards */
+body.change-form .selector-available,
+body.change-form .selector-chosen {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    float: none !important;
+
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 26px !important;
+
+    overflow: hidden !important;
+
+    box-shadow:
+        0 22px 50px rgba(15, 23, 42, 0.14),
+        0 8px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Selector headings */
+body.change-form .selector-available h2,
+body.change-form .selector-chosen h2 {
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.25), transparent 30%),
+        linear-gradient(90deg, #4f46e5, #9333ea) !important;
+
+    color: #ffffff !important;
+
+    padding: 20px 26px !important;
+    margin: 0 !important;
+
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    line-height: 1.3 !important;
+    white-space: normal !important;
+}
+
+/* Filter section */
+body.change-form .selector-filter {
+    background: #f8fafc !important;
+
+    border: none !important;
+    border-bottom: 1px solid #e5e7eb !important;
+
+    padding: 18px 20px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+/* Search icon label */
+body.change-form .selector-filter label {
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Search input */
+body.change-form .selector-filter input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    height: 48px !important;
+
+    border: 2px solid #e5e7eb !important;
+    border-radius: 16px !important;
+
+    background: #ffffff !important;
+
+    padding: 10px 16px !important;
+
+    color: #0f172a !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+
+    box-sizing: border-box !important;
+}
+
+body.change-form .selector-filter input:focus {
+    border-color: #7c3aed !important;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.16) !important;
+    outline: none !important;
+}
+
+/* Select boxes */
+body.change-form .selector select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    height: 380px !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: #ffffff !important;
+
+    padding: 18px 22px !important;
+
+    color: #0f172a !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+
+    box-sizing: border-box !important;
+
+    overflow: auto !important;
+}
+
+/* Permission option style */
+body.change-form .selector select option {
+    padding: 8px 10px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+/* Middle arrow area */
+body.change-form .selector ul.selector-chooser {
+    width: 74px !important;
+
+    margin: 188px auto 0 auto !important;
+    padding: 14px 10px !important;
+
+    background: #eef2ff !important;
+    border-radius: 999px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+
+    list-style: none !important;
+
+    box-shadow:
+        0 18px 35px rgba(79, 70, 229, 0.20),
+        inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+
+/* Remove list spacing */
+body.change-form .selector ul.selector-chooser li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Arrow buttons */
+body.change-form .selector-add,
+body.change-form .selector-remove {
+    width: 42px !important;
+    height: 42px !important;
+
+    border-radius: 50% !important;
+
+    background-color: #4f46e5 !important;
+    background-size: 18px 18px !important;
+    background-position: center !important;
+
+    opacity: 1 !important;
+
+    box-shadow:
+        0 10px 22px rgba(79, 70, 229, 0.35),
+        inset 0 1px 0 rgba(255,255,255,0.35) !important;
+
+    transition: all 0.25s ease !important;
+}
+
+body.change-form .selector-add:hover,
+body.change-form .selector-remove:hover {
+    background-color: #7c3aed !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Choose all / Remove all */
+body.change-form a.selector-chooseall,
+body.change-form a.selector-clearall {
+    display: block !important;
+
+    padding: 14px 20px !important;
+    margin: 0 !important;
+
+    color: #4f46e5 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    background: #f8fafc !important;
+    border-top: 1px solid #e5e7eb !important;
+}
+
+body.change-form a.selector-chooseall:hover,
+body.change-form a.selector-clearall:hover {
+    color: #7c3aed !important;
+    background: #eef2ff !important;
+}
+
+/* Remove "Hold down Control..." help text */
+body.change-form .selector .help,
+body.change-form .selector-chosen .help,
+body.change-form .selector-available .help {
+    display: none !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 1100px) {
+    body.change-form .field-permissions .selector {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    body.change-form .selector ul.selector-chooser {
+        margin: 0 auto !important;
+
+        width: auto !important;
+
+        flex-direction: row !important;
+        border-radius: 999px !important;
+    }
+
+    body.change-form .selector select {
+        height: 280px !important;
+    }
+}
+/* =====================================================
+   REMOVE "Hold down Control / Command..." TEXT
+   Group permissions help text
+===================================================== */
+
+body.change-form #id_permissions_helptext,
+body.change-form .field-permissions #id_permissions_helptext,
+body.change-form .field-permissions > .help,
+body.change-form .field-permissions .selector + .help {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+
+    width: 0 !important;
+    max-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+}

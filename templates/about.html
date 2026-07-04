@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}TTG | About{% endblock %}
+{% block content %}
+    <section id="about" class="bg-gradient-to-br from-indigo-700 to-cyan-600 py-20 text-white mt-5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold">About Time Table Scheduler</h1>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-slate-200 leading-relaxed">
+                Time Table Scheduler is a smart web-based platform designed to simplify and automate
+                academic timetable generation for institutions. It reduces manual effort, avoids conflicts,
+                and improves scheduling efficiency.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission + Vision -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10">
+            <div class="bg-slate-50 rounded-3xl p-8 shadow-md">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-4">Our Mission</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Our mission is to build a reliable and intelligent timetable scheduling system
+                    that helps administrators and departments create accurate routines with minimum time and effort.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-8 shadow-md">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-4">Our Vision</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Our vision is to provide a modern academic management solution where timetable
+                    generation becomes automated, efficient, and accessible for every institution.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What system does -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold">What This System Provides</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    The system is designed for different academic users and supports automated routine management.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h3 class="text-xl font-semibold mb-3">Admin Panel</h3>
+                    <p class="text-gray-600">Manage overall data, users, rooms, and scheduling operations.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="text-xl font-semibold mb-3">HOD Panel</h3>
+                    <p class="text-gray-600">Department-level management of teachers, subjects, and sections.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">👨‍🏫</div>
+                    <h3 class="text-xl font-semibold mb-3">Teacher Access</h3>
+                    <p class="text-gray-600">Teachers can view their assigned classes and daily routines.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="text-xl font-semibold mb-3">Student Access</h3>
+                    <p class="text-gray-600">Students can check their own timetable according to section and semester.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Technology Behind the Project</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    This project is built using Django for backend development, Tailwind CSS for modern UI design,
+                    and intelligent scheduling logic for timetable generation.
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    The system can be extended in the future with CSV/Excel upload, advanced constraints,
+                    lab scheduling, teacher leave handling, and PDF timetable export.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-600 to-cyan-500 rounded-3xl p-10 text-white shadow-xl">
+                <h3 class="text-2xl font-bold mb-6">Core Highlights</h3>
+                <ul class="space-y-4">
+                    <li> Automatic timetable generation</li>
+                    <li> Room and teacher clash prevention</li>
+                    <li> Multi-role login system</li>
+                    <li> Department-wise management</li>
+                    <li> Easy future scalability</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+{% endblock %}

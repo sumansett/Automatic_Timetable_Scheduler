@@ -1,0 +1,72 @@
+{% load static %}
+<div class="header-2">
+
+    <nav class="bg-white py-2 md:py-4">
+
+        <div class="mt-2 container px-4 mx-auto md:flex md:items-center gap-6">
+
+            <div class="flex items-center gap-2 w-full">
+                <div class="font-bold text-4xl text-[#432dd7] mr-4 pr-4 py-1">
+                    Time Table Scheduler
+                </div>
+
+                <button class="border border-gray-600 px-2 py-1 rounded text-gray-600 md:hidden" id="navbar-toggle">
+                    <img src="{% static 'images/menu.png' %}" class="w-5" alt="menu">
+                </button>
+            </div>
+
+            <div class="hidden md:flex flex-col md:flex-row md:ml-auto mt-3 md:mt-0 items-center" id="navbar-collapse">
+                
+                <a href="{% url 'home' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                    Home
+                </a>
+
+                <a href="{% url 'about' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                    About
+                </a>
+
+                <a href="{% url 'contact' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                    Contact
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.role == 'hod' %}
+                        <a href="{% url 'hod_dashboard' %}" class="mr-2 w-42 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                            Hod Dashboard
+                        </a>
+
+                    {% elif user.role == 'teacher' %}
+                        <a href="{% url 'teacher_dashboard' %}" class="w-44 mr-4 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                            Teacher Dashboard
+                        </a>
+
+                    {% elif user.role == 'student' %}
+                        <a href="{% url 'student_dashboard' %}" class="w-50 mr-4 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                            Student Dashboard
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="p-2 lg:px-4 md:mx-2 text-red-600 text-center border border-solid border-red-600 rounded hover:bg-red-600 hover:text-white transition-colors duration-300 mt-1 md:mt-0 md:ml-1">
+                        Logout
+                    </a>
+
+                    <!-- Profile -->
+                    <div class="flex items-center ml-3">
+                        <a
+                           class="w-11 h-11 ml-3 flex items-center justify-center rounded-full bg-[#2563EB] text-white font-bold hover:bg-[#1D4ED8] transition-all">
+                            {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+                        </a>
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'account' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+                        Accounts
+                    </a>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </nav>
+</div>

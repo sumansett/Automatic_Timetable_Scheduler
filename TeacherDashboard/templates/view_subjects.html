@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-slate-50 p-8">
+
+    <!-- PAGE HEADER -->
+    <div class="flex flex-col lg:flex-row justify-between items-center mb-8">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800">
+                Subject Management
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+                View, manage and maintain academic subjects.
+            </p>
+        </div>
+
+     
+    </div>
+
+    <!-- SUMMARY CARD -->
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-3xl p-8 text-white shadow-2xl mb-8">
+
+        <div class="flex flex-col md:flex-row justify-between items-center">
+
+            <div>
+                <h2 class="text-3xl font-bold">
+                    Subject Repository
+                </h2>
+
+                <p class="text-blue-100 mt-2">
+                    Centralized management of all academic subjects.
+                </p>
+            </div>
+
+            <div class="mt-4 md:mt-0 text-center">
+
+                <p class="text-blue-100 text-sm uppercase">
+                    Total Subjects
+                </p>
+
+                <h3 class="text-5xl font-extrabold">
+                    {{ subjects|length }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="bg-white rounded-2xl shadow-md p-5 mb-6">
+
+        <input type="text"
+               id="subjectSearch"
+               placeholder="Search Subject Name, Code or Semester..."
+               class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+    </div>
+
+    <!-- SUBJECT TABLE -->
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <div class="px-6 py-5 border-b bg-slate-50">
+
+            <h2 class="text-xl font-bold text-slate-800">
+                Subject List
+            </h2>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-center" id="subjectTable">
+
+                <thead>
+
+                    <tr class="bg-slate-100 text-center">
+
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Subject Code
+                        </th>
+
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Subject Name
+                        </th>
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Type
+                        </th>
+
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Semester
+                        </th>
+                        
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Sections
+                        </th>
+
+                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                            Total Hours/Week
+                        </th>
+
+                        
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+{% for subject in subjects %}
+
+<tr class="border-b hover:bg-blue-50 transition duration-200 text-center">
+
+    <!-- Subject Code -->
+    <td class="px-6 py-4 font-semibold text-slate-800">
+        {{ subject.subject.subject_code }}
+    </td>
+
+    <!-- Subject Name -->
+    <td class="px-6 py-4">
+        {{ subject.subject.subject_name }}
+    </td>
+
+    <!-- Type -->
+    <td class="px-6 py-4">
+        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
+            {{ subject.subject.subject_type |title}}
+        </span>
+    </td>
+
+    <!-- Semester -->
+    <td class="px-6 py-4">
+        Semester {{ subject.subject.semester }}
+    </td>
+    
+    <!-- Sections -->
+    <td class="px-6 py-4">
+        {% for section in subject.section_list %}
+            <span class="inline-block bg-blue-100 text-blue-700 px-2 py-1 rounded mr-1 text-sm">
+                {{ section }}
+            </span>
+        {% empty %}
+            <span class="text-gray-400">No sections</span>
+        {% endfor %}
+    </td>
+    <!-- Total Hours/Week -->
+    <td class="px-6 py-4 text-center">
+        {{ subject.total_hours_week }}
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="6" class="text-center py-12 text-gray-500">
+        No subjects available.
+    </td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById('subjectSearch').addEventListener('keyup', function() {
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll('#subjectTable tbody tr');
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    });
+});
+</script>
+
+{% endblock %}

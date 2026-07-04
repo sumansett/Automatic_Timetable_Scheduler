@@ -1,0 +1,81 @@
+
+    <!-- Hamburger -->
+    <button id="menuBtn"
+    class="absolute left-4 top-4  text-[#432DD7] text-3xl p-4 hover:font-bold">
+    ☰
+    </button>
+<!-- Sidebar -->
+<aside id="sidebar"
+    class="fixed top-0 left-0 w-72 h-screen overflow-y-auto bg-slate-900 transform -translate-x-full transition-transform duration-300 z-50">
+
+    <div class="flex items-center justify-between p-6 border-b border-slate-700">
+
+        <h2 class="text-2xl text-white font-bold">
+            HOD Dashboard
+        </h2>
+
+        <button id="closeBtn"
+            class="text-white text-2xl hover:text-red-500">
+            ✕
+        </button>
+
+    </div>
+
+    <nav class="py-4">
+
+        <a href="{% url 'hod_dashboard' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Dashboard</a>
+
+        <a href="{% url 'add_subject' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Subjects</a>
+
+        <a href="{% url 'upload_teachers' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Teachers</a>
+
+        <a href="{% url 'upload_students' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Students</a>
+
+        <a href="{% url 'add_rooms' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Add Rooms</a>
+
+        <a href="{% url 'upload_sections' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Sections</a>
+
+        <a href="{% url 'assign_teachers' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Assign Teachers</a>
+
+        <a href="{% url 'generate_timetable' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Generate Timetable</a>
+
+        <a href="{% url 'view_timetable' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">View Timetable</a>
+
+        <a href="{% url 'hod_password_reset' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Reset Password</a>
+
+        <div class="border-t border-slate-700 my-4"></div>
+
+        <a href="{% url 'logout' %}"
+            class="block mx-4 text-center py-3 rounded-lg bg-red-600 text-white hover:bg-red-700">
+            Logout
+        </a>
+
+    </nav>
+
+</aside>
+    <!-- Your page content -->
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const overlay = document.getElementById("overlay");
+
+    function openSidebar() {
+    sidebar.classList.remove("-translate-x-full");
+    overlay.classList.remove("hidden");
+}
+
+function closeSidebar() {
+    sidebar.classList.add("-translate-x-full");
+    overlay.classList.add("hidden");
+}
+
+    menuBtn.addEventListener("click", openSidebar);
+    closeBtn.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+});
+</script>

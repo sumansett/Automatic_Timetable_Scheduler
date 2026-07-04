@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'hod_sidebar.html' %}
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow">
+
+    <h2 class="text-2xl font-bold mb-6">
+        Edit Teacher
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- Teacher Name -->
+        <div class="mb-4">
+
+            <label class="block font-semibold text-gray-700 mb-2">
+                Name
+            </label>
+
+            <input
+                type="text"
+                name="teacher_name"
+                value="{{ teacher.name }}"
+                class="w-full border p-3 rounded"
+            >
+
+        </div>
+
+        <!-- Username -->
+        <div class="mb-4">
+
+            <label class="block font-semibold text-gray-700 mb-2">
+                Username
+            </label>
+
+            <input
+                type="text"
+                name="username"
+                value="{{ teacher.user.username }}"
+                class="w-full border p-3 rounded"
+            >
+
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+
+            <label class="block font-semibold text-gray-700 mb-2">
+                New Password
+            </label>
+
+            <input
+                type="text"
+                name="password"
+                placeholder="Leave blank to keep current password"
+                class="w-full border p-3 rounded"
+            >
+
+        </div>
+
+        <!-- Subjects -->
+        <div class="mb-4">
+
+            <label class="block font-semibold text-gray-700 mb-2">
+                Subjects
+            </label>
+
+            <div class="border rounded p-4 h-48 overflow-y-auto bg-gray-50">
+
+                {% for subject in subjects %}
+
+                    <label class="flex items-center gap-2 mb-2 text-gray-700">
+
+                        <input
+                            type="checkbox"
+                            name="subjects"
+                            value="{{ subject.id }}"
+                            class="w-4 h-4 text-blue-600"
+                            {% if subject in teacher.subjects.all %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span class="text-sm font-medium">
+
+                            {{ subject.subject_name|title }}
+
+                            {% if subject.subject_code %}
+                                <span class="text-gray-500">
+                                    ({{ subject.subject_code }})
+                                </span>
+                            {% endif %}
+
+                            <span class="text-indigo-600 font-semibold">
+                                - Sem {{ subject.semester }}
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                {% empty %}
+
+                    <p class="text-sm text-gray-500">
+                        No subjects found.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button
+            type="submit"
+            class="mt-5 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded"
+        >
+            Update Teacher
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

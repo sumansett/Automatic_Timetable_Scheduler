@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% include 'hod_sidebar.html' %}
+
+<div class="min-h-screen bg-gray-100 p-8">
+
+    <h1 class="text-4xl font-bold text-indigo-700 mb-8">
+        Student Management
+    </h1>
+
+
+    <!-- TOP CARDS -->
+    <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- Upload Excel -->
+        <div class="bg-white rounded-3xl shadow-xl p-10">
+
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">
+                Upload Students Excel
+            </h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="excel">
+
+                <label class="block text-lg font-semibold mb-3">
+                    Select Section
+                </label>
+
+                <select
+                    name="section"
+                    class="w-full border rounded-2xl p-4 mb-6"
+                    required
+                >
+                    <option value="">Choose Section</option>
+
+                    {% for section in sections %}
+                        <option value="{{ section.id }}">
+                            {{ section }}
+                        </option>
+                    {% empty %}
+                        <option value="">
+                            No section found for your department
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label class="block text-lg font-semibold mb-3">
+                    Excel File
+                </label>
+
+                <input
+                    type="file"
+                    name="excel_file"
+                    class="w-full border rounded-2xl p-4 mb-6"
+                    required
+                >
+
+                <button
+                    class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-bold py-4 rounded-2xl"
+                >
+                    Upload Students
+                </button>
+
+                <div class="mt-6 text-gray-500 text-sm">
+
+                    <p class="font-medium mb-1">
+                        Excel Format:
+                    </p>
+
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>First Column:</strong> student_name</li>
+                        <li><strong>Second Column:</strong> student_code</li>
+                        <li><strong>Third Column:</strong> course</li>
+                    </ul>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Manual Student Entry -->
+        <div class="bg-white rounded-3xl shadow-xl p-10">
+
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">
+                Add Student Manually
+            </h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="manual">
+
+                <label class="font-semibold">
+                    Student Name
+                </label>
+
+                <input
+                    type="text"
+                    name="student_name"
+                    class="w-full border rounded-2xl p-4 mt-2 mb-5"
+                    required
+                >
+
+                <label class="font-semibold">
+                    Student Code
+                </label>
+
+                <input
+                    type="text"
+                    name="student_code"
+                    class="w-full border rounded-2xl p-4 mt-2 mb-5"
+                    required
+                >
+
+                <label class="font-semibold">
+                    Course
+                </label>
+
+                <input
+                    type="text"
+                    name="course"
+                    class="w-full border rounded-2xl p-4 mt-2 mb-5"
+                    required
+                >
+
+                <label class="font-semibold">
+                    Select Section
+                </label>
+
+                <select
+                    name="manual_section"
+                    class="w-full border rounded-2xl p-4 mt-2 mb-6"
+                    required
+                >
+                    <option value="">
+                        Choose Section
+                    </option>
+
+                    {% for section in sections %}
+                        <option value="{{ section.id }}">
+                            {{ section }}
+                        </option>
+                    {% empty %}
+                        <option value="">
+                            No section found for your department
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-2xl"
+                >
+                    Add Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- STUDENT RECORDS -->
+    <div class="bg-white rounded-3xl shadow-xl p-10 mt-10">
+
+        <h2 class="text-3xl font-bold text-indigo-700 mb-8">
+            Student Records
+        </h2>
+
+        <!-- Select Section -->
+        <form method="GET" class="flex gap-4 items-end">
+
+            <div class="flex-1">
+
+                <label class="font-semibold block mb-2">
+                    Select Section
+                </label>
+
+                <select
+                    name="section"
+                    class="w-full border rounded-xl p-4"
+                    required
+                >
+                    <option value="">
+                        Choose Section
+                    </option>
+
+                    {% for section in sections %}
+                        <option
+                            value="{{ section.id }}"
+                            {% if selected_section == section.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ section }}
+                        </option>
+                    {% empty %}
+                        <option value="">
+                            No section found for your department
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="bg-indigo-700 hover:bg-indigo-800 text-white px-8 py-4 rounded-xl font-bold"
+            >
+                Show Students
+            </button>
+
+        </form>
+
+        {% if selected_section %}
+
+            <!-- Search Bar -->
+            <form method="GET" class="mt-8">
+
+                <input
+                    type="hidden"
+                    name="section"
+                    value="{{ selected_section }}"
+                >
+
+                <div class="flex gap-4">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search_query }}"
+                        placeholder="Search student by name..."
+                        class="flex-1 border rounded-xl p-4"
+                    >
+
+                    <button
+                        class="bg-green-600 hover:bg-green-700 text-white px-8 rounded-xl font-bold"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Student Table -->
+            <div class="overflow-x-auto mt-8">
+
+                <table class="w-full">
+
+                    <thead>
+
+                        <tr class="bg-indigo-700 text-white">
+
+                            <th class="p-4 text-center">Name</th>
+                            <th class="p-4 text-center">Student Code / Username</th>
+                            <th class="p-4 text-center">Course</th>
+                            <th class="p-4 text-center">Section</th>
+                            <th class="p-4 text-center">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                            <tr class="border-b">
+
+                                <td class="p-4 text-center">
+                                    {{ student.student_name }}
+                                </td>
+
+                                <td class="p-4 text-center">
+                                    {{ student.user.username }}
+                                </td>
+
+                                <td class="p-4 text-center">
+                                    {{ student.course }}
+                                </td>
+
+                                <td class="p-4 text-center">
+                                    {{ student.section }}
+                                </td>
+
+                                <td class="p-4 text-center">
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'delete_student' student.id %}"
+                                        onsubmit="return confirm('Delete this student?');"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="text-center p-8 text-gray-500"
+                                >
+                                    No students found for this section.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center p-8 text-gray-500">
+                Select a section to view students.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

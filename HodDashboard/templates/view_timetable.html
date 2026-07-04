@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'hod_sidebar.html' %}
+
+<div class="min-h-screen bg-gray-100 p-8">
+
+    <div class="mb-10">
+        <h1 class="text-5xl font-extrabold text-indigo-700 mb-3">
+            Section Wise Timetable
+        </h1>
+        <p class="text-gray-600 text-lg">
+            View and download generated class routines
+        </p>
+    </div>
+
+    {% if timetable_data %}
+
+        {% for section, timetables in timetable_data.items %}
+
+        <div class="bg-white rounded-3xl shadow-2xl p-8 mb-12">
+
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center mb-8">
+
+                <div>
+                    <h2 class="text-3xl font-bold text-purple-700">
+                        {{ section.department.name }}
+                        - Year {{ section.year }}
+                        - Sem {{ section.semester }}
+                        - Section {{ section.section_name }}
+                    </h2>
+                    <p class="text-gray-500 mt-2">
+                        Generated Weekly Schedule
+                    </p>
+                </div>
+
+                <div class="mt-6 lg:mt-0 flex gap-4">
+                    <a href="{% url 'download_timetable_pdf' section.id %}"
+                       class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-2xl font-bold shadow-lg transition">
+                        Download PDF
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_section_timetable' section.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this timetable?');">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="bg-red-700 hover:bg-red-800 text-white px-6 py-4 rounded-2xl font-bold shadow-lg transition">
+                            Delete Routine
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+
+                <table class="w-full border-collapse">
+
+                    <thead>
+                        <tr class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white">
+                            <th class="p-5 text-center">Day</th>
+                            <th class="p-5 text-center">Time</th>
+                            <th class="p-5 text-center">Subject</th>
+                            <th class="p-5 text-center">Type</th>
+                            <th class="p-5 text-center">Teacher</th>
+                            <th class="p-5 text-center">Assistant</th>
+                            <th class="p-5 text-center">Building</th>
+                            <th class="p-5 text-center">Room</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for t in timetables %}
+
+                        {% if t.is_lunch %}
+
+    {% if t.time_slot.day == "Monday" %}
+        <tr class="border-b border-blue-200 bg-blue-50 hover:bg-blue-100 border-l-8 border-blue-500 transition">
+    {% elif t.time_slot.day == "Tuesday" %}
+        <tr class="border-b border-green-200 bg-green-50 hover:bg-green-100 border-l-8 border-green-500 transition">
+    {% elif t.time_slot.day == "Wednesday" %}
+        <tr class="border-b border-purple-200 bg-purple-50 hover:bg-purple-100 border-l-8 border-purple-500 transition">
+    {% elif t.time_slot.day == "Thursday" %}
+        <tr class="border-b border-pink-200 bg-pink-50 hover:bg-pink-100 border-l-8 border-pink-500 transition">
+    {% elif t.time_slot.day == "Friday" %}
+        <tr class="border-b border-orange-200 bg-orange-50 hover:bg-orange-100 border-l-8 border-orange-500 transition">
+    {% elif t.time_slot.day == "Saturday" %}
+        <tr class="border-b border-slate-200 bg-slate-100 hover:bg-slate-200 border-l-8 border-slate-500 transition">
+    {% else %}
+        <tr class="border-b border-gray-200 bg-gray-50 hover:bg-gray-100 transition">
+    {% endif %}
+
+        <td colspan="8" class="py-2">
+            <div class="flex justify-center items-center">
+                <div class="px-8 py-2 text-center">
+                    <div class="text-lg font-extrabold text-indigo-700">
+                        Lunch Break
+                    </div>
+
+                    <div class="text-gray-500 text-sm mt-1">
+                        {{ t.time_slot.start_time|time:"h:i A" }}
+                        -
+                        {{ t.time_slot.end_time|time:"h:i A" }}
+                    </div>
+                </div>
+            </div>
+        </td>
+
+    </tr>
+
+{% else %}
+
+                            {% if t.time_slot.day == "Monday" %}
+                                <tr class="border-b bg-blue-50 hover:bg-blue-100 border-l-8 border-blue-500 transition">
+                            {% elif t.time_slot.day == "Tuesday" %}
+                                <tr class="border-b bg-green-50 hover:bg-green-100 border-l-8 border-green-500 transition">
+                            {% elif t.time_slot.day == "Wednesday" %}
+                                <tr class="border-b bg-purple-50 hover:bg-purple-100 border-l-8 border-purple-500 transition">
+                            {% elif t.time_slot.day == "Thursday" %}
+                                <tr class="border-b bg-pink-50 hover:bg-pink-100 border-l-8 border-pink-500 transition">
+                            {% elif t.time_slot.day == "Friday" %}
+                                <tr class="border-b bg-orange-50 hover:bg-orange-100 border-l-8 border-orange-500 transition">
+                            {% elif t.time_slot.day == "Saturday" %}
+                                <tr class="border-b bg-slate-100 hover:bg-slate-200 border-l-8 border-slate-500 transition">
+                            {% else %}
+                                <tr class="border-b hover:bg-gray-50 transition">
+                            {% endif %}
+
+                                <td class="p-5 font-semibold text-center">
+                                    {% if t.time_slot.day == "Monday" %}
+                                        <span class="bg-blue-200 text-blue-800 px-4 py-2 rounded-xl font-bold">Monday</span>
+                                    {% elif t.time_slot.day == "Tuesday" %}
+                                        <span class="bg-green-200 text-green-800 px-4 py-2 rounded-xl font-bold">Tuesday</span>
+                                    {% elif t.time_slot.day == "Wednesday" %}
+                                        <span class="bg-purple-200 text-purple-800 px-4 py-2 rounded-xl font-bold">Wednesday</span>
+                                    {% elif t.time_slot.day == "Thursday" %}
+                                        <span class="bg-pink-200 text-pink-800 px-4 py-2 rounded-xl font-bold">Thursday</span>
+                                    {% elif t.time_slot.day == "Friday" %}
+                                        <span class="bg-orange-200 text-orange-800 px-4 py-2 rounded-xl font-bold">Friday</span>
+                                    {% elif t.time_slot.day == "Saturday" %}
+                                        <span class="bg-slate-300 text-slate-800 px-4 py-2 rounded-xl font-bold">Saturday</span>
+                                    {% else %}
+                                        {{ t.time_slot.day }}
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-gray-700 font-semibold whitespace-nowrap text-center">
+                                    {{ t.time_slot.start_time|time:"h:i A" }}
+                                    -
+                                    {{ t.time_slot.end_time|time:"h:i A" }}
+                                </td>
+
+                                <td class="p-5 text-center">
+                                    {% if t.subject %}
+                                        <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-xl font-semibold">
+                                            {{ t.subject.subject_name }}
+                                        </span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-center">
+                                    {% if t.subject and t.subject.subject_type|lower == 'lab' %}
+                                        <span class="bg-red-100 text-red-700 px-4 py-2 rounded-xl font-bold">Lab</span>
+                                    {% elif t.subject %}
+                                        <span class="bg-emerald-100 text-emerald-700 px-4 py-2 rounded-xl font-bold">Theory</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-gray-700 text-center font-medium">
+                                    {% if t.teacher %}
+                                        {{ t.teacher.name }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-gray-700 text-center">
+                                    {% if t.assistant_teacher %}
+                                        {{ t.assistant_teacher.name }}
+                                    {% else %}
+                                        --
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-gray-700 text-center">
+                                    {% if t.room and t.room.building %}
+                                        {{ t.room.building.building_name }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td class="p-5 text-gray-700 font-semibold text-center">
+                                    {% if t.room %}
+                                        Room {{ t.room.room_number }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8"
+                                class="text-center p-10 text-gray-500 text-lg">
+                                No timetable found for this section.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="bg-white rounded-3xl shadow-xl p-10 text-center">
+            <h2 class="text-3xl font-bold text-gray-600 mb-4">
+                No Timetable Found
+            </h2>
+            <p class="text-gray-500">
+                Generate a timetable first to view it here.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

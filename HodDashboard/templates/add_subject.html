@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Subject{% endblock %}
+
+{% block content %}
+
+{% include 'hod_sidebar.html' %}
+
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+    <!-- ADD SUBJECT FORM -->
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 px-8 py-6 text-white">
+            <h2 class="text-2xl font-bold tracking-wide">
+                Add New Subject
+            </h2>
+
+            <p class="text-sm text-gray-300 mt-1">
+                Add subject only for your department.
+            </p>
+        </div>
+
+
+        <form method="POST" class="p-8 space-y-6">
+
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Department -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Department
+                    </label>
+
+                    <input
+                        type="text"
+                        value="{{ departments.name }}"
+                        readonly
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-gray-100 text-gray-700 cursor-not-allowed"
+                    >
+                </div>
+
+                <!-- Year -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Year
+                    </label>
+
+                    <select
+                        name="year"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+
+                <!-- Semester -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Semester
+                    </label>
+
+                    <select
+                        name="semester"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                        <option value="">Select Semester</option>
+
+                        {% for i in "12345678" %}
+                            <option value="{{ i }}">
+                                Semester {{ i }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Subject Type -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Subject Type
+                    </label>
+
+                    <select
+                        name="subject_type"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                        <option value="">Select Type</option>
+                        <option value="theory">Theory</option>
+                        <option value="lab">Lab</option>
+                    </select>
+                </div>
+
+                <!-- Subject Code -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Subject Code
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject_code"
+                        required
+                        placeholder="e.g. CSE301"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                </div>
+
+                <!-- Subject Name -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Subject Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject_name"
+                        required
+                        placeholder="Enter Subject Name"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                </div>
+
+                <!-- Total Hours -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Total Hours in Semester
+                    </label>
+
+                    <input
+                        type="number"
+                        name="total_hours_in_semester"
+                        required
+                        min="1"
+                        placeholder="e.g. 40"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                </div>
+
+                <!-- Weekly Hours -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                        Weekly Hours
+                    </label>
+
+                    <input
+                        type="number"
+                        name="weekly_hours"
+                        required
+                        min="1"
+                        placeholder="e.g. 4"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4 flex justify-end">
+
+                <button
+                    type="submit"
+                    class="bg-blue-900 hover:bg-blue-800 text-white px-8 py-3 rounded-xl font-semibold shadow-sm hover:shadow-md transition"
+                >
+                    Save Subject
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- SUBJECT RECORDS -->
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 mt-10 overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 px-8 py-6 text-white">
+
+            <h2 class="text-2xl font-bold">
+                Subject Records
+            </h2>
+
+            <p class="text-indigo-100 mt-1">
+                View subjects semester-wise for {{ departments.name }} department.
+            </p>
+
+        </div>
+
+        <!-- Filter -->
+        <div class="p-8 border-b bg-gray-50">
+
+            <form method="GET" class="flex flex-col md:flex-row gap-4 items-center">
+
+                <select
+                    name="semester"
+                    class="w-full md:w-64 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500"
+                    required
+                >
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                    {% for i in "12345678" %}
+                        <option
+                            value="{{ i }}"
+                            {% if selected_semester == i %}
+                                selected
+                            {% endif %}
+                        >
+                            Semester {{ i }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <button
+                    type="submit"
+                    class="bg-indigo-700 hover:bg-indigo-800 text-white px-8 py-3 rounded-xl font-semibold transition"
+                >
+                    Show Subjects
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if selected_semester %}
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full">
+
+                    <thead>
+
+                        <tr class="bg-slate-900 text-white">
+
+                            <th class="p-4 text-center">Code</th>
+                            <th class="p-4 text-center">Subject Name</th>
+                            <th class="p-4 text-center">Year</th>
+                            <th class="p-4 text-center">Semester</th>
+                            <th class="p-4 text-center">Type</th>
+                            <th class="p-4 text-center">Weekly Hours</th>
+                            <th class="p-4 text-center">Total Hours</th>
+                            <th class="p-4 text-center">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for sub in subjects %}
+
+                            <tr class="border-b hover:bg-gray-50 transition text-center">
+
+                                <td class="p-4 font-medium text-gray-700">
+                                    {{ sub.subject_code }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ sub.subject_name }}
+                                </td>
+
+                                <td class="p-4">
+                                    Year {{ sub.year }}
+                                </td>
+
+                                <td class="p-4">
+                                    Semester {{ sub.semester }}
+                                </td>
+
+                                <td class="p-4">
+
+                                    {% if sub.subject_type == 'lab' %}
+
+                                        <span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                            Lab
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                            Theory
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="p-4">
+                                    {{ sub.weekly_hours }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ sub.total_hours_in_semester }}
+                                </td>
+
+                                <td class="p-4">
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'delete_subject' sub.id %}"
+                                        onsubmit="return confirm('Delete this subject?');"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg font-semibold transition"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="text-center py-12 text-gray-500 text-lg"
+                                >
+                                    No subjects found for this semester.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-12 text-gray-500 text-lg">
+                Please select a semester to view subject records.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+const sidebar = document.getElementById('sidebar');
+const menuBtn = document.getElementById('menuBtn');
+const closeBtn = document.getElementById('closeBtn');
+
+if (menuBtn && sidebar) {
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+    });
+}
+
+if (closeBtn && sidebar) {
+    closeBtn.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+    });
+}
+
+</script>
+
+{% endblock %}

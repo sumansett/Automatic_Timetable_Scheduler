@@ -1,0 +1,93 @@
+{% extends 'base.html'%}
+{% block title %}TTG | Account{% endblock %}
+{% block content%}
+<div class="w-full px-10 lg:px-20 py-20 bg-[#f0fcfc] mt-5">
+
+    <div class="text-center mb-14">
+        <h1 class="text-5xl md:text-4xl font-extrabold text-black tracking-wide">
+            Choose Your Portal
+        </h1>
+        <p class="text-gray-500 mt-4 text-lg">
+            Select your role and continue to login
+        </p>
+    </div>
+
+        <!-- Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20 bg-[#f0fcfc]">
+
+            
+            <!-- Superadmin -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                <div class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-8 text-center h-full hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-4xl shadow-lg mb-6">
+                        🛠️
+                    </div>
+                    <h2 class="text-2xl font-bold text-black mb-3">Super Admin</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Manage the full system, users, data, rooms, and platform settings.
+                    </p>
+                    <a href="/admin/"
+                       class="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-semibold shadow-lg hover:scale-105 transition duration-300">
+                        Login
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- HOD -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                <div class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-8 text-center h-full hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-4xl shadow-lg mb-6">
+                        🏢
+                    </div>
+                    <h2 class="text-2xl font-bold text-black mb-3">HOD</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Control departmental teachers, sections, subjects, and scheduling flow.
+                    </p>
+                    <a href={% url 'hod_login' %}
+                       class="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold shadow-lg hover:scale-105 transition duration-300">
+                        Login
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Teacher -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                <div class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-8 text-center h-full hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl shadow-lg mb-6">
+                        👨‍🏫
+                    </div>
+                    <h2 class="text-2xl font-bold text-black mb-3">Teacher</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Access your teaching dashboard, class schedule, and subject details.
+                    </p>
+                    <a href="{% url 'teacher_login' %}"
+                       class="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold shadow-lg hover:scale-105 transition duration-300">
+                        Login
+                    </a>
+                </div>
+            </div>
+
+
+            
+            <!-- Student -->
+            <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+                <div class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-8 text-center h-full hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg mb-6">
+                        🎓
+                    </div>
+                    <h2 class="text-2xl font-bold text-black mb-3">Student</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        View your class routine, semester timetable, and section schedule easily.
+                    </p>
+                    <a href="{% url 'student_login' %}"
+                       class="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-semibold shadow-lg hover:scale-105 transition duration-300">
+                        Login
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

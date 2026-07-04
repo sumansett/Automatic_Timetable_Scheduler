@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}ScheduleIQ Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}?v=100">
+{% endblock %}
+
+{% block branding %}
+<div class="campusiq-brand">
+    <div class="campusiq-logo">⏳</div>
+
+    <div>
+        <h1 id="site-name">
+            <a href="{% url 'admin:index' %}">
+                ScheduleIQ Admin
+            </a>
+        </h1>
+
+        <p>
+            Automatic Timetable Scheduler Management Panel
+        </p>
+    </div>
+</div>
+{% endblock %}
