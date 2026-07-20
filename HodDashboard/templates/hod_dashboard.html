@@ -1,138 +1,391 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
 {% block content %}
 
-{% include 'hod_sidebar.html' %}
 
-<div class="max-w-7xl mx-auto px-6 lg:px-8 py-8">
 
-    <!-- HERO SECTION -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 shadow-2xl mb-8">
 
-        <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl"></div>
+<div class="min-h-screen bg-slate-50">
 
-        <div class="relative z-10 p-10 lg:p-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-            <div class="grid lg:grid-cols-2 gap-10 items-center">
 
-                <!-- LEFT SIDE -->
-                <div>
+        <!-- =====================================================
+             HERO SECTION
+        ====================================================== -->
 
-                    <h1 class="text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+        <div class="relative overflow-hidden rounded-[2rem]
+                    bg-gradient-to-br
+                    from-slate-950
+                    via-blue-950
+                    to-indigo-900
+                    shadow-2xl mb-10">
 
-                        Welcome Back,
+            <!-- Decorative background -->
 
-                        <span class="block mt-2 bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
-                            {% if request.user.first_name or request.user.last_name %}
-                                {{ request.user.first_name }} {{ request.user.last_name }}
-                            {% else %}
-                                {{ request.user.username }}
-                            {% endif %}
-                        </span>
+            <div class="absolute -top-32 -right-24
+                        w-96 h-96
+                        bg-cyan-400/10
+                        rounded-full
+                        blur-3xl">
+            </div>
 
-                    </h1>
+            <div class="absolute -bottom-32 -left-24
+                        w-96 h-96
+                        bg-indigo-400/10
+                        rounded-full
+                        blur-3xl">
+            </div>
 
-                    <div class="mt-6 flex items-center gap-4">
+            <div class="absolute top-10 right-1/3
+                        w-40 h-40
+                        bg-white/5
+                        rounded-full
+                        blur-2xl">
+            </div>
 
-                        <div class="bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl">
 
-                            <p class="text-xs text-blue-200 uppercase tracking-wider">
-                                Department
-                            </p>
+            <div class="relative z-10 p-7 sm:p-10 lg:p-12">
 
-                            <p class="text-white font-bold text-lg">
-                                {% if department %}
-                                    {{ department.name }}
+                <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+
+                    <!-- =========================================
+                         LEFT SIDE
+                    ========================================== -->
+
+                    <div>
+
+                        <div class="inline-flex items-center gap-2
+                                    bg-white/10
+                                    border border-white/10
+                                    backdrop-blur-xl
+                                    text-blue-100
+                                    px-4 py-2
+                                    rounded-full
+                                    text-sm font-semibold
+                                    mb-6">
+
+                            <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+
+                            HOD Dashboard
+
+                        </div>
+
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl
+                                   font-black
+                                   text-white
+                                   leading-tight">
+
+                            Welcome Back,
+
+                            <span class="block mt-2
+                                         bg-gradient-to-r
+                                         from-cyan-300
+                                         via-blue-300
+                                         to-indigo-300
+                                         bg-clip-text
+                                         text-transparent">
+
+                                {% if request.user.first_name or request.user.last_name %}
+
+                                    {{ request.user.first_name }}
+                                    {{ request.user.last_name }}
+
                                 {% else %}
-                                    Not Assigned
+
+                                    {{ request.user.username }}
+
                                 {% endif %}
-                            </p>
+
+                            </span>
+
+                        </h1>
+
+
+                        <p class="mt-5
+                                  text-blue-100/80
+                                  text-lg
+                                  leading-relaxed
+                                  max-w-2xl">
+
+                            Monitor your department, manage academic resources,
+                            and generate organized conflict-free timetables
+                            from one central dashboard.
+
+                        </p>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="mt-7">
+
+                            <div class="inline-flex items-center gap-4
+                                        bg-white/10
+                                        backdrop-blur-xl
+                                        border border-white/15
+                                        px-5 py-4
+                                        rounded-2xl">
+
+                                <div class="w-12 h-12
+                                            flex items-center justify-center
+                                            bg-blue-400/20
+                                            border border-blue-300/20
+                                            rounded-xl">
+
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="w-6 h-6 text-cyan-300">
+
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M12 14.25 3.75 9l8.25-5.25L20.25 9 12 14.25Zm0 0v5.25m-6-8.25v5.25c0 1.657 2.686 3 6 3s6-1.343 6-3v-5.25"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p class="text-xs
+                                              uppercase
+                                              tracking-[0.2em]
+                                              text-blue-200">
+
+                                        Department
+
+                                    </p>
+
+                                    <p class="text-white
+                                              font-bold
+                                              text-lg
+                                              mt-1">
+
+                                        {% if department %}
+
+                                            {{ department.name }}
+
+                                        {% else %}
+
+                                            Not Assigned
+
+                                        {% endif %}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
-                <!-- RIGHT SIDE -->
-                <div class="flex justify-center lg:justify-end">
 
-                    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 w-full max-w-sm">
+                    <!-- =========================================
+                         RIGHT SIDE - SESSION CARD
+                    ========================================== -->
 
-                        <div class="flex items-center gap-3 mb-6">
+                    <div class="flex justify-center lg:justify-end">
 
-                            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <div class="w-full max-w-md
+                                    bg-white/10
+                                    backdrop-blur-2xl
+                                    border border-white/15
+                                    rounded-3xl
+                                    p-6 sm:p-8
+                                    shadow-2xl">
 
-                            <span class="text-white font-semibold">
-                                Active Session
-                            </span>
 
-                        </div>
+                            <div class="flex items-center justify-between mb-7">
 
-                        <div class="space-y-4">
+                                <div class="flex items-center gap-3">
 
-                            <div>
+                                    <span class="relative flex h-3 w-3">
 
-                                <p class="text-blue-200 text-sm">
+                                        <span class="animate-ping
+                                                     absolute inline-flex
+                                                     h-full w-full
+                                                     rounded-full
+                                                     bg-green-400
+                                                     opacity-75">
+                                        </span>
+
+                                        <span class="relative inline-flex
+                                                     rounded-full
+                                                     h-3 w-3
+                                                     bg-green-400">
+                                        </span>
+
+                                    </span>
+
+                                    <span class="text-white font-semibold">
+
+                                        Active Session
+
+                                    </span>
+
+                                </div>
+
+
+                                <span class="text-xs
+                                             text-green-300
+                                             bg-green-400/10
+                                             border border-green-400/20
+                                             px-3 py-1
+                                             rounded-full">
+
+                                    Online
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- USER -->
+
+                            <div class="mb-6">
+
+                                <p class="text-sm text-blue-200">
+
                                     Logged In User
+
                                 </p>
 
-                                <h3 class="text-2xl font-bold text-white">
+                                <h3 class="text-2xl
+                                           font-bold
+                                           text-white
+                                           mt-1">
+
                                     {{ request.user.username }}
+
                                 </h3>
 
                             </div>
 
-                            <hr class="border-white/20">
 
-                            <div class="flex justify-between">
+                            <div class="h-px bg-white/10 mb-6"></div>
 
-                                <span class="text-blue-200">
-                                    Login Date
-                                </span>
 
-                                <span class="text-white font-semibold">
-                                    {% if login_time %}
-                                        {{ login_time|date:"d M Y" }}
-                                    {% else %}
-                                        -
-                                    {% endif %}
-                                </span>
+                            <div class="space-y-4">
+
+
+                                <!-- LOGIN DATE -->
+
+                                <div class="flex items-center justify-between gap-4">
+
+                                    <span class="text-blue-200">
+
+                                        Login Date
+
+                                    </span>
+
+                                    <span class="text-white font-semibold">
+
+                                        {% if login_time %}
+
+                                            {{ login_time|date:"d M Y" }}
+
+                                        {% else %}
+
+                                            -
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- LOGIN TIME -->
+
+                                <div class="flex items-center justify-between gap-4">
+
+                                    <span class="text-blue-200">
+
+                                        Login Time
+
+                                    </span>
+
+                                    <span class="text-white font-semibold">
+
+                                        {% if login_time %}
+
+                                            {{ login_time|date:"h:i A" }}
+
+                                        {% else %}
+
+                                            -
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- SESSION DURATION -->
+
+                                <div class="flex items-center justify-between gap-4">
+
+                                    <span class="text-blue-200">
+
+                                        Session Time
+
+                                    </span>
+
+                                    <span class="text-green-300 font-bold">
+
+                                        {{ session_duration }}
+
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                            <div class="flex justify-between">
 
-                                <span class="text-blue-200">
-                                    Login Time
-                                </span>
+                            <!-- PASSWORD RESET -->
 
-                                <span class="text-white font-semibold">
-                                    {% if login_time %}
-                                        {{ login_time|date:"h:i A" }}
-                                    {% else %}
-                                        -
-                                    {% endif %}
-                                </span>
+                            <a
+                                href="{% url 'hod_password_reset' %}"
+                                class="mt-7
+                                       flex items-center justify-center gap-2
+                                       w-full
+                                       bg-white
+                                       hover:bg-blue-50
+                                       text-slate-900
+                                       px-5 py-3.5
+                                       rounded-xl
+                                       font-bold
+                                       transition duration-300">
 
-                            </div>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
 
-                            <div class="flex justify-between">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M16.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75m-.75 0h10.5A2.25 2.25 0 0 1 19.5 12.75v6A2.25 2.25 0 0 1 17.25 21H6.75A2.25 2.25 0 0 1 4.5 18.75v-6A2.25 2.25 0 0 1 6.75 10.5Z"
+                                    />
 
-                                <span class="text-blue-200">
-                                    Session Time
-                                </span>
-
-                                <span class="text-green-300 font-semibold">
-                                    {{ session_duration }}
-                                </span>
-
-                            </div>
-
-                            <a href="{% url 'hod_password_reset' %}"
-                               class="block text-center mt-5 bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition">
+                                </svg>
 
                                 Reset Password
 
@@ -148,99 +401,1154 @@
 
         </div>
 
-    </div>
 
-    <!-- DEPARTMENT-WISE STATISTICS -->
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 mb-10">
 
-        <div class="bg-white rounded-2xl border p-6 shadow-sm">
-            <p class="text-sm text-gray-500 uppercase">Total Teachers</p>
-            <h2 class="text-5xl font-bold text-blue-600 mt-3">
-                {{ total_teachers }}
-            </h2>
-        </div>
+        <!-- =====================================================
+             OVERVIEW HEADER
+        ====================================================== -->
 
-        <div class="bg-white rounded-2xl border p-6 shadow-sm">
-            <p class="text-sm text-gray-500 uppercase">Total Students</p>
-            <h2 class="text-5xl font-bold text-green-600 mt-3">
-                {{ total_students }}
-            </h2>
-        </div>
+        <div class="flex flex-col sm:flex-row
+                    sm:items-end
+                    sm:justify-between
+                    gap-4
+                    mb-6">
 
-        <div class="bg-white rounded-2xl border p-6 shadow-sm">
-            <p class="text-sm text-gray-500 uppercase">Total Rooms</p>
-            <h2 class="text-5xl font-bold text-purple-600 mt-3">
-                {{ total_rooms }}
-            </h2>
-        </div>
+            <div>
 
-        <div class="bg-white rounded-2xl border p-6 shadow-sm">
-            <p class="text-sm text-gray-500 uppercase">Total Subjects</p>
-            <h2 class="text-5xl font-bold text-red-600 mt-3">
-                {{ total_subjects }}
-            </h2>
-        </div>
+                <p class="text-sm
+                          uppercase
+                          tracking-[0.2em]
+                          text-blue-600
+                          font-bold">
 
-        <div class="bg-white rounded-2xl border p-6 shadow-sm">
-            <p class="text-sm text-gray-500 uppercase">Total Sections</p>
-            <h2 class="text-5xl font-bold text-indigo-600 mt-3">
-                {{ total_sections }}
-            </h2>
-        </div>
+                    Department Overview
 
-    </div>
-
-    <!-- GENERATE TIMETABLE -->
-    <div class="mt-10">
-
-        <a href="{% url 'generate_timetable' %}">
-
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-10 text-white shadow-xl hover:shadow-2xl transition">
-
-                <h2 class="text-4xl font-bold">
-                    Generate Timetable
-                </h2>
-
-                <p class="mt-4 text-blue-100">
-                    Automatically generate conflict-free timetables for
-                    {% if department %}
-                        {{ department.name }}
-                    {% else %}
-                        your department
-                    {% endif %}
-                    using smart scheduling algorithms.
                 </p>
 
-                <div class="mt-6 inline-block bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold">
-                    Generate Now
-                </div>
+                <h2 class="text-3xl
+                           sm:text-4xl
+                           font-black
+                           text-slate-900
+                           mt-2">
+
+                    Academic Resources
+
+                </h2>
+
+                <p class="text-slate-500 mt-2">
+
+                    Click any card to view complete details.
+
+                </p>
 
             </div>
 
-        </a>
+        </div>
+
+
+
+        <!-- =====================================================
+             CLICKABLE STATISTIC CARDS
+        ====================================================== -->
+
+        <div class="grid
+                    grid-cols-1
+                    sm:grid-cols-2
+                    xl:grid-cols-3
+                    gap-6">
+
+
+            <!-- =============================================
+     PROGRAMS ASSIGNED TO DEPARTMENT
+============================================== -->
+
+<div class="relative
+            h-full
+            overflow-hidden
+            bg-white
+            border border-slate-200
+            rounded-3xl
+            p-7
+            shadow-sm">
+
+
+    <!-- BACKGROUND DECORATION -->
+
+    <div class="absolute top-0 right-0
+                w-32 h-32
+                bg-cyan-100
+                rounded-full
+                blur-3xl
+                opacity-70">
+    </div>
+
+
+    <div class="relative z-10">
+
+
+        <!-- ICON AND COUNT -->
+
+        <div class="flex items-start justify-between gap-4">
+
+
+            <!-- ICON -->
+
+            <div class="w-14 h-14
+                        flex items-center justify-center
+                        bg-cyan-50
+                        text-cyan-600
+                        rounded-2xl">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.8"
+                    stroke="currentColor"
+                    class="w-7 h-7">
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3.75 21h16.5M4.5 3h15v13.5h-15V3Zm3 3h9m-9 3h9m-9 3h5.25"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <!-- TOTAL PROGRAM COUNT -->
+
+            <div class="text-right">
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wider
+                          font-semibold
+                          text-slate-400">
+
+                    Total
+
+                </p>
+
+                <p class="text-3xl
+                          font-black
+                          text-cyan-600">
+
+                    {{ total_programs }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <p class="mt-7
+                  text-sm
+                  uppercase
+                  tracking-wider
+                  font-semibold
+                  text-slate-500">
+
+            Department Programs
+
+        </p>
+
+
+        <h3 class="text-2xl
+                   font-black
+                   text-slate-900
+                   mt-2">
+
+            Assigned Programs
+
+        </h3>
+
+
+        <!-- PROGRAM LIST -->
+
+        <div class="mt-5
+                    space-y-3
+                    max-h-52
+                    overflow-y-auto
+                    pr-2">
+
+            {% for program in programs %}
+
+                <div class="flex items-center gap-3
+                            bg-cyan-50
+                            border border-cyan-100
+                            rounded-xl
+                            px-4 py-3">
+
+
+                    <!-- SMALL INDICATOR -->
+
+                    <span class="w-2.5 h-2.5
+                                 bg-cyan-500
+                                 rounded-full
+                                 flex-shrink-0">
+                    </span>
+
+
+                    <!-- PROGRAM NAME -->
+
+                    <span class="text-sm
+                                 font-bold
+                                 text-slate-700">
+
+                        {{ program.name }}
+
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="bg-slate-50
+                            border border-slate-200
+                            rounded-xl
+                            px-4 py-5
+                            text-center">
+
+                    <p class="text-sm
+                              font-semibold
+                              text-slate-500">
+
+                        No Program Assigned
+
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- DEPARTMENT INFORMATION -->
+
+        {% if request.user.department %}
+
+            <div class="mt-5
+                        pt-4
+                        border-t border-slate-100">
+
+                <p class="text-xs text-slate-500">
+
+                    Programs under
+
+                    <span class="font-bold text-cyan-700">
+
+                        {{ request.user.department.name }}
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        {% endif %}
 
     </div>
 
 </div>
 
+            <!-- =============================================
+                 TEACHERS
+            ============================================== -->
+
+            <a
+                href="{% url 'upload_teachers' %}"
+                class="group block">
+
+                <div class="relative
+                            h-full
+                            overflow-hidden
+                            bg-white
+                            border border-slate-200
+                            rounded-3xl
+                            p-7
+                            shadow-sm
+                            hover:shadow-2xl
+                            hover:-translate-y-1.5
+                            hover:border-blue-200
+                            transition-all duration-300">
+
+
+                    <div class="absolute top-0 right-0
+                                w-32 h-32
+                                bg-blue-100
+                                rounded-full
+                                blur-3xl
+                                opacity-0
+                                group-hover:opacity-80
+                                transition">
+                    </div>
+
+
+                    <div class="relative z-10">
+
+                        <div class="flex items-start justify-between gap-4">
+
+
+                            <div class="w-14 h-14
+                                        flex items-center justify-center
+                                        bg-blue-50
+                                        text-blue-600
+                                        rounded-2xl
+                                        group-hover:bg-blue-600
+                                        group-hover:text-white
+                                        transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-7 h-7">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+
+                            <span class="w-10 h-10
+                                         flex items-center justify-center
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-500
+                                         group-hover:bg-blue-600
+                                         group-hover:text-white
+                                         group-hover:translate-x-1
+                                         transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="mt-7
+                                  text-sm
+                                  uppercase
+                                  tracking-wider
+                                  font-semibold
+                                  text-slate-500">
+
+                            Total Teachers
+
+                        </p>
+
+
+                        <h3 class="text-5xl
+                                   font-black
+                                   text-slate-900
+                                   mt-2">
+
+                            {{ total_teachers }}
+
+                        </h3>
+
+
+                        <div class="mt-5
+                                    flex items-center gap-2
+                                    text-sm
+                                    font-semibold
+                                    text-blue-600">
+
+                            View all teachers
+
+                            <span class="group-hover:translate-x-1 transition">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =============================================
+                 STUDENTS
+            ============================================== -->
+
+            <a
+                href="{% url 'upload_students' %}"
+                class="group block">
+
+                <div class="relative
+                            h-full
+                            overflow-hidden
+                            bg-white
+                            border border-slate-200
+                            rounded-3xl
+                            p-7
+                            shadow-sm
+                            hover:shadow-2xl
+                            hover:-translate-y-1.5
+                            hover:border-emerald-200
+                            transition-all duration-300">
+
+
+                    <div class="absolute top-0 right-0
+                                w-32 h-32
+                                bg-emerald-100
+                                rounded-full
+                                blur-3xl
+                                opacity-0
+                                group-hover:opacity-80
+                                transition">
+                    </div>
+
+
+                    <div class="relative z-10">
+
+                        <div class="flex items-start justify-between gap-4">
+
+
+                            <div class="w-14 h-14
+                                        flex items-center justify-center
+                                        bg-emerald-50
+                                        text-emerald-600
+                                        rounded-2xl
+                                        group-hover:bg-emerald-600
+                                        group-hover:text-white
+                                        transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-7 h-7">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72M18 18.72v-.003c0-1.042-.283-2.019-.777-2.857M18 18.72v.003A11.959 11.959 0 0 1 12 20.25c-2.186 0-4.235-.585-6-1.607v-.003m12 0a5.971 5.971 0 0 0-.941-3.119m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.77m10.117 0a3 3 0 0 0-4.682-2.72M6 18.72a9.094 9.094 0 0 1-3.741-.479 3 3 0 0 1 4.682-2.72M6 18.72v-.003c0-1.042.283-2.019.777-2.857"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+
+                            <span class="w-10 h-10
+                                         flex items-center justify-center
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-500
+                                         group-hover:bg-emerald-600
+                                         group-hover:text-white
+                                         group-hover:translate-x-1
+                                         transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="mt-7
+                                  text-sm
+                                  uppercase
+                                  tracking-wider
+                                  font-semibold
+                                  text-slate-500">
+
+                            Total Students
+
+                        </p>
+
+
+                        <h3 class="text-5xl
+                                   font-black
+                                   text-slate-900
+                                   mt-2">
+
+                            {{ total_students }}
+
+                        </h3>
+
+
+                        <div class="mt-5
+                                    flex items-center gap-2
+                                    text-sm
+                                    font-semibold
+                                    text-emerald-600">
+
+                            View all students
+
+                            <span class="group-hover:translate-x-1 transition">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =============================================
+                 ROOMS
+            ============================================== -->
+
+            <a
+                href="{% url 'add_rooms' %}"
+                class="group block">
+
+                <div class="relative
+                            h-full
+                            overflow-hidden
+                            bg-white
+                            border border-slate-200
+                            rounded-3xl
+                            p-7
+                            shadow-sm
+                            hover:shadow-2xl
+                            hover:-translate-y-1.5
+                            hover:border-purple-200
+                            transition-all duration-300">
+
+
+                    <div class="absolute top-0 right-0
+                                w-32 h-32
+                                bg-purple-100
+                                rounded-full
+                                blur-3xl
+                                opacity-0
+                                group-hover:opacity-80
+                                transition">
+                    </div>
+
+
+                    <div class="relative z-10">
+
+                        <div class="flex items-start justify-between gap-4">
+
+
+                            <div class="w-14 h-14
+                                        flex items-center justify-center
+                                        bg-purple-50
+                                        text-purple-600
+                                        rounded-2xl
+                                        group-hover:bg-purple-600
+                                        group-hover:text-white
+                                        transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-7 h-7">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M3.75 21h16.5M6 21V3.75A.75.75 0 0 1 6.75 3h10.5a.75.75 0 0 1 .75.75V21M9 7.5h.008v.008H9V7.5Zm0 3h.008v.008H9V10.5Zm0 3h.008v.008H9V13.5Zm3-6h.008v.008H12V7.5Zm0 3h.008v.008H12V10.5Zm0 3h.008v.008H12V13.5Zm3-6h.008v.008H15V7.5Zm0 3h.008v.008H15V10.5Zm0 3h.008v.008H15V13.5Z"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+
+                            <span class="w-10 h-10
+                                         flex items-center justify-center
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-500
+                                         group-hover:bg-purple-600
+                                         group-hover:text-white
+                                         group-hover:translate-x-1
+                                         transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="mt-7
+                                  text-sm
+                                  uppercase
+                                  tracking-wider
+                                  font-semibold
+                                  text-slate-500">
+
+                            Total Rooms
+
+                        </p>
+
+
+                        <h3 class="text-5xl
+                                   font-black
+                                   text-slate-900
+                                   mt-2">
+
+                            {{ total_rooms }}
+
+                        </h3>
+
+
+                        <div class="mt-5
+                                    flex items-center gap-2
+                                    text-sm
+                                    font-semibold
+                                    text-purple-600">
+
+                            View available rooms
+
+                            <span class="group-hover:translate-x-1 transition">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =============================================
+                 SUBJECTS
+            ============================================== -->
+
+            <a
+                href="{% url 'add_subject' %}"
+                class="group block">
+
+                <div class="relative
+                            h-full
+                            overflow-hidden
+                            bg-white
+                            border border-slate-200
+                            rounded-3xl
+                            p-7
+                            shadow-sm
+                            hover:shadow-2xl
+                            hover:-translate-y-1.5
+                            hover:border-rose-200
+                            transition-all duration-300">
+
+
+                    <div class="absolute top-0 right-0
+                                w-32 h-32
+                                bg-rose-100
+                                rounded-full
+                                blur-3xl
+                                opacity-0
+                                group-hover:opacity-80
+                                transition">
+                    </div>
+
+
+                    <div class="relative z-10">
+
+                        <div class="flex items-start justify-between gap-4">
+
+
+                            <div class="w-14 h-14
+                                        flex items-center justify-center
+                                        bg-rose-50
+                                        text-rose-600
+                                        rounded-2xl
+                                        group-hover:bg-rose-600
+                                        group-hover:text-white
+                                        transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-7 h-7">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+
+                            <span class="w-10 h-10
+                                         flex items-center justify-center
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-500
+                                         group-hover:bg-rose-600
+                                         group-hover:text-white
+                                         group-hover:translate-x-1
+                                         transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="mt-7
+                                  text-sm
+                                  uppercase
+                                  tracking-wider
+                                  font-semibold
+                                  text-slate-500">
+
+                            Total Subjects
+
+                        </p>
+
+
+                        <h3 class="text-5xl
+                                   font-black
+                                   text-slate-900
+                                   mt-2">
+
+                            {{ total_subjects }}
+
+                        </h3>
+
+
+                        <div class="mt-5
+                                    flex items-center gap-2
+                                    text-sm
+                                    font-semibold
+                                    text-rose-600">
+
+                            View all subjects
+
+                            <span class="group-hover:translate-x-1 transition">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =============================================
+                 SECTIONS
+            ============================================== -->
+
+            <a
+                href="{% url 'upload_sections' %}"
+                class="group block">
+
+                <div class="relative
+                            h-full
+                            overflow-hidden
+                            bg-white
+                            border border-slate-200
+                            rounded-3xl
+                            p-7
+                            shadow-sm
+                            hover:shadow-2xl
+                            hover:-translate-y-1.5
+                            hover:border-indigo-200
+                            transition-all duration-300">
+
+
+                    <div class="absolute top-0 right-0
+                                w-32 h-32
+                                bg-indigo-100
+                                rounded-full
+                                blur-3xl
+                                opacity-0
+                                group-hover:opacity-80
+                                transition">
+                    </div>
+
+
+                    <div class="relative z-10">
+
+                        <div class="flex items-start justify-between gap-4">
+
+
+                            <div class="w-14 h-14
+                                        flex items-center justify-center
+                                        bg-indigo-50
+                                        text-indigo-600
+                                        rounded-2xl
+                                        group-hover:bg-indigo-600
+                                        group-hover:text-white
+                                        transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="w-7 h-7">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M3.75 5.25h16.5M3.75 9.75h16.5M3.75 14.25h16.5M3.75 18.75h16.5"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+
+                            <span class="w-10 h-10
+                                         flex items-center justify-center
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-500
+                                         group-hover:bg-indigo-600
+                                         group-hover:text-white
+                                         group-hover:translate-x-1
+                                         transition duration-300">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+
+                        <p class="mt-7
+                                  text-sm
+                                  uppercase
+                                  tracking-wider
+                                  font-semibold
+                                  text-slate-500">
+
+                            Total Sections
+
+                        </p>
+
+
+                        <h3 class="text-5xl
+                                   font-black
+                                   text-slate-900
+                                   mt-2">
+
+                            {{ total_sections }}
+
+                        </h3>
+
+
+                        <div class="mt-5
+                                    flex items-center gap-2
+                                    text-sm
+                                    font-semibold
+                                    text-indigo-600">
+
+                            View all sections
+
+                            <span class="group-hover:translate-x-1 transition">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             GENERATE TIMETABLE
+        ====================================================== -->
+
+        <div class="mt-10">
+
+            <a
+                href="{% url 'generate_timetable' %}"
+                class="group block">
+
+                <div class="relative
+                            overflow-hidden
+                            bg-gradient-to-r
+                            from-blue-600
+                            via-indigo-600
+                            to-violet-700
+                            rounded-[2rem]
+                            p-8 sm:p-10
+                            text-white
+                            shadow-xl
+                            hover:shadow-2xl
+                            hover:-translate-y-1
+                            transition-all duration-300">
+
+
+                    <div class="absolute -top-24 -right-20
+                                w-72 h-72
+                                bg-white/15
+                                rounded-full
+                                blur-3xl">
+                    </div>
+
+
+                    <div class="absolute -bottom-32 left-1/3
+                                w-80 h-80
+                                bg-cyan-300/10
+                                rounded-full
+                                blur-3xl">
+                    </div>
+
+
+                    <div class="relative z-10
+                                flex flex-col
+                                lg:flex-row
+                                lg:items-center
+                                lg:justify-between
+                                gap-8">
+
+
+                        <div>
+
+                            <div class="inline-flex items-center gap-2
+                                        bg-white/15
+                                        border border-white/20
+                                        px-4 py-2
+                                        rounded-full
+                                        text-sm
+                                        font-semibold
+                                        mb-5">
+
+                                Smart Scheduling
+
+                            </div>
+
+
+                            <h2 class="text-3xl sm:text-4xl
+                                       font-black">
+
+                                Generate Timetable
+
+                            </h2>
+
+
+                            <p class="mt-4
+                                      text-blue-100
+                                      max-w-3xl
+                                      text-lg
+                                      leading-relaxed">
+
+                                Automatically generate conflict-free timetables
+                                for
+
+                                {% if department %}
+
+                                    {{ department.name }}
+
+                                {% else %}
+
+                                    your department
+
+                                {% endif %}
+
+                                using available programs, sections, subjects,
+                                teachers, rooms and scheduling constraints.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="flex-shrink-0">
+
+                            <span class="inline-flex
+                                         items-center
+                                         justify-center
+                                         gap-3
+                                         bg-white
+                                         text-blue-700
+                                         px-7 py-4
+                                         rounded-2xl
+                                         font-bold
+                                         shadow-lg
+                                         group-hover:scale-105
+                                         transition duration-300">
+
+                                Generate Now
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="w-5 h-5">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M8.25 4.5 15.75 12l-7.5 7.5"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     SIDEBAR MOBILE SCRIPT
+====================================================== -->
+
 <script>
 
-const sidebar = document.getElementById('sidebar');
-const menuBtn = document.getElementById('menuBtn');
-const closeBtn = document.getElementById('closeBtn');
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeBtn = document.getElementById("closeBtn");
 
-if (menuBtn && sidebar) {
-    menuBtn.addEventListener('click', () => {
-        sidebar.classList.remove('-translate-x-full');
-    });
-}
 
-if (closeBtn && sidebar) {
-    closeBtn.addEventListener('click', () => {
-        sidebar.classList.add('-translate-x-full');
-    });
-}
+    if (menuBtn && sidebar) {
+
+        menuBtn.addEventListener("click", () => {
+
+            sidebar.classList.remove("-translate-x-full");
+
+        });
+
+    }
+
+
+    if (closeBtn && sidebar) {
+
+        closeBtn.addEventListener("click", () => {
+
+            sidebar.classList.add("-translate-x-full");
+
+        });
+
+    }
 
 </script>
 
 {% endblock %}
+

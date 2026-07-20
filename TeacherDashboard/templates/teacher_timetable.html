@@ -1,174 +1,729 @@
 {% extends 'base.html' %}
 
-{% block title %}My Timetable{% endblock %}
+
+{% block title %}
+
+    My Timetable
+
+{% endblock %}
+
 
 {% block content %}
 
-<div class="min-h-screen bg-gray-100 p-6">
 
-    <div class="max-w-7xl mx-auto">
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
 
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-8 mb-8 text-white">
-            <h1 class="text-4xl font-bold">My Timetable</h1>
-            <p class="mt-2 text-indigo-100">
-                View your complete teaching schedule.
-            </p>
-        </div>
 
-        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+    <div class="max-w-[1600px]
+                mx-auto">
 
-            <div class="p-6 border-b">
-                <h2 class="text-2xl font-bold text-gray-800">
-                    Teaching Schedule
-                </h2>
-            </div>
 
-<div class="overflow-x-auto ">
+        {% if teacher %}
 
-    <table class="min-w-full bg-white">
 
-        <thead>
+            <!-- ==================================================
+                 PAGE HEADER
+            =================================================== -->
 
-            <tr class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white uppercase text-sm tracking-wider">
+            <div class="bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8
+                        text-white">
 
-                <th class="px-6 py-4 text-left">
-                    Day
-                </th>
 
-                <th class="px-6 py-4 text-center">
-                    Start Time
-                </th>
+                <div class="flex
+                            flex-col
+                            lg:flex-row
+                            lg:items-center
+                            lg:justify-between
+                            gap-6">
 
-                <th class="px-6 py-4 text-center">
-                    End Time
-                </th>
 
-                <th class="px-6 py-4 text-center">
-                    Subject
-                </th>
-                <th class="px-6 py-4 text-center">
-                    Subject Type
-                </th>
-                <th class="px-6 py-4 text-center">
-                    Semester
-                </th>
+                    <!-- TITLE -->
 
-                <th class="px-6 py-4 text-center">
-                    Section
-                </th>
-                <th class ="px-6 py-4 text-center">
-                    Building
-                </th>
-                <th class ="px-6 py-4 text-center">
-                    Room
-                </th>
+                    <div>
 
-            </tr>
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wider">
 
-        </thead>
+                            Teaching Schedule
 
-        <tbody class="divide-y divide-gray-200">
-
-            {% for tt in timetables %}
-
-            <tr class="hover:bg-indigo-50 transition duration-200">
-
-                <td class="px-6 py-4 font-semibold text-indigo-700 text-left" >
-                    {{ tt.time_slot.day }}
-                </td>
-
-                <td class="px-6 py-4 text-gray-700 text-center">
-    {{ tt.time_slot.start_time|time:"h:i A" }}
-</td>
-
-<td class="px-6 py-4 text-gray-700 text-center">
-    {{ tt.time_slot.end_time|time:"h:i A" }}
-</td>
-
-               <td class="px-6 py-4 text-center">
-
-    <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold inline-block">
-    {{ tt.subject.subject_name }}
-
-    {% if tt.subject.subject_code %}
-        <br>
-        <span class="text-xs text-indigo-500">
-            {{ tt.subject.subject_code }}
-        </span>
-    {% endif %}
-</span>
-</td>
-                
-                <td class="px-6 py-4 text-center">
-
-                   <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">
-    {{ tt.subject.subject_type|title }}
-</span>
-                </td>
-
-                <td class="px-6 py-4 text-center">
-
-                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
-                        Sem-{{ tt.section.semester }}
-                    </span>
-
-                </td>
-
-                <td class="px-6 py-4 font-medium text-gray-800 text-center">
-                    {{ tt.section.section_name }}
-                </td>
-                                <td class="px-6 py-4 text-center">
-
-                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
-                       {{ tt.room.building.building_name}} - {{tt.room.building.building_number}}
-                    </span>
-
-                </td>
-                <td class="px-6 py-4 text-center">
-
-                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
-                        {{ tt.room.room_number }}
-                    </span>
-
-                </td>
-
-            </tr>
-
-            {% empty %}
-
-            <tr>
-
-                <td colspan="7" class="text-center py-12">
-
-                    <div class="flex flex-col items-center">
-
-                        
-
-                        <p class="text-lg font-semibold text-gray-500">
-                            No Timetable Assigned
                         </p>
 
-                        <p class="text-sm text-gray-400 mt-1">
-                            Your teaching schedule will appear here.
+
+                        <h1 class="text-4xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   mt-2">
+
+                            My Timetable
+
+                        </h1>
+
+
+                        <p class="text-indigo-100
+                                  text-lg
+                                  mt-3">
+
+                            {{ teacher.name }}
+
+                            {% if teacher.department %}
+
+                                &nbsp;|&nbsp;
+
+                                {{ teacher.department.name }}
+
+                            {% endif %}
+
                         </p>
 
                     </div>
 
-                </td>
 
-            </tr>
+                    <!-- DOWNLOAD BUTTONS -->
 
-            {% endfor %}
+                    <div class="flex
+                                flex-col
+                                sm:flex-row
+                                gap-3">
 
-        </tbody>
 
-    </table>
+                        <!-- PDF -->
 
-</div>
-        </div>
+                        <a href="{% url 'download_teacher_timetable_pdf' %}"
+                           class="inline-flex
+                                  items-center
+                                  justify-center
+                                  gap-2
+                                  bg-white
+                                  hover:bg-red-50
+                                  text-red-700
+                                  px-5
+                                  py-3
+                                  rounded-xl
+                                  font-bold
+                                  shadow-md
+                                  transition">
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2h-5l-2-2H6a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+
+                            </svg>
+
+
+                            Download PDF
+
+                        </a>
+
+
+                        <!-- EXCEL -->
+
+                        <a href="{% url 'download_teacher_timetable_excel' %}"
+                           class="inline-flex
+                                  items-center
+                                  justify-center
+                                  gap-2
+                                  bg-white
+                                  hover:bg-green-50
+                                  text-green-700
+                                  px-5
+                                  py-3
+                                  rounded-xl
+                                  font-bold
+                                  shadow-md
+                                  transition">
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M9 17v-2m3 2v-4m3 4V9M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+
+                            </svg>
+
+
+                            Download Excel
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 TIMETABLE CARD
+            =================================================== -->
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-3xl
+                        shadow-xl
+                        overflow-hidden">
+
+
+                <!-- TABLE TITLE -->
+
+                <div class="px-6
+                            md:px-8
+                            py-6
+                            border-b
+                            border-slate-200">
+
+
+                    <h2 class="text-2xl
+                               font-bold
+                               text-slate-900">
+
+                        Weekly Teaching Schedule
+
+                    </h2>
+
+
+                    <p class="text-slate-500
+                              mt-1">
+
+                        Your classes are organized by
+                        day and scheduled time.
+
+                    </p>
+
+                </div>
+
+
+                {% if time_slots %}
+
+
+                    <!-- ==================================================
+                         TIMETABLE
+                    =================================================== -->
+
+                    <div class="overflow-x-auto">
+
+
+                        <table class="min-w-max
+                                      w-full
+                                      border-collapse">
+
+
+                            <!-- ==================================================
+                                 TIME ROW
+                            =================================================== -->
+
+                            <thead>
+
+
+                                <tr class="bg-slate-900
+                                           text-white">
+
+
+                                    <!-- DAY HEADER -->
+
+                                    <th class="sticky
+                                               left-0
+                                               z-20
+                                               bg-slate-900
+                                               min-w-[130px]
+                                               px-5
+                                               py-5
+                                               text-center
+                                               text-sm
+                                               font-bold
+                                               border-r
+                                               border-slate-700">
+
+                                        Day
+
+                                    </th>
+
+
+                                    <!-- TIME HEADERS -->
+
+                                    {% for slot in time_slots %}
+
+
+                                        <th class="min-w-[210px]
+                                                   px-5
+                                                   py-5
+                                                   text-center
+                                                   border-r
+                                                   border-slate-700">
+
+                                            <p class="text-sm
+                                                      font-bold">
+
+                                                {{ slot.start_time|time:"h:i A" }}
+
+                                            </p>
+
+                                            <p class="text-xs
+                                                      text-slate-300
+                                                      mt-1">
+
+                                                to
+
+                                            </p>
+
+                                            <p class="text-sm
+                                                      font-bold
+                                                      mt-1">
+
+                                                {{ slot.end_time|time:"h:i A" }}
+
+                                            </p>
+
+                                        </th>
+
+
+                                    {% endfor %}
+
+
+                                </tr>
+
+
+                            </thead>
+
+
+                            <!-- ==================================================
+                                 DAY ROWS
+                            =================================================== -->
+
+                            <tbody class="divide-y
+                                          divide-slate-200">
+
+
+                                {% for row in schedule_rows %}
+
+
+                                    <tr>
+
+
+                                        <!-- DAY -->
+
+                                        <td class="sticky
+                                                   left-0
+                                                   z-10
+                                                   bg-indigo-50
+                                                   border-r
+                                                   border-indigo-100
+                                                   px-5
+                                                   py-6
+                                                   text-center
+                                                   align-middle">
+
+                                            <span class="font-bold
+                                                         text-indigo-800">
+
+                                                {{ row.day }}
+
+                                            </span>
+
+                                        </td>
+
+
+                                        <!-- ==================================================
+                                             TIME SLOT CELLS
+                                        =================================================== -->
+
+                                        {% for cell in row.cells %}
+
+
+                                            <td class="border-r
+                                                       border-slate-200
+                                                       px-3
+                                                       py-4
+                                                       align-top
+                                                       min-w-[210px]">
+
+
+                                                {% if cell.entries %}
+
+
+                                                    <div class="space-y-3">
+
+
+                                                        {% for tt in cell.entries %}
+
+
+                                                            <div class="bg-white
+                                                                        border
+                                                                        border-indigo-200
+                                                                        rounded-xl
+                                                                        p-4
+                                                                        shadow-sm">
+
+
+                                                                <!-- SUBJECT -->
+
+                                                                <div class="flex
+                                                                            items-start
+                                                                            justify-between
+                                                                            gap-2">
+
+
+                                                                    <div>
+
+                                                                        <p class="font-bold
+                                                                                  text-slate-900">
+
+                                                                            {{ tt.subject.subject_name }}
+
+                                                                        </p>
+
+
+                                                                        {% if tt.subject.subject_code %}
+
+                                                                            <p class="text-xs
+                                                                                      text-slate-500
+                                                                                      mt-1">
+
+                                                                                {{ tt.subject.subject_code }}
+
+                                                                            </p>
+
+                                                                        {% endif %}
+
+                                                                    </div>
+
+
+                                                                    <!-- TYPE -->
+
+                                                                    {% if tt.subject.subject_type == "lab" %}
+
+                                                                        <span class="bg-purple-100
+                                                                                     text-purple-700
+                                                                                     px-2
+                                                                                     py-1
+                                                                                     rounded-full
+                                                                                     text-xs
+                                                                                     font-bold">
+
+                                                                            Lab
+
+                                                                        </span>
+
+                                                                    {% else %}
+
+                                                                        <span class="bg-green-100
+                                                                                     text-green-700
+                                                                                     px-2
+                                                                                     py-1
+                                                                                     rounded-full
+                                                                                     text-xs
+                                                                                     font-bold">
+
+                                                                            Theory
+
+                                                                        </span>
+
+                                                                    {% endif %}
+
+
+                                                                </div>
+
+
+                                                                <!-- ACADEMIC INFO -->
+
+                                                                <div class="mt-3
+                                                                            pt-3
+                                                                            border-t
+                                                                            border-slate-100
+                                                                            text-sm
+                                                                            text-slate-600
+                                                                            space-y-1">
+
+
+                                                                    <p>
+
+                                                                        {{ tt.section.program.name }}
+
+                                                                    </p>
+
+
+                                                                    <p>
+
+                                                                        Semester
+                                                                        {{ tt.section.semester }}
+
+                                                                        &nbsp;|&nbsp;
+
+                                                                        Section
+                                                                        {{ tt.section.section_name }}
+
+                                                                    </p>
+
+
+                                                                </div>
+
+
+                                                                <!-- ROLE -->
+
+                                                                <div class="mt-3">
+
+
+                                                                    {% if tt.teacher_id == teacher.id %}
+
+                                                                        <span class="inline-flex
+                                                                                     bg-blue-50
+                                                                                     text-blue-700
+                                                                                     border
+                                                                                     border-blue-100
+                                                                                     px-2.5
+                                                                                     py-1
+                                                                                     rounded-lg
+                                                                                     text-xs
+                                                                                     font-semibold">
+
+                                                                            Main Teacher
+
+                                                                        </span>
+
+                                                                    {% else %}
+
+                                                                        <span class="inline-flex
+                                                                                     bg-purple-50
+                                                                                     text-purple-700
+                                                                                     border
+                                                                                     border-purple-100
+                                                                                     px-2.5
+                                                                                     py-1
+                                                                                     rounded-lg
+                                                                                     text-xs
+                                                                                     font-semibold">
+
+                                                                            Assistant Teacher
+
+                                                                        </span>
+
+                                                                    {% endif %}
+
+
+                                                                </div>
+
+
+                                                                <!-- LOCATION -->
+
+                                                                <div class="mt-3
+                                                                            text-xs
+                                                                            text-slate-500">
+
+
+                                                                    {% if tt.room %}
+
+
+                                                                        {% if tt.room.building %}
+
+                                                                            <p>
+
+                                                                                {{ tt.room.building.building_name }}
+
+                                                                                {% if tt.room.building.building_number %}
+
+                                                                                    -
+                                                                                    {{ tt.room.building.building_number }}
+
+                                                                                {% endif %}
+
+                                                                            </p>
+
+                                                                        {% endif %}
+
+
+                                                                        <p class="mt-1
+                                                                                  font-semibold
+                                                                                  text-slate-700">
+
+                                                                            Room
+                                                                            {{ tt.room.room_number }}
+
+                                                                        </p>
+
+
+                                                                    {% else %}
+
+
+                                                                        <p>
+
+                                                                            Room Not Assigned
+
+                                                                        </p>
+
+
+                                                                    {% endif %}
+
+
+                                                                </div>
+
+
+                                                            </div>
+
+
+                                                        {% endfor %}
+
+
+                                                    </div>
+
+
+                                                {% else %}
+
+
+                                                    <!-- FREE PERIOD -->
+
+                                                    <div class="h-full
+                                                                min-h-[130px]
+                                                                flex
+                                                                items-center
+                                                                justify-center">
+
+                                                        <span class="text-sm
+                                                                     text-slate-400
+                                                                     font-medium">
+
+                                                            ---
+
+                                                        </span>
+
+                                                    </div>
+
+
+                                                {% endif %}
+
+
+                                            </td>
+
+
+                                        {% endfor %}
+
+
+                                    </tr>
+
+
+                                {% endfor %}
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- ==================================================
+                         NO TIMETABLE
+                    =================================================== -->
+
+                    <div class="text-center
+                                py-16
+                                px-6">
+
+
+                        <h3 class="text-xl
+                                   font-bold
+                                   text-slate-800">
+
+                            No Timetable Available
+
+                        </h3>
+
+
+                        <p class="text-slate-500
+                                  mt-2">
+
+                            Your teaching schedule has not
+                            been generated yet.
+
+                        </p>
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ==================================================
+                 TEACHER PROFILE NOT FOUND
+            =================================================== -->
+
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        border
+                        border-red-200
+                        rounded-3xl
+                        shadow-xl
+                        p-10
+                        text-center">
+
+
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900">
+
+                    Teacher Profile Not Found
+
+                </h1>
+
+
+                <p class="text-slate-500
+                          mt-3">
+
+                    Your login account is not linked
+                    with a teacher profile.
+                    Please contact the administrator.
+
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
 
     </div>
 
 </div>
+
 
 {% endblock %}

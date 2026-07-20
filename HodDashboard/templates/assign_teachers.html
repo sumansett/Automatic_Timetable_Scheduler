@@ -1,66 +1,178 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block content %}
-{% include 'hod_sidebar.html' %}
 
-<div class="min-h-screen bg-gray-100 p-8">
 
-    <div class="max-w-6xl mx-auto">
 
-        <!-- PAGE HEADER -->
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white rounded-3xl shadow-2xl p-8 mb-10">
+<div class="min-h-screen bg-slate-100 px-4 py-8 lg:px-8">
 
-            <h1 class="text-5xl font-extrabold mb-3">
+    <div class="mx-auto max-w-7xl">
+
+
+        <!-- ==================================================
+             PAGE HEADER
+        =================================================== -->
+
+        <div class="mb-8 rounded-3xl
+                    bg-gradient-to-r
+                    from-indigo-700 to-purple-700
+                    p-8 text-white shadow-xl">
+
+            <h1 class="text-4xl font-extrabold">
                 Assign Teachers
             </h1>
 
-            <p class="text-indigo-100 text-lg">
-                Assign subject teachers section wise
+            <p class="mt-3 text-indigo-100">
+
+                Department:
+
+                <span class="font-bold text-white">
+                    {{ department.name }}
+                </span>
+
+            </p>
+
+            <p class="mt-2 text-sm text-indigo-100">
+
+                Select Program, Section and Subject before
+                assigning the Main Teacher and optional
+                Lab Assistant.
+
             </p>
 
         </div>
 
-        
-        <!-- FORM -->
-        <div class="bg-white rounded-3xl shadow-2xl p-8 mb-10">
+
+        <!-- ==================================================
+             ASSIGNMENT FORM
+        =================================================== -->
+
+        <div class="mb-10 rounded-3xl
+                    bg-white p-7 shadow-xl lg:p-9">
+
+            <div class="mb-8">
+
+                <h2 class="text-2xl font-bold text-slate-900">
+                    Create Teacher Assignment
+                </h2>
+
+                <p class="mt-2 text-sm text-slate-500">
+
+                    Only eligible teachers with enough remaining
+                    weekly capacity will appear.
+
+                </p>
+
+            </div>
+
 
             <form method="POST">
 
                 {% csrf_token %}
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-                    <!-- SECTION -->
+                <div class="grid gap-6 md:grid-cols-2
+                            xl:grid-cols-3">
+
+
+                    <!-- ======================================
+                         PROGRAM
+                    ======================================= -->
+
                     <div>
 
-                        <label class="block text-lg font-bold mb-3 text-gray-700">
-                            Select Section
+                        <label
+                            for="program"
+                            class="mb-2 block font-semibold
+                                   text-slate-700"
+                        >
+                            Program
                         </label>
 
                         <select
-                            name="section"
-                            id="section"
-                            onchange="filterSubjectsAndTeachers()"
-                            class="w-full p-4 border rounded-2xl"
+                            id="program"
+                            name="program"
+                            class="w-full rounded-xl border
+                                   border-slate-300 bg-white
+                                   p-3.5 outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4
+                                   focus:ring-indigo-100"
                             required
                         >
 
                             <option value="">
-                                Choose Section
+                                Select Program
+                            </option>
+
+                            {% for program in programs %}
+
+                                <option value="{{ program.id }}">
+
+                                    {{ program.name }}
+
+                                </option>
+
+                            {% empty %}
+
+                                <option value="" disabled>
+                                    No active Program available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION
+                    ======================================= -->
+
+                    <div>
+
+                        <label
+                            for="section"
+                            class="mb-2 block font-semibold
+                                   text-slate-700"
+                        >
+                            Section
+                        </label>
+
+                        <select
+                            id="section"
+                            name="section"
+                            class="w-full rounded-xl border
+                                   border-slate-300 bg-white
+                                   p-3.5 outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4
+                                   focus:ring-indigo-100
+                                   disabled:cursor-not-allowed
+                                   disabled:bg-slate-100
+                                   disabled:text-slate-400"
+                            required
+                            disabled
+                        >
+
+                            <option value="">
+                                Select Program First
                             </option>
 
                             {% for section in sections %}
 
-                                <option value="{{ section.id }}">
+                                <option
+                                    value="{{ section.id }}"
+                                    data-program="{{ section.program_id }}"
+                                    data-year="{{ section.year }}"
+                                    data-semester="{{ section.semester }}"
+                                >
 
-                                    {{ section.department.name }}
-                                    -
                                     Year {{ section.year }}
-                                    -
-                                    Sem {{ section.semester }}
-                                    -
-                                    Section {{ section.section_name }}
+                                    — Semester {{ section.semester }}
+                                    — Section {{ section.section_name }}
 
                                 </option>
 
@@ -70,81 +182,159 @@
 
                     </div>
 
-                    <!-- SUBJECT -->
+
+                    <!-- ======================================
+                         SUBJECT
+                    ======================================= -->
+
                     <div>
 
-                        <label class="block text-lg font-bold mb-3 text-gray-700">
-                            Select Subject
+                        <label
+                            for="subject"
+                            class="mb-2 block font-semibold
+                                   text-slate-700"
+                        >
+                            Subject
                         </label>
 
                         <select
-                            name="subject"
                             id="subject"
-                            onchange="filterTeachers()"
-                            class="w-full p-4 border rounded-2xl"
+                            name="subject"
+                            class="w-full rounded-xl border
+                                   border-slate-300 bg-white
+                                   p-3.5 outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4
+                                   focus:ring-indigo-100
+                                   disabled:cursor-not-allowed
+                                   disabled:bg-slate-100
+                                   disabled:text-slate-400"
                             required
+                            disabled
                         >
 
                             <option value="">
-                                Choose Subject
+                                Select Section First
                             </option>
 
                         </select>
 
                     </div>
 
-                    <!-- MAIN TEACHER -->
+
+                    <!-- ======================================
+                         MAIN TEACHER
+                    ======================================= -->
+
                     <div>
 
-                        <label class="block text-lg font-bold mb-3 text-gray-700">
+                        <label
+                            for="teacher"
+                            class="mb-2 block font-semibold
+                                   text-slate-700"
+                        >
                             Main Teacher
                         </label>
 
                         <select
-                            name="teacher"
                             id="teacher"
-                            class="w-full p-4 border rounded-2xl"
+                            name="teacher"
+                            class="w-full rounded-xl border
+                                   border-slate-300 bg-white
+                                   p-3.5 outline-none transition
+                                   focus:border-emerald-500
+                                   focus:ring-4
+                                   focus:ring-emerald-100
+                                   disabled:cursor-not-allowed
+                                   disabled:bg-slate-100
+                                   disabled:text-slate-400"
                             required
+                            disabled
                         >
 
                             <option value="">
-                                Select Teacher
+                                Select Subject First
                             </option>
 
                         </select>
 
                     </div>
 
-                    <!-- ASSISTANT TEACHER -->
-                    <div id="assistant_div">
 
-                        <label class="block text-lg font-bold mb-3 text-gray-700">
+                    <!-- ======================================
+                         ASSISTANT TEACHER
+                    ======================================= -->
+
+                    <div
+                        id="assistant_div"
+                        class="hidden"
+                    >
+
+                        <label
+                            for="assistant_teacher"
+                            class="mb-2 block font-semibold
+                                   text-slate-700"
+                        >
                             Assistant Teacher
-                            <span class="text-sm text-gray-500">
-                                (Only For Lab)
+
+                            <span class="font-normal text-slate-400">
+                                (Optional for Lab)
                             </span>
                         </label>
 
                         <select
-                            name="assistant_teacher"
                             id="assistant_teacher"
-                            class="w-full p-4 border rounded-2xl"
+                            name="assistant_teacher"
+                            class="w-full rounded-xl border
+                                   border-slate-300 bg-white
+                                   p-3.5 outline-none transition
+                                   focus:border-amber-500
+                                   focus:ring-4
+                                   focus:ring-amber-100"
                         >
 
                             <option value="">
-                                No Assistant
+                                No Assistant Teacher
                             </option>
 
                         </select>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SUBJECT INFORMATION
+                    ======================================= -->
+
+                    <div
+                        id="subject_information"
+                        class="hidden rounded-xl border
+                               border-indigo-100 bg-indigo-50
+                               p-4"
+                    >
+
+                        <p class="text-sm font-semibold text-indigo-900">
+                            Selected Subject
+                        </p>
+
+                        <p
+                            id="subject_information_text"
+                            class="mt-2 text-sm text-indigo-700"
+                        >
+                        </p>
 
                     </div>
 
                 </div>
 
-                <!-- BUTTON -->
+
                 <button
                     type="submit"
-                    class="mt-10 w-full bg-indigo-700 hover:bg-indigo-800 text-white py-4 rounded-2xl text-xl font-bold transition duration-300"
+                    class="mt-8 w-full rounded-xl
+                           bg-indigo-700 px-6 py-4
+                           text-lg font-bold text-white
+                           shadow-md transition
+                           hover:bg-indigo-800"
                 >
                     Assign Teacher
                 </button>
@@ -153,41 +343,68 @@
 
         </div>
 
-        <!-- ASSIGNMENT TABLE -->
-        <div class="bg-white rounded-3xl shadow-2xl p-8">
 
-            <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
+        <!-- ==================================================
+             CURRENT ASSIGNMENTS
+        =================================================== -->
+
+        <div class="rounded-3xl bg-white
+                    p-7 shadow-xl lg:p-9">
+
+            <div class="mb-8 flex flex-col gap-4
+                        md:flex-row md:items-center
+                        md:justify-between">
 
                 <div>
 
-                    <h2 class="text-3xl font-bold text-purple-700">
+                    <h2 class="text-2xl font-bold text-slate-900">
                         Current Assignments
                     </h2>
 
-                    <p class="text-gray-500 mt-2">
-                        Select a section below to view only that section teacher assignments.
+                    <p class="mt-2 text-sm text-slate-500">
+
+                        Filter the assignment list by Section.
+
                     </p>
 
                 </div>
 
-                <div class="bg-indigo-100 text-indigo-700 px-5 py-2 rounded-xl font-bold">
-                    Total :
+                <div class="rounded-xl bg-indigo-100
+                            px-5 py-2 font-bold
+                            text-indigo-700">
+
+                    Total Assignments:
                     {{ assignments.count }}
+
                 </div>
 
             </div>
 
-            <!-- VIEW ASSIGNMENTS FILTER DROPDOWN -->
-            <div class="mb-8 bg-gray-50 border border-gray-200 rounded-2xl p-6">
 
-                <label class="block text-lg font-bold mb-3 text-gray-700">
-                    View Assignments By Section
+            <!-- ==============================================
+                 ASSIGNMENT SECTION FILTER
+            =============================================== -->
+
+            <div class="mb-8 rounded-2xl border
+                        border-slate-200 bg-slate-50 p-5">
+
+                <label
+                    for="assignment_section_filter"
+                    class="mb-2 block font-semibold
+                           text-slate-700"
+                >
+                    View Assignments by Section
                 </label>
 
                 <select
                     id="assignment_section_filter"
-                    onchange="filterAssignmentTableByDropdown()"
-                    class="w-full md:w-1/2 p-4 border rounded-2xl bg-white"
+                    class="w-full rounded-xl border
+                           border-slate-300 bg-white p-3.5
+                           outline-none transition
+                           focus:border-indigo-500
+                           focus:ring-4
+                           focus:ring-indigo-100
+                           md:w-2/3"
                 >
 
                     <option value="">
@@ -198,13 +415,10 @@
 
                         <option value="{{ section.id }}">
 
-                            {{ section.department.name }}
-                            -
-                            Year {{ section.year }}
-                            -
-                            Sem {{ section.semester }}
-                            -
-                            Section {{ section.section_name }}
+                            {{ section.program.name }}
+                            — Year {{ section.year }}
+                            — Semester {{ section.semester }}
+                            — Section {{ section.section_name }}
 
                         </option>
 
@@ -214,39 +428,49 @@
 
             </div>
 
-            <div class="overflow-x-auto">
 
-                <table class="w-full border-collapse">
+            <!-- ==============================================
+                 ASSIGNMENT TABLE
+            =============================================== -->
 
-                    <thead>
+            <div class="overflow-x-auto rounded-2xl
+                        border border-slate-200">
 
-                        <tr class="bg-indigo-700 text-white">
+                <table class="min-w-full">
 
-                            <th class="p-4 text-center">
+                    <thead class="bg-slate-800 text-white">
+
+                        <tr>
+
+                            <th class="px-4 py-4 text-left">
+                                Program
+                            </th>
+
+                            <th class="px-4 py-4 text-center">
                                 Section
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-4 py-4 text-left">
                                 Subject
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-4 py-4 text-center">
                                 Weekly Hours
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-4 py-4 text-center">
                                 Type
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-4 py-4 text-left">
                                 Main Teacher
                             </th>
 
-                            <th class="p-4 text-center">
-                                Assistant Teacher
+                            <th class="px-4 py-4 text-left">
+                                Assistant
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-4 py-4 text-center">
                                 Action
                             </th>
 
@@ -254,44 +478,118 @@
 
                     </thead>
 
-                    <tbody id="assignment_table_body">
+
+                    <tbody
+                        id="assignment_table_body"
+                        class="divide-y divide-slate-200"
+                    >
 
                         {% for assignment in assignments %}
 
                             <tr
-                                class="border-b hover:bg-gray-50 assignment-row"
-                                data-section="{{ assignment.section.id }}"
+                                class="assignment-row transition
+                                       hover:bg-slate-50"
+                                data-section="{{ assignment.section_id }}"
                             >
 
-                                <td class="p-4 text-center">
-                                    {{ assignment.section }}
+                                <!-- Program -->
+
+                                <td class="px-4 py-4 text-slate-700">
+
+                                    {{ assignment.section.program.name }}
+
                                 </td>
 
-                                <td class="p-4 font-semibold text-center">
 
-                                    {{ assignment.subject.subject_name }}
+                                <!-- Section -->
+
+                                <td class="px-4 py-4 text-center">
+
+                                    <div class="font-semibold text-slate-800">
+
+                                        Section
+                                        {{ assignment.section.section_name }}
+
+                                    </div>
+
+                                    <div class="mt-1 text-xs text-slate-500">
+
+                                        Year {{ assignment.section.year }}
+                                        · Semester
+                                        {{ assignment.section.semester }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Subject -->
+
+                                <td class="px-4 py-4">
+
+                                    <div class="font-semibold text-slate-800">
+
+                                        {{ assignment.subject.subject_name }}
+
+                                    </div>
 
                                     {% if assignment.subject.subject_code %}
-                                        ({{ assignment.subject.subject_code }})
+
+                                        <div class="mt-1 text-xs text-slate-500">
+
+                                            {{ assignment.subject.subject_code }}
+
+                                        </div>
+
                                     {% endif %}
 
-                                    - Sem {{ assignment.subject.semester }}
-
                                 </td>
 
-                                <td class="p-4 text-center">
+
+                                <!-- Weekly Hours -->
+
+                                <td class="px-4 py-4 text-center
+                                           text-slate-700">
+
                                     {{ assignment.subject.weekly_hours }}
-                                </td>
-
-                                <td class="p-4 text-center">
-
-                                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg">
-                                        {{ assignment.subject.subject_type|title }}
-                                    </span>
 
                                 </td>
 
-                                <td class="p-4 text-center">
+
+                                <!-- Subject Type -->
+
+                                <td class="px-4 py-4 text-center">
+
+                                    {% if assignment.subject.subject_type|lower == "lab" %}
+
+                                        <span class="inline-flex rounded-full
+                                                     bg-purple-100 px-3 py-1
+                                                     text-sm font-bold
+                                                     text-purple-700">
+
+                                            Lab
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="inline-flex rounded-full
+                                                     bg-blue-100 px-3 py-1
+                                                     text-sm font-bold
+                                                     text-blue-700">
+
+                                            Theory
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Main Teacher -->
+
+                                <td class="px-4 py-4 text-slate-700">
 
                                     {% if assignment.teacher %}
 
@@ -299,15 +597,18 @@
 
                                     {% else %}
 
-                                        <span class="text-red-500">
-                                            No Teacher
+                                        <span class="text-red-600">
+                                            Not Assigned
                                         </span>
 
                                     {% endif %}
 
                                 </td>
 
-                                <td class="p-4 text-center">
+
+                                <!-- Assistant Teacher -->
+
+                                <td class="px-4 py-4 text-slate-700">
 
                                     {% if assignment.assistant_teacher %}
 
@@ -315,21 +616,40 @@
 
                                     {% else %}
 
-                                        No Assistant
+                                        <span class="text-slate-400">
+                                            No Assistant
+                                        </span>
 
                                     {% endif %}
 
                                 </td>
 
-                                <td class="p-4 text-center">
 
-                                    <a
-                                        href="{% url 'delete_assignment' assignment.id %}"
-                                        onclick="return confirm('Delete this assignment?')"
-                                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"
+                                <!-- Delete -->
+
+                                <td class="px-4 py-4 text-center">
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'delete_assignment' assignment.id %}"
+                                        class="inline-block"
+                                        onsubmit="return confirm('Delete this teacher assignment?');"
                                     >
-                                        Delete
-                                    </a>
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="rounded-lg bg-red-600
+                                                   px-4 py-2 text-sm
+                                                   font-bold text-white
+                                                   transition
+                                                   hover:bg-red-700"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
 
                                 </td>
 
@@ -337,20 +657,37 @@
 
                         {% empty %}
 
-                            <tr>
+                            <tr id="empty_assignment_row">
 
-                                <td colspan="7" class="text-center p-8 text-gray-500">
-                                    No assignments found.
+                                <td
+                                    colspan="8"
+                                    class="px-6 py-12 text-center
+                                           text-slate-500"
+                                >
+
+                                    No teacher assignments are available.
+
                                 </td>
 
                             </tr>
 
                         {% endfor %}
 
-                        <tr id="no_assignment_row" style="display: none;">
 
-                            <td colspan="7" class="text-center p-8 text-gray-500">
-                                No assignment found for selected section.
+                        <tr
+                            id="no_assignment_filter_row"
+                            class="hidden"
+                        >
+
+                            <td
+                                colspan="8"
+                                class="px-6 py-12 text-center
+                                       text-slate-500"
+                            >
+
+                                No assignment was found for the
+                                selected Section.
+
                             </td>
 
                         </tr>
@@ -367,386 +704,870 @@
 
 </div>
 
-<!-- JAVASCRIPT -->
+
+<!-- ==================================================
+     JAVASCRIPT DATA
+=================================================== -->
+
 <script>
 
-    // ======================================
-    // SECTION DATA
-    // ======================================
-
-    const sectionData = {
-
-        {% for section in sections %}
-
-            "{{ section.id }}": {
-                department: "{{ section.department.id }}",
-                year: "{{ section.year }}",
-                semester: "{{ section.semester }}"
-            },
-
-        {% endfor %}
-
-    };
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
 
-    // ======================================
-    // SUBJECT DATA
-    // ======================================
+        // ==============================================
+        // HTML ELEMENTS
+        // ==============================================
 
-    const subjectData = [
-
-        {% for subject in subjects %}
-
-            {
-                id: "{{ subject.id }}",
-                name: "{{ subject.subject_name|escapejs }}",
-                code: "{{ subject.subject_code|default:''|escapejs }}",
-                type: "{{ subject.subject_type|lower|escapejs }}",
-                department: "{{ subject.department.id }}",
-                year: "{{ subject.year }}",
-                semester: "{{ subject.semester }}"
-            },
-
-        {% endfor %}
-
-    ];
+        const programSelect =
+            document.getElementById(
+                "program"
+            );
 
 
-    // ======================================
-    // TEACHER DATA
-    // ======================================
+        const sectionSelect =
+            document.getElementById(
+                "section"
+            );
 
-    const teacherData = {
 
-        {% for teacher in teachers %}
+        const subjectSelect =
+            document.getElementById(
+                "subject"
+            );
 
-            "{{ teacher.id }}": {
 
-                name: "{{ teacher.name|escapejs }}",
+        const teacherSelect =
+            document.getElementById(
+                "teacher"
+            );
 
-                remaining_hours: "{{ teacher.remaining_hours }}",
 
-                subjects: [
+        const assistantSelect =
+            document.getElementById(
+                "assistant_teacher"
+            );
 
-                    {% for s in teacher.subjects.all %}
 
-                        "{{ s.id }}",
+        const assistantDiv =
+            document.getElementById(
+                "assistant_div"
+            );
+
+
+        const subjectInformation =
+            document.getElementById(
+                "subject_information"
+            );
+
+
+        const subjectInformationText =
+            document.getElementById(
+                "subject_information_text"
+            );
+
+
+        // ==============================================
+        // ORIGINAL SECTION OPTIONS
+        // ==============================================
+
+        const originalSectionOptions = Array.from(
+            sectionSelect.options
+        )
+            .filter(
+                function (option) {
+
+                    return option.value;
+
+                }
+            )
+            .map(
+                function (option) {
+
+                    return option.cloneNode(
+                        true
+                    );
+
+                }
+            );
+
+
+        // ==============================================
+        // SUBJECT DATA
+        // ==============================================
+
+        const subjectData = [
+
+            {% for subject in subjects %}
+
+                {
+                    id: "{{ subject.id }}",
+
+                    programId:
+                        "{{ subject.program_id }}",
+
+                    year:
+                        "{{ subject.year }}",
+
+                    semester:
+                        "{{ subject.semester }}",
+
+                    name:
+                        "{{ subject.subject_name|escapejs }}",
+
+                    code:
+                        "{{ subject.subject_code|default:''|escapejs }}",
+
+                    type:
+                        "{{ subject.subject_type|lower|escapejs }}",
+
+                    weeklyHours:
+                        Number(
+                            "{{ subject.weekly_hours|default:0 }}"
+                        )
+                },
+
+            {% endfor %}
+
+        ];
+
+
+        // ==============================================
+        // TEACHER DATA
+        // ==============================================
+
+        const teacherData = {
+
+            {% for teacher in teachers %}
+
+                "{{ teacher.id }}": {
+
+                    name:
+                        "{{ teacher.name|escapejs }}",
+
+                    remainingHours:
+                        Number(
+                            "{{ teacher.remaining_hours_value|default:0 }}"
+                        ),
+
+                    subjectIds: [
+
+                        {% for teacher_subject in teacher.subjects.all %}
+
+                            "{{ teacher_subject.id }}",
+
+                        {% endfor %}
+
+                    ]
+
+                },
+
+            {% endfor %}
+
+        };
+
+
+        // ==============================================
+        // ALREADY ASSIGNED SUBJECTS
+        // ==============================================
+
+        const assignedData = {
+
+            {% for section in sections %}
+
+                "{{ section.id }}": [
+
+                    {% for assignment in assignments %}
+
+                        {% if assignment.section_id == section.id %}
+
+                            "{{ assignment.subject_id }}",
+
+                        {% endif %}
 
                     {% endfor %}
 
-                ]
+                ],
 
-            },
+            {% endfor %}
 
-        {% endfor %}
-
-    };
+        };
 
 
-    // ======================================
-    // ASSIGNED DATA
-    // Already assigned subjects section wise
-    // Used to hide already assigned subjects from form dropdown.
-    // ======================================
+        // ==============================================
+        // RESET SUBJECT
+        // ==============================================
 
-    const assignedData = {
+        function resetSubject() {
 
-        {% for section in sections %}
-
-            "{{ section.id }}": [
-
-                {% for assignment in assignments %}
-
-                    {% if assignment.section.id == section.id %}
-
-                        "{{ assignment.subject.id }}",
-
-                    {% endif %}
-
-                {% endfor %}
-
-            ],
-
-        {% endfor %}
-
-    };
+            subjectSelect.innerHTML =
+                '<option value="">Select Section First</option>';
 
 
-    // ======================================
-    // FILTER SUBJECTS BY SELECTED SECTION
-    // For Assign Teacher form only.
-    // Department + Year + Semester
-    // ======================================
+            subjectSelect.disabled = true;
 
-    function filterSubjectsAndTeachers() {
 
-        const sectionId =
-            document.getElementById('section').value;
+            resetTeachers();
 
-        const subjectSelect =
-            document.getElementById('subject');
-
-        const teacherSelect =
-            document.getElementById('teacher');
-
-        const assistantSelect =
-            document.getElementById('assistant_teacher');
-
-        subjectSelect.innerHTML =
-            '<option value="">Choose Subject</option>';
-
-        teacherSelect.innerHTML =
-            '<option value="">Select Teacher</option>';
-
-        assistantSelect.innerHTML =
-            '<option value="">No Assistant</option>';
-
-        document.getElementById('assistant_div').style.display =
-            'none';
-
-        if (!sectionId || !sectionData[sectionId]) {
-            return;
         }
 
-        const selectedSection =
-            sectionData[sectionId];
 
-        const assignedSubjects =
-            assignedData[sectionId] || [];
+        // ==============================================
+        // RESET TEACHERS
+        // ==============================================
 
-        let foundSubject = false;
+        function resetTeachers() {
 
-        subjectData.forEach(subject => {
+            teacherSelect.innerHTML =
+                '<option value="">Select Subject First</option>';
 
-            const sameDepartment =
-                subject.department === selectedSection.department;
 
-            const sameYear =
-                subject.year === selectedSection.year;
+            teacherSelect.disabled = true;
 
-            const sameSemester =
-                subject.semester === selectedSection.semester;
 
-            const alreadyAssigned =
-                assignedSubjects.includes(subject.id);
+            assistantSelect.innerHTML =
+                '<option value="">No Assistant Teacher</option>';
 
-            if (
-                sameDepartment &&
-                sameYear &&
-                sameSemester &&
-                !alreadyAssigned
-            ) {
 
-                foundSubject = true;
+            assistantDiv.classList.add(
+                "hidden"
+            );
 
-                let subjectText =
-                    subject.name;
 
-                if (subject.code) {
-                    subjectText += ` (${subject.code})`;
+            subjectInformation.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        // ==============================================
+        // FILTER SECTIONS BY PROGRAM
+        // ==============================================
+
+        function filterSections() {
+
+            const selectedProgramId =
+                programSelect.value;
+
+
+            sectionSelect.innerHTML = "";
+
+
+            const placeholder =
+                document.createElement(
+                    "option"
+                );
+
+
+            placeholder.value = "";
+
+
+            placeholder.textContent =
+                selectedProgramId
+                    ? "Select Section"
+                    : "Select Program First";
+
+
+            sectionSelect.appendChild(
+                placeholder
+            );
+
+
+            resetSubject();
+
+
+            if (!selectedProgramId) {
+
+                sectionSelect.disabled = true;
+
+                return;
+
+            }
+
+
+            let sectionCount = 0;
+
+
+            originalSectionOptions.forEach(
+                function (option) {
+
+                    if (
+                        option.dataset.program
+                        === selectedProgramId
+                    ) {
+
+                        sectionSelect.appendChild(
+                            option.cloneNode(
+                                true
+                            )
+                        );
+
+
+                        sectionCount += 1;
+
+                    }
+
                 }
+            );
 
-                subjectText += ` - Sem ${subject.semester}`;
 
-                subjectSelect.innerHTML += `
+            if (sectionCount === 0) {
 
-                    <option
-                        value="${subject.id}"
-                        data-type="${subject.type}"
-                    >
-                        ${subjectText}
-                    </option>
+                placeholder.textContent =
+                    "No Section Available";
 
-                `;
+
+                sectionSelect.disabled = true;
+
+                return;
 
             }
 
-        });
 
-        if (!foundSubject) {
-
-            subjectSelect.innerHTML += `
-
-                <option value="" disabled>
-                    No subject found for this selected section
-                </option>
-
-            `;
+            sectionSelect.disabled = false;
 
         }
 
-    }
+
+        // ==============================================
+        // FILTER SUBJECTS BY SECTION
+        // ==============================================
+
+        function filterSubjects() {
+
+            const sectionOption =
+                sectionSelect.options[
+                    sectionSelect.selectedIndex
+                ];
 
 
-    // ======================================
-    // FILTER TEACHERS BY SELECTED SUBJECT
-    // ======================================
+            const sectionId =
+                sectionSelect.value;
 
-    function filterTeachers() {
 
-        const subjectSelect =
-            document.getElementById('subject');
+            subjectSelect.innerHTML =
+                '<option value="">Select Subject</option>';
 
-        const selectedSubject =
-            subjectSelect.value;
 
-        const teacherSelect =
-            document.getElementById('teacher');
+            resetTeachers();
 
-        const assistantSelect =
-            document.getElementById('assistant_teacher');
-
-        teacherSelect.innerHTML =
-            '<option value="">Select Teacher</option>';
-
-        assistantSelect.innerHTML =
-            '<option value="">No Assistant</option>';
-
-        if (!selectedSubject) {
-
-            document.getElementById('assistant_div').style.display =
-                'none';
-
-            return;
-
-        }
-
-        const selectedOption =
-            subjectSelect.options[
-                subjectSelect.selectedIndex
-            ];
-
-        const subjectType =
-            selectedOption.dataset.type;
-
-        let foundTeacher = false;
-
-        for (const teacherId in teacherData) {
-
-            const teacher =
-                teacherData[teacherId];
-
-            const canTeachSubject =
-                teacher.subjects.includes(selectedSubject);
-
-            const hasRemainingHours =
-                parseInt(teacher.remaining_hours) > 0;
 
             if (
-                canTeachSubject &&
-                hasRemainingHours
+                !sectionId
+                || !sectionOption
             ) {
 
-                foundTeacher = true;
+                subjectSelect.disabled = true;
 
-                teacherSelect.innerHTML += `
-
-                    <option value="${teacherId}">
-                        ${teacher.name} (${teacher.remaining_hours} hrs left)
-                    </option>
-
-                `;
-
-                assistantSelect.innerHTML += `
-
-                    <option value="${teacherId}">
-                        ${teacher.name} (${teacher.remaining_hours} hrs left)
-                    </option>
-
-                `;
+                return;
 
             }
 
+
+            const programId =
+                sectionOption.dataset.program;
+
+
+            const sectionYear =
+                sectionOption.dataset.year;
+
+
+            const sectionSemester =
+                sectionOption.dataset.semester;
+
+
+            const assignedSubjects =
+                assignedData[sectionId] || [];
+
+
+            let subjectCount = 0;
+
+
+            subjectData.forEach(
+                function (subject) {
+
+                    const sameProgram =
+                        subject.programId
+                        === programId;
+
+
+                    const sameYear =
+                        subject.year
+                        === sectionYear;
+
+
+                    const sameSemester =
+                        subject.semester
+                        === sectionSemester;
+
+
+                    const alreadyAssigned =
+                        assignedSubjects.includes(
+                            subject.id
+                        );
+
+
+                    if (
+                        sameProgram
+                        && sameYear
+                        && sameSemester
+                        && !alreadyAssigned
+                    ) {
+
+                        const option =
+                            document.createElement(
+                                "option"
+                            );
+
+
+                        option.value =
+                            subject.id;
+
+
+                        option.dataset.type =
+                            subject.type;
+
+
+                        option.dataset.weeklyHours =
+                            String(
+                                subject.weeklyHours
+                            );
+
+
+                        let optionText =
+                            subject.name;
+
+
+                        if (subject.code) {
+
+                            optionText +=
+                                ` (${subject.code})`;
+
+                        }
+
+
+                        optionText +=
+                            ` — ${subject.weeklyHours} hrs/week`;
+
+
+                        option.textContent =
+                            optionText;
+
+
+                        subjectSelect.appendChild(
+                            option
+                        );
+
+
+                        subjectCount += 1;
+
+                    }
+
+                }
+            );
+
+
+            if (subjectCount === 0) {
+
+                const noSubjectOption =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                noSubjectOption.value = "";
+
+
+                noSubjectOption.disabled = true;
+
+
+                noSubjectOption.textContent =
+                    "No unassigned Subject is available";
+
+
+                subjectSelect.appendChild(
+                    noSubjectOption
+                );
+
+
+                subjectSelect.disabled = true;
+
+                return;
+
+            }
+
+
+            subjectSelect.disabled = false;
+
         }
 
-        if (!foundTeacher) {
 
-            teacherSelect.innerHTML += `
+        // ==============================================
+        // FILTER TEACHERS BY SUBJECT AND CAPACITY
+        // ==============================================
 
-                <option value="" disabled>
-                    No teacher found for this subject
-                </option>
+        function filterTeachers() {
 
-            `;
-
-        }
-
-        if (subjectType === 'lab') {
-
-            document.getElementById('assistant_div').style.display =
-                'block';
-
-        } else {
-
-            document.getElementById('assistant_div').style.display =
-                'none';
-
-        }
-
-    }
+            const selectedSubjectId =
+                subjectSelect.value;
 
 
-    // ======================================
-    // FILTER CURRENT ASSIGNMENT TABLE
-    // Separate dropdown only for viewing assignments.
-    // ======================================
+            const selectedOption =
+                subjectSelect.options[
+                    subjectSelect.selectedIndex
+                ];
 
-    function filterAssignmentTableByDropdown() {
 
-        const selectedSection =
-            document.getElementById('assignment_section_filter').value;
+            teacherSelect.innerHTML =
+                '<option value="">Select Main Teacher</option>';
 
-        const rows =
-            document.querySelectorAll('.assignment-row');
 
-        const noAssignmentRow =
-            document.getElementById('no_assignment_row');
+            assistantSelect.innerHTML =
+                '<option value="">No Assistant Teacher</option>';
 
-        let visibleCount = 0;
 
-        rows.forEach(row => {
+            if (
+                !selectedSubjectId
+                || !selectedOption
+            ) {
 
-            const rowSection =
-                row.dataset.section;
+                resetTeachers();
 
-            if (!selectedSection) {
+                return;
 
-                row.style.display = '';
-                visibleCount++;
+            }
 
-            } else if (rowSection === selectedSection) {
 
-                row.style.display = '';
-                visibleCount++;
+            const subjectType =
+                selectedOption.dataset.type;
+
+
+            const weeklyHours =
+                Number(
+                    selectedOption.dataset.weeklyHours
+                    || 0
+                );
+
+
+            let teacherCount = 0;
+
+
+            Object.keys(
+                teacherData
+            ).forEach(
+                function (teacherId) {
+
+                    const teacher =
+                        teacherData[teacherId];
+
+
+                    const eligible =
+                        teacher.subjectIds.includes(
+                            selectedSubjectId
+                        );
+
+
+                    const enoughCapacity =
+                        teacher.remainingHours
+                        >= weeklyHours;
+
+
+                    if (
+                        eligible
+                        && enoughCapacity
+                    ) {
+
+                        const mainOption =
+                            document.createElement(
+                                "option"
+                            );
+
+
+                        mainOption.value =
+                            teacherId;
+
+
+                        mainOption.textContent =
+                            (
+                                `${teacher.name} `
+                                + `(${teacher.remainingHours} hrs left)`
+                            );
+
+
+                        teacherSelect.appendChild(
+                            mainOption
+                        );
+
+
+                        const assistantOption =
+                            mainOption.cloneNode(
+                                true
+                            );
+
+
+                        assistantSelect.appendChild(
+                            assistantOption
+                        );
+
+
+                        teacherCount += 1;
+
+                    }
+
+                }
+            );
+
+
+            if (teacherCount === 0) {
+
+                const noTeacherOption =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                noTeacherOption.value = "";
+
+
+                noTeacherOption.disabled = true;
+
+
+                noTeacherOption.textContent =
+                    "No eligible Teacher has enough capacity";
+
+
+                teacherSelect.appendChild(
+                    noTeacherOption
+                );
+
+
+                teacherSelect.disabled = true;
 
             } else {
 
-                row.style.display = 'none';
+                teacherSelect.disabled = false;
 
             }
 
-        });
 
-        if (selectedSection && visibleCount === 0) {
+            if (subjectType === "lab") {
 
-            noAssignmentRow.style.display = '';
+                assistantDiv.classList.remove(
+                    "hidden"
+                );
 
-        } else {
+            } else {
 
-            noAssignmentRow.style.display = 'none';
+                assistantDiv.classList.add(
+                    "hidden"
+                );
+
+
+                assistantSelect.value = "";
+
+            }
+
+
+            subjectInformationText.textContent =
+                (
+                    `Type: ${subjectType.toUpperCase()}`
+                    + ` · Required: ${weeklyHours} hour(s) per week`
+                );
+
+
+            subjectInformation.classList.remove(
+                "hidden"
+            );
+
+
+            filterAssistantTeachers();
 
         }
 
+
+        // ==============================================
+        // REMOVE MAIN TEACHER FROM ASSISTANT OPTIONS
+        // ==============================================
+
+        function filterAssistantTeachers() {
+
+            const selectedMainTeacherId =
+                teacherSelect.value;
+
+
+            Array.from(
+                assistantSelect.options
+            ).forEach(
+                function (option) {
+
+                    if (!option.value) {
+
+                        option.hidden = false;
+
+                        return;
+
+                    }
+
+
+                    option.hidden =
+                        option.value
+                        === selectedMainTeacherId;
+
+                }
+            );
+
+
+            if (
+                assistantSelect.value
+                === selectedMainTeacherId
+            ) {
+
+                assistantSelect.value = "";
+
+            }
+
+        }
+
+
+        // ==============================================
+        // ASSIGNMENT TABLE FILTER
+        // ==============================================
+
+        function filterAssignmentTable() {
+
+            const assignmentFilter =
+                document.getElementById(
+                    "assignment_section_filter"
+                );
+
+
+            const selectedSectionId =
+                assignmentFilter.value;
+
+
+            const assignmentRows =
+                document.querySelectorAll(
+                    ".assignment-row"
+                );
+
+
+            const noResultRow =
+                document.getElementById(
+                    "no_assignment_filter_row"
+                );
+
+
+            let visibleCount = 0;
+
+
+            assignmentRows.forEach(
+                function (row) {
+
+                    const rowSectionId =
+                        row.dataset.section;
+
+
+                    const showRow =
+                        !selectedSectionId
+                        ||
+                        rowSectionId
+                        === selectedSectionId;
+
+
+                    row.classList.toggle(
+                        "hidden",
+                        !showRow
+                    );
+
+
+                    if (showRow) {
+
+                        visibleCount += 1;
+
+                    }
+
+                }
+            );
+
+
+            if (
+                selectedSectionId
+                && visibleCount === 0
+            ) {
+
+                noResultRow.classList.remove(
+                    "hidden"
+                );
+
+            } else {
+
+                noResultRow.classList.add(
+                    "hidden"
+                );
+
+            }
+
+        }
+
+
+        // ==============================================
+        // EVENT LISTENERS
+        // ==============================================
+
+        programSelect.addEventListener(
+            "change",
+            filterSections
+        );
+
+
+        sectionSelect.addEventListener(
+            "change",
+            filterSubjects
+        );
+
+
+        subjectSelect.addEventListener(
+            "change",
+            filterTeachers
+        );
+
+
+        teacherSelect.addEventListener(
+            "change",
+            filterAssistantTeachers
+        );
+
+
+        document
+            .getElementById(
+                "assignment_section_filter"
+            )
+            .addEventListener(
+                "change",
+                filterAssignmentTable
+            );
+
+
+        // ==============================================
+        // INITIAL STATE
+        // ==============================================
+
+        sectionSelect.disabled = true;
+
+        subjectSelect.disabled = true;
+
+        teacherSelect.disabled = true;
+
+        assistantDiv.classList.add(
+            "hidden"
+        );
+
     }
-
-
-    // ======================================
-    // INITIAL SETTINGS
-    // ======================================
-
-    document.getElementById('assistant_div').style.display =
-        'none';
+);
 
 </script>
+
 
 {% endblock %}

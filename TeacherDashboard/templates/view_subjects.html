@@ -1,189 +1,869 @@
 {% extends 'base.html' %}
 
+{% block title %}
+    My Assigned Subjects
+{% endblock %}
+
+
 {% block content %}
 
-<div class="min-h-screen bg-slate-50 p-8">
 
-    <!-- PAGE HEADER -->
-    <div class="flex flex-col lg:flex-row justify-between items-center mb-8">
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
 
-        <div>
-            <h1 class="text-4xl font-bold text-slate-800">
-                Subject Management
-            </h1>
+    <div class="max-w-7xl mx-auto">
 
-            <p class="text-slate-500 mt-2">
-                View, manage and maintain academic subjects.
-            </p>
-        </div>
 
-     
-    </div>
+        {% if teacher %}
 
-    <!-- SUMMARY CARD -->
-    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-3xl p-8 text-white shadow-2xl mb-8">
 
-        <div class="flex flex-col md:flex-row justify-between items-center">
+            <!-- ==================================================
+                 PAGE HEADER
+            =================================================== -->
 
-            <div>
-                <h2 class="text-3xl font-bold">
-                    Subject Repository
-                </h2>
+            <div class="bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8
+                        text-white">
 
-                <p class="text-blue-100 mt-2">
-                    Centralized management of all academic subjects.
-                </p>
+
+                <div class="flex
+                            flex-col
+                            lg:flex-row
+                            lg:items-center
+                            lg:justify-between
+                            gap-6">
+
+
+                    <div>
+
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wider">
+
+                            Teaching Assignment
+
+                        </p>
+
+
+                        <h1 class="text-4xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   mt-2">
+
+                            My Assigned Subjects
+
+                        </h1>
+
+
+                        <p class="text-indigo-100
+                                  text-lg
+                                  mt-3">
+
+                            View your assigned subjects,
+                            sections and teaching responsibilities.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'teacher_dashboard' %}"
+                       class="inline-flex
+                              items-center
+                              justify-center
+                              bg-white
+                              hover:bg-indigo-50
+                              text-indigo-700
+                              px-6
+                              py-3
+                              rounded-xl
+                              font-bold
+                              transition">
+
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="mt-4 md:mt-0 text-center">
 
-                <p class="text-blue-100 text-sm uppercase">
-                    Total Subjects
-                </p>
+            <!-- ==================================================
+                 SUMMARY
+            =================================================== -->
 
-                <h3 class="text-5xl font-extrabold">
-                    {{ subjects|length }}
-                </h3>
+            <div class="grid
+                        grid-cols-1
+                        md:grid-cols-3
+                        gap-5
+                        mb-8">
+
+
+                <!-- SUBJECTS -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-md
+                            p-6">
+
+                    <p class="text-sm
+                              font-medium
+                              text-slate-500">
+
+                        Assigned Subjects
+
+                    </p>
+
+                    <p class="text-3xl
+                              font-extrabold
+                              text-indigo-700
+                              mt-2">
+
+                        {{ total_subjects }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- SECTIONS -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-md
+                            p-6">
+
+                    <p class="text-sm
+                              font-medium
+                              text-slate-500">
+
+                        Assigned Sections
+
+                    </p>
+
+                    <p class="text-3xl
+                              font-extrabold
+                              text-purple-700
+                              mt-2">
+
+                        {{ total_sections }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- WEEKLY HOURS -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-md
+                            p-6">
+
+                    <p class="text-sm
+                              font-medium
+                              text-slate-500">
+
+                        Assigned Weekly Hours
+
+                    </p>
+
+                    <div class="flex
+                                items-end
+                                gap-2
+                                mt-2">
+
+                        <p class="text-3xl
+                                  font-extrabold
+                                  text-blue-700">
+
+                            {{ total_weekly_hours }}
+
+                        </p>
+
+                        <span class="text-sm
+                                     font-semibold
+                                     text-slate-500
+                                     mb-1">
+
+                            hours
+
+                        </span>
+
+                    </div>
+
+                </div>
 
             </div>
 
-        </div>
 
-    </div>
+            <!-- ==================================================
+                 SEARCH
+            =================================================== -->
 
-    <!-- SEARCH BAR -->
-    <div class="bg-white rounded-2xl shadow-md p-5 mb-6">
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-2xl
+                        shadow-md
+                        p-5
+                        mb-6">
 
-        <input type="text"
-               id="subjectSearch"
-               placeholder="Search Subject Name, Code or Semester..."
-               class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <label for="subjectSearch"
+                       class="block
+                              text-sm
+                              font-semibold
+                              text-slate-700
+                              mb-2">
 
-    </div>
+                    Search Assigned Subjects
 
-    <!-- SUBJECT TABLE -->
-    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                </label>
 
-        <div class="px-6 py-5 border-b bg-slate-50">
 
-            <h2 class="text-xl font-bold text-slate-800">
-                Subject List
-            </h2>
+                <input type="text"
+                       id="subjectSearch"
+                       placeholder="Search by subject, code, program, semester or section"
+                       class="w-full
+                              border
+                              border-slate-300
+                              rounded-xl
+                              px-4
+                              py-3
+                              bg-white
+                              focus:outline-none
+                              focus:ring-2
+                              focus:ring-indigo-500
+                              focus:border-indigo-500">
 
-        </div>
+            </div>
 
-        <div class="overflow-x-auto">
 
-            <table class="w-full text-center" id="subjectTable">
+            <!-- ==================================================
+                 SUBJECT TABLE
+            =================================================== -->
 
-                <thead>
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-3xl
+                        shadow-xl
+                        overflow-hidden">
 
-                    <tr class="bg-slate-100 text-center">
 
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Subject Code
-                        </th>
+                <!-- TABLE HEADER -->
 
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Subject Name
-                        </th>
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Type
-                        </th>
+                <div class="px-6
+                            md:px-8
+                            py-6
+                            border-b
+                            border-slate-200">
 
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Semester
-                        </th>
-                        
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Sections
-                        </th>
+                    <h2 class="text-2xl
+                               font-bold
+                               text-slate-900">
 
-                        <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
-                            Total Hours/Week
-                        </th>
+                        Teaching Assignments
 
-                        
+                    </h2>
 
-                    </tr>
+                    <p class="text-slate-500
+                              text-sm
+                              mt-1">
 
-                </thead>
+                        Subjects and sections currently
+                        allocated to your teacher account.
 
-                <tbody>
+                    </p>
 
-{% for subject in subjects %}
+                </div>
 
-<tr class="border-b hover:bg-blue-50 transition duration-200 text-center">
 
-    <!-- Subject Code -->
-    <td class="px-6 py-4 font-semibold text-slate-800">
-        {{ subject.subject.subject_code }}
-    </td>
+                <div class="overflow-x-auto">
 
-    <!-- Subject Name -->
-    <td class="px-6 py-4">
-        {{ subject.subject.subject_name }}
-    </td>
 
-    <!-- Type -->
-    <td class="px-6 py-4">
-        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
-            {{ subject.subject.subject_type |title}}
-        </span>
-    </td>
+                    <table class="min-w-full"
+                           id="subjectTable">
 
-    <!-- Semester -->
-    <td class="px-6 py-4">
-        Semester {{ subject.subject.semester }}
-    </td>
-    
-    <!-- Sections -->
-    <td class="px-6 py-4">
-        {% for section in subject.section_list %}
-            <span class="inline-block bg-blue-100 text-blue-700 px-2 py-1 rounded mr-1 text-sm">
-                {{ section }}
-            </span>
-        {% empty %}
-            <span class="text-gray-400">No sections</span>
-        {% endfor %}
-    </td>
-    <!-- Total Hours/Week -->
-    <td class="px-6 py-4 text-center">
-        {{ subject.total_hours_week }}
-    </td>
 
-</tr>
+                        <!-- ==================================================
+                             TABLE HEAD
+                        =================================================== -->
 
-{% empty %}
+                        <thead class="bg-slate-900
+                                      text-white">
 
-<tr>
-    <td colspan="6" class="text-center py-12 text-gray-500">
-        No subjects available.
-    </td>
-</tr>
+                            <tr>
 
-{% endfor %}
 
-</tbody>
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
 
-            </table>
+                                    Subject Code
 
-        </div>
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Subject Name
+
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Program
+
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Type
+
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Semester
+
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Assigned Sections
+
+                                </th>
+
+
+                                <th class="px-5
+                                           py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Hours / Week
+
+                                </th>
+
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- ==================================================
+                             TABLE BODY
+                        =================================================== -->
+
+                        <tbody class="divide-y
+                                      divide-slate-200">
+
+
+                            {% for item in subjects %}
+
+
+                                <tr class="subject-row
+                                           hover:bg-slate-50
+                                           transition">
+
+
+                                    <!-- SUBJECT CODE -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               whitespace-nowrap">
+
+                                        <span class="inline-flex
+                                                     bg-slate-100
+                                                     text-slate-700
+                                                     px-3
+                                                     py-2
+                                                     rounded-lg
+                                                     font-semibold">
+
+                                            {{ item.subject.subject_code }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- SUBJECT NAME -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        <p class="font-bold
+                                                  text-slate-900">
+
+                                            {{ item.subject.subject_name }}
+
+                                        </p>
+
+                                    </td>
+
+
+                                    <!-- PROGRAM -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700
+                                               whitespace-nowrap">
+
+                                        {{ item.program.name }}
+
+                                    </td>
+
+
+                                    <!-- TYPE -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+
+                                        {% if item.subject.subject_type == "lab" %}
+
+                                            <span class="inline-flex
+                                                         bg-purple-100
+                                                         text-purple-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Laboratory
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="inline-flex
+                                                         bg-green-100
+                                                         text-green-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Theory
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- SEMESTER -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700
+                                               whitespace-nowrap">
+
+                                        Semester
+                                        {{ item.subject.semester }}
+
+                                    </td>
+
+
+                                    <!-- ==================================================
+                                         ASSIGNED SECTIONS + ROLE
+                                    =================================================== -->
+
+                                    <td class="px-5
+                                               py-5">
+
+                                        <div class="flex
+                                                    flex-col
+                                                    gap-2
+                                                    items-center">
+
+
+                                            {% for section in item.section_list %}
+
+
+                                                <div class="inline-flex
+                                                            items-center
+                                                            gap-2
+                                                            bg-slate-50
+                                                            border
+                                                            border-slate-200
+                                                            rounded-xl
+                                                            px-3
+                                                            py-2">
+
+
+                                                    <span class="font-semibold
+                                                                 text-slate-800
+                                                                 text-sm">
+
+                                                        Section
+                                                        {{ section.name }}
+
+                                                    </span>
+
+
+                                                    {% if section.role == "Main Teacher" %}
+
+                                                        <span class="bg-blue-100
+                                                                     text-blue-700
+                                                                     px-2
+                                                                     py-1
+                                                                     rounded-full
+                                                                     text-xs
+                                                                     font-bold">
+
+                                                            Main Teacher
+
+                                                        </span>
+
+                                                    {% else %}
+
+                                                        <span class="bg-purple-100
+                                                                     text-purple-700
+                                                                     px-2
+                                                                     py-1
+                                                                     rounded-full
+                                                                     text-xs
+                                                                     font-bold">
+
+                                                            Assistant Teacher
+
+                                                        </span>
+
+                                                    {% endif %}
+
+
+                                                </div>
+
+
+                                            {% empty %}
+
+
+                                                <span class="text-slate-400">
+
+                                                    No Section Assigned
+
+                                                </span>
+
+
+                                            {% endfor %}
+
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- HOURS -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        <p class="text-lg
+                                                  font-bold
+                                                  text-indigo-700">
+
+                                            {{ item.total_hours_week }}
+
+                                        </p>
+
+                                        {% if item.section_count > 1 %}
+
+                                            <p class="text-xs
+                                                      text-slate-500
+                                                      mt-1">
+
+                                                {{ item.weekly_hours }}
+                                                ×
+                                                {{ item.section_count }}
+                                                sections
+
+                                            </p>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% empty %}
+
+
+                                <tr class="empty-row">
+
+                                    <td colspan="7"
+                                        class="text-center
+                                               py-16
+                                               px-6">
+
+                                        <h3 class="text-xl
+                                                   font-bold
+                                                   text-slate-800">
+
+                                            No Teaching Assignments
+
+                                        </h3>
+
+                                        <p class="text-slate-500
+                                                  mt-2">
+
+                                            No subjects or sections
+                                            are currently assigned
+                                            to your teacher account.
+
+                                        </p>
+
+                                    </td>
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ==================================================
+                     SEARCH EMPTY RESULT
+                =================================================== -->
+
+                <div id="searchEmpty"
+                     class="hidden
+                            text-center
+                            py-12
+                            px-6
+                            border-t
+                            border-slate-200">
+
+                    <h3 class="text-lg
+                               font-bold
+                               text-slate-800">
+
+                        No Matching Subjects
+
+                    </h3>
+
+                    <p class="text-slate-500
+                              mt-2">
+
+                        No assigned subjects match
+                        your search criteria.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ==================================================
+                 TEACHER NOT FOUND
+            =================================================== -->
+
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        border
+                        border-red-200
+                        rounded-3xl
+                        shadow-xl
+                        p-10
+                        text-center">
+
+
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900">
+
+                    Teacher Profile Not Found
+
+                </h1>
+
+
+                <p class="text-slate-500
+                          mt-3">
+
+                    Your login account is not linked
+                    with a teacher profile.
+                    Please contact the administrator.
+
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
 
     </div>
 
 </div>
 
-<script>
-document.getElementById('subjectSearch').addEventListener('keyup', function() {
-    let filter = this.value.toLowerCase();
-    let rows = document.querySelectorAll('#subjectTable tbody tr');
 
-    rows.forEach(row => {
-        let text = row.innerText.toLowerCase();
-        row.style.display = text.includes(filter) ? '' : 'none';
-    });
-});
+<!-- ==================================================
+     SUBJECT SEARCH
+=================================================== -->
+
+<script>
+
+    const subjectSearch =
+        document.getElementById(
+            "subjectSearch"
+        );
+
+    const subjectRows =
+        document.querySelectorAll(
+            "#subjectTable tbody .subject-row"
+        );
+
+    const searchEmpty =
+        document.getElementById(
+            "searchEmpty"
+        );
+
+
+    if (
+        subjectSearch
+        &&
+        subjectRows.length > 0
+    ) {
+
+        subjectSearch.addEventListener(
+            "input",
+            function () {
+
+                const filter =
+                    this.value
+                    .toLowerCase()
+                    .trim();
+
+
+                let visibleRows = 0;
+
+
+                subjectRows.forEach(
+                    function (row) {
+
+                        const rowText =
+                            row.innerText
+                            .toLowerCase();
+
+
+                        const matches =
+                            rowText.includes(
+                                filter
+                            );
+
+
+                        row.style.display =
+                            matches
+                                ? ""
+                                : "none";
+
+
+                        if (matches) {
+
+                            visibleRows += 1;
+
+                        }
+
+                    }
+                );
+
+
+                if (searchEmpty) {
+
+                    if (
+                        visibleRows === 0
+                        &&
+                        filter !== ""
+                    ) {
+
+                        searchEmpty.classList.remove(
+                            "hidden"
+                        );
+
+                    } else {
+
+                        searchEmpty.classList.add(
+                            "hidden"
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+    }
+
 </script>
+
 
 {% endblock %}

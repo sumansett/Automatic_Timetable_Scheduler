@@ -1,72 +1,873 @@
 {% load static %}
-<div class="header-2">
 
-    <nav class="bg-white py-2 md:py-4">
 
-        <div class="mt-2 container px-4 mx-auto md:flex md:items-center gap-6">
+<!-- ==================================================
+     MAIN NAVBAR
+=================================================== -->
 
-            <div class="flex items-center gap-2 w-full">
-                <div class="font-bold text-4xl text-[#432dd7] mr-4 pr-4 py-1">
-                    Time Table Scheduler
-                </div>
+<nav class="border-b border-slate-200 bg-white shadow-sm">
 
-                <button class="border border-gray-600 px-2 py-1 rounded text-gray-600 md:hidden" id="navbar-toggle">
-                    <img src="{% static 'images/menu.png' %}" class="w-5" alt="menu">
-                </button>
+    <div class="mx-auto max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+
+
+        <div class="flex min-h-[72px] items-center justify-between gap-2">
+
+
+            <!-- ==================================================
+                 LEFT SIDE
+                 HOD MENU + BRAND
+            =================================================== -->
+
+            <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+
+
+                <!-- ==============================================
+                     HOD SIDEBAR BUTTON
+
+                     Visible only when logged-in user is HOD.
+                =============================================== -->
+
+                {% if user.is_authenticated and user.role == 'hod' %}
+
+                    <button
+                        type="button"
+                        id="hodSidebarOpen"
+                        aria-label="Open HOD menu"
+                        aria-controls="hodSidebar"
+                        aria-expanded="false"
+                        class="flex h-10 w-10
+                               flex-shrink-0
+                               items-center
+                               justify-center
+                               rounded-xl
+                               text-indigo-700
+                               transition
+                               hover:bg-indigo-50
+                               hover:text-indigo-900
+                               focus:outline-none
+                               focus:ring-2
+                               focus:ring-indigo-500
+                               sm:h-11 sm:w-11"
+                    >
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-6 w-6 sm:h-7 sm:w-7"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"
+                            />
+
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <!-- ==============================================
+                     BRAND
+                =============================================== -->
+
+                <a
+                    href="{% url 'home' %}"
+                    class="min-w-0"
+                >
+
+                    <div class="min-w-0">
+
+                        <h1
+                            class="truncate
+                                   text-base
+                                   font-extrabold
+                                   text-indigo-700
+                                   sm:text-xl
+                                   md:text-2xl
+                                   lg:text-3xl"
+                        >
+                            Time Table Scheduler
+                        </h1>
+
+
+                        <p
+                            class="hidden
+                                   truncate
+                                   text-xs
+                                   font-medium
+                                   text-slate-500
+                                   md:block"
+                        >
+                            Automatic Academic Scheduling System
+                        </p>
+
+                    </div>
+
+                </a>
+
             </div>
 
-            <div class="hidden md:flex flex-col md:flex-row md:ml-auto mt-3 md:mt-0 items-center" id="navbar-collapse">
-                
-                <a href="{% url 'home' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+            <!-- ==================================================
+                 DESKTOP NAVIGATION
+
+                 Shown from XL screens.
+                 We use XL instead of MD because the navbar has
+                 many links and dashboard buttons.
+            =================================================== -->
+
+            <div
+                class="hidden flex-shrink-0 items-center gap-1 xl:flex"
+            >
+
+
+                <!-- HOME -->
+
+                <a
+                    href="{% url 'home' %}"
+                    class="whitespace-nowrap
+                           rounded-lg
+                           px-3 py-2
+                           text-sm
+                           font-bold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50
+                           hover:text-indigo-900"
+                >
                     Home
                 </a>
 
-                <a href="{% url 'about' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+                <!-- ABOUT -->
+
+                <a
+                    href="{% url 'about' %}"
+                    class="whitespace-nowrap
+                           rounded-lg
+                           px-3 py-2
+                           text-sm
+                           font-bold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50
+                           hover:text-indigo-900"
+                >
                     About
                 </a>
 
-                <a href="{% url 'contact' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+                <!-- CONTACT -->
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="whitespace-nowrap
+                           rounded-lg
+                           px-3 py-2
+                           text-sm
+                           font-bold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50
+                           hover:text-indigo-900"
+                >
                     Contact
                 </a>
 
+
                 {% if user.is_authenticated %}
 
+
+                    <!-- ==========================================
+                         ROLE DASHBOARD
+                    =========================================== -->
+
                     {% if user.role == 'hod' %}
-                        <a href="{% url 'hod_dashboard' %}" class="mr-2 w-42 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
-                            Hod Dashboard
+
+                        <a
+                            href="{% url 'hod_dashboard' %}"
+                            class="whitespace-nowrap
+                                   rounded-lg
+                                   px-3 py-2
+                                   text-sm
+                                   font-bold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50
+                                   hover:text-indigo-900"
+                        >
+                            HOD Dashboard
                         </a>
 
+
                     {% elif user.role == 'teacher' %}
-                        <a href="{% url 'teacher_dashboard' %}" class="w-44 mr-4 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+                        <a
+                            href="{% url 'teacher_dashboard' %}"
+                            class="whitespace-nowrap
+                                   rounded-lg
+                                   px-3 py-2
+                                   text-sm
+                                   font-bold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50
+                                   hover:text-indigo-900"
+                        >
                             Teacher Dashboard
                         </a>
 
+
                     {% elif user.role == 'student' %}
-                        <a href="{% url 'student_dashboard' %}" class="w-50 mr-4 text-center p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+                        <a
+                            href="{% url 'student_dashboard' %}"
+                            class="whitespace-nowrap
+                                   rounded-lg
+                                   px-3 py-2
+                                   text-sm
+                                   font-bold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50
+                                   hover:text-indigo-900"
+                        >
                             Student Dashboard
                         </a>
+
                     {% endif %}
-                    <a href="{% url 'logout' %}" class="p-2 lg:px-4 md:mx-2 text-red-600 text-center border border-solid border-red-600 rounded hover:bg-red-600 hover:text-white transition-colors duration-300 mt-1 md:mt-0 md:ml-1">
+
+
+                    <!-- ==========================================
+                         LOGOUT
+                    =========================================== -->
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="ml-1
+                               whitespace-nowrap
+                               rounded-lg
+                               border
+                               border-red-500
+                               px-4 py-2
+                               text-sm
+                               font-bold
+                               text-red-600
+                               transition
+                               hover:bg-red-600
+                               hover:text-white"
+                    >
                         Logout
                     </a>
 
-                    <!-- Profile -->
-                    <div class="flex items-center ml-3">
-                        <a
-                           class="w-11 h-11 ml-3 flex items-center justify-center rounded-full bg-[#2563EB] text-white font-bold hover:bg-[#1D4ED8] transition-all">
+
+                    <!-- ==========================================
+                         USER PROFILE INITIAL
+                    =========================================== -->
+
+                    <div
+                        class="ml-2
+                               flex h-10 w-10
+                               flex-shrink-0
+                               items-center
+                               justify-center
+                               rounded-full
+                               bg-indigo-600
+                               text-sm
+                               font-bold
+                               text-white
+                               shadow-sm"
+                        title="{{ user.username }}"
+                    >
+
+                        {% if user.first_name or user.last_name %}
+
                             {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
-                        </a>
+
+                        {% else %}
+
+                            {{ user.username|first|upper }}
+
+                        {% endif %}
+
                     </div>
+
 
                 {% else %}
 
-                    <a href="{% url 'account' %}" class="p-3 lg:px-4 md:mx-2 text-[#442dd6] font-bold rounded hover:text-white hover:bg-indigo-600 transition-colors duration-200">
+
+                    <!-- ==========================================
+                         ACCOUNTS
+                    =========================================== -->
+
+                    <a
+                        href="{% url 'account' %}"
+                        class="ml-1
+                               whitespace-nowrap
+                               rounded-lg
+                               bg-indigo-600
+                               px-5 py-2.5
+                               text-sm
+                               font-bold
+                               text-white
+                               shadow-sm
+                               transition
+                               hover:bg-indigo-700"
+                    >
                         Accounts
                     </a>
 
                 {% endif %}
 
             </div>
+
+
+            <!-- ==================================================
+                 MOBILE / TABLET NAVIGATION BUTTON
+
+                 Visible below XL.
+            =================================================== -->
+
+            <button
+                type="button"
+                id="mainNavbarToggle"
+                aria-label="Open navigation menu"
+                aria-controls="mainMobileNavbar"
+                aria-expanded="false"
+                class="flex h-10 w-10
+                       flex-shrink-0
+                       items-center
+                       justify-center
+                       rounded-xl
+                       border
+                       border-slate-300
+                       bg-white
+                       text-slate-700
+                       transition
+                       hover:bg-slate-100
+                       focus:outline-none
+                       focus:ring-2
+                       focus:ring-indigo-500
+                       sm:h-11 sm:w-11
+                       xl:hidden"
+            >
+
+
+                <!-- MENU ICON -->
+
+                <svg
+                    id="mainNavbarMenuIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"
+                    />
+
+                </svg>
+
+
+                <!-- CLOSE ICON -->
+
+                <svg
+                    id="mainNavbarCloseIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="hidden h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
+
+                </svg>
+
+
+            </button>
+
+
         </div>
-    </nav>
-</div>
+
+
+        <!-- ==================================================
+             MOBILE / TABLET NAVIGATION
+        =================================================== -->
+
+        <div
+            id="mainMobileNavbar"
+            class="hidden
+                   border-t
+                   border-slate-200
+                   pb-5 pt-4
+                   xl:hidden"
+        >
+
+            <div class="flex flex-col gap-1">
+
+
+                <!-- HOME -->
+
+                <a
+                    href="{% url 'home' %}"
+                    class="rounded-xl
+                           px-4 py-3
+                           font-semibold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50"
+                >
+                    Home
+                </a>
+
+
+                <!-- ABOUT -->
+
+                <a
+                    href="{% url 'about' %}"
+                    class="rounded-xl
+                           px-4 py-3
+                           font-semibold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50"
+                >
+                    About
+                </a>
+
+
+                <!-- CONTACT -->
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="rounded-xl
+                           px-4 py-3
+                           font-semibold
+                           text-indigo-700
+                           transition
+                           hover:bg-indigo-50"
+                >
+                    Contact
+                </a>
+
+
+                {% if user.is_authenticated %}
+
+
+                    <!-- ==========================================
+                         DASHBOARD
+                    =========================================== -->
+
+                    {% if user.role == 'hod' %}
+
+                        <a
+                            href="{% url 'hod_dashboard' %}"
+                            class="rounded-xl
+                                   px-4 py-3
+                                   font-semibold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50"
+                        >
+                            HOD Dashboard
+                        </a>
+
+
+                    {% elif user.role == 'teacher' %}
+
+                        <a
+                            href="{% url 'teacher_dashboard' %}"
+                            class="rounded-xl
+                                   px-4 py-3
+                                   font-semibold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50"
+                        >
+                            Teacher Dashboard
+                        </a>
+
+
+                    {% elif user.role == 'student' %}
+
+                        <a
+                            href="{% url 'student_dashboard' %}"
+                            class="rounded-xl
+                                   px-4 py-3
+                                   font-semibold
+                                   text-indigo-700
+                                   transition
+                                   hover:bg-indigo-50"
+                        >
+                            Student Dashboard
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- ==========================================
+                         USER DETAILS
+                    =========================================== -->
+
+                    <div
+                        class="my-2
+                               flex items-center
+                               gap-3
+                               rounded-xl
+                               border
+                               border-slate-200
+                               bg-slate-50
+                               p-3"
+                    >
+
+
+                        <!-- PROFILE INITIAL -->
+
+                        <div
+                            class="flex h-11 w-11
+                                   flex-shrink-0
+                                   items-center
+                                   justify-center
+                                   rounded-full
+                                   bg-indigo-600
+                                   font-bold
+                                   text-white"
+                        >
+
+                            {% if user.first_name or user.last_name %}
+
+                                {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+
+                            {% else %}
+
+                                {{ user.username|first|upper }}
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- USER INFO -->
+
+                        <div class="min-w-0">
+
+                            <p
+                                class="truncate
+                                       font-bold
+                                       text-slate-800"
+                            >
+
+                                {% if user.first_name or user.last_name %}
+
+                                    {{ user.first_name }} {{ user.last_name }}
+
+                                {% else %}
+
+                                    {{ user.username }}
+
+                                {% endif %}
+
+                            </p>
+
+
+                            <p
+                                class="text-xs
+                                       font-medium
+                                       capitalize
+                                       text-slate-500"
+                            >
+                                {{ user.role }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==========================================
+                         LOGOUT
+                    =========================================== -->
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="mt-1
+                               rounded-xl
+                               border
+                               border-red-500
+                               px-4 py-3
+                               text-center
+                               font-bold
+                               text-red-600
+                               transition
+                               hover:bg-red-600
+                               hover:text-white"
+                    >
+                        Logout
+                    </a>
+
+
+                {% else %}
+
+
+                    <!-- ==========================================
+                         ACCOUNT
+                    =========================================== -->
+
+                    <a
+                        href="{% url 'account' %}"
+                        class="mt-2
+                               rounded-xl
+                               bg-indigo-600
+                               px-4 py-3
+                               text-center
+                               font-bold
+                               text-white
+                               transition
+                               hover:bg-indigo-700"
+                    >
+                        Accounts
+                    </a>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+<!-- ==================================================
+     MAIN NAVBAR JAVASCRIPT
+=================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const toggleButton =
+            document.getElementById(
+                "mainNavbarToggle"
+            );
+
+        const mobileNavbar =
+            document.getElementById(
+                "mainMobileNavbar"
+            );
+
+        const menuIcon =
+            document.getElementById(
+                "mainNavbarMenuIcon"
+            );
+
+        const closeIcon =
+            document.getElementById(
+                "mainNavbarCloseIcon"
+            );
+
+
+        // ==========================================
+        // SAFETY CHECK
+        // ==========================================
+
+        if (
+            !toggleButton
+            ||
+            !mobileNavbar
+        ) {
+
+            return;
+
+        }
+
+
+        // ==========================================
+        // CLOSE MOBILE NAVBAR
+        // ==========================================
+
+        function closeMainNavbar() {
+
+            mobileNavbar.classList.add(
+                "hidden"
+            );
+
+
+            if (menuIcon) {
+
+                menuIcon.classList.remove(
+                    "hidden"
+                );
+
+            }
+
+
+            if (closeIcon) {
+
+                closeIcon.classList.add(
+                    "hidden"
+                );
+
+            }
+
+
+            toggleButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+
+        // ==========================================
+        // TOGGLE MOBILE NAVBAR
+        // ==========================================
+
+        toggleButton.addEventListener(
+            "click",
+            function () {
+
+                const currentlyHidden =
+
+                    mobileNavbar
+                    .classList
+                    .contains(
+                        "hidden"
+                    );
+
+
+                if (currentlyHidden) {
+
+
+                    mobileNavbar.classList.remove(
+                        "hidden"
+                    );
+
+
+                    if (menuIcon) {
+
+                        menuIcon.classList.add(
+                            "hidden"
+                        );
+
+                    }
+
+
+                    if (closeIcon) {
+
+                        closeIcon.classList.remove(
+                            "hidden"
+                        );
+
+                    }
+
+
+                    toggleButton.setAttribute(
+                        "aria-expanded",
+                        "true"
+                    );
+
+
+                } else {
+
+
+                    closeMainNavbar();
+
+                }
+
+            }
+        );
+
+
+        // ==========================================
+        // CLOSE AFTER CLICKING LINK
+        // ==========================================
+
+        mobileNavbar
+            .querySelectorAll("a")
+            .forEach(
+
+                function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        closeMainNavbar
+                    );
+
+                }
+
+            );
+
+
+        // ==========================================
+        // CLOSE WHEN SCREEN REACHES XL
+        //
+        // Tailwind XL = 1280px
+        // ==========================================
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth
+                    >=
+                    1280
+                ) {
+
+                    closeMainNavbar();
+
+                }
+
+            }
+        );
+
+
+        // ==========================================
+        // ESCAPE KEY
+        // ==========================================
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key
+                    ===
+                    "Escape"
+                ) {
+
+                    closeMainNavbar();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+</script>

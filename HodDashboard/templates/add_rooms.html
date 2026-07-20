@@ -1,286 +1,624 @@
 {% extends 'base.html' %}
 
-{% block content %}
 {% load static %}
-{% include 'hod_sidebar.html' %}
+
+{% block content %}
+
+
+
+
 <div class="min-h-screen bg-gray-100 py-10 px-4">
 
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-7xl mx-auto">
 
-        <!-- PAGE HEADER -->
 
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-8 mb-10 text-white">
+        <!-- ==================================================
+             PAGE HEADER
+        =================================================== -->
 
-            <h1 class="text-5xl font-extrabold">
-                Manage Rooms
-            </h1>
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700
+                    rounded-3xl shadow-2xl p-8 md:p-10 mb-10 text-white">
 
-            <p class="mt-3 text-lg text-indigo-100">
-                Add and manage classrooms, labs.
+            <div class="flex flex-col lg:flex-row
+                        lg:items-center lg:justify-between gap-6">
+
+                <div>
+
+                    <h1 class="text-4xl md:text-5xl font-extrabold">
+
+                        Available Rooms
+
+                    </h1>
+
+
+                    <p class="mt-3 text-lg text-indigo-100">
+
+                        View classrooms, laboratories and other
+                        academic spaces available to your department.
+
+                    </p>
+
+                </div>
+
+
+                {% if department %}
+
+                <div class="bg-white/15 backdrop-blur-sm
+                            border border-white/20
+                            rounded-2xl px-6 py-4">
+
+                    <p class="text-sm text-indigo-100">
+
+                        Department
+
+                    </p>
+
+                    <p class="text-2xl font-bold mt-1">
+
+                        {{ department.name }}
+
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             NO DEPARTMENT WARNING
+        =================================================== -->
+
+        {% if not department %}
+
+        <div class="bg-yellow-50 border border-yellow-200
+                    text-yellow-800 rounded-2xl p-6 mb-10">
+
+            <h3 class="text-xl font-bold">
+
+                Department Not Assigned
+
+            </h3>
+
+            <p class="mt-2">
+
+                Your HOD account does not have a department assigned.
+                Please contact the administrator.
+
             </p>
 
         </div>
 
-        <!-- ADD ROOM FORM -->
+        {% else %}
 
-        <div class="bg-white rounded-3xl shadow-xl p-8 mb-10">
 
-            <h2 class="text-3xl font-bold text-indigo-700 mb-8">
+        <!-- ==================================================
+             SUMMARY CARDS
+        =================================================== -->
 
-                Add New Room
+        <div class="grid grid-cols-1 sm:grid-cols-2
+                    lg:grid-cols-4 gap-6 mb-10">
 
-            </h2>
 
-            <form method="POST">
+            <!-- TOTAL ROOMS -->
 
-                {% csrf_token %}
+            <div class="bg-white rounded-3xl shadow-lg p-6
+                        border border-gray-100">
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p class="text-gray-500 font-medium">
 
-                    <!-- BUILDING -->
+                    Total Rooms
 
-                    <div>
+                </p>
 
-                        <label class="block text-lg font-semibold mb-2">
+                <p class="text-4xl font-extrabold
+                          text-indigo-700 mt-3">
 
-                            Select Building
+                    {{ total_rooms }}
 
-                        </label>
-
-                        <select name="building"
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                            required>
-
-                            <option value="">
-                                Select Building
-                            </option>
-
-                            {% for building in buildings %}
-
-                            <option value="{{ building.id }}">
-
-                                {{ building.building_name }}
-                                ({{ building.building_number }})
-
-                            </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                    </div>
-
-                    <!-- ROOM NUMBER -->
-
-                    <div>
-
-                        <label class="block text-lg font-semibold mb-2">
-
-                            Room Number
-
-                        </label>
-
-                        <input type="text" name="room_number" placeholder="Enter Room Number"
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                            required>
-
-                    </div>
-
-                    <!-- CAPACITY -->
-
-                    <div>
-
-                        <label class="block text-lg font-semibold mb-2">
-
-                            Room Capacity
-
-                        </label>
-
-                        <input type="number" name="capacity" placeholder="Enter Capacity"
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                            required>
-
-                    </div>
-
-                    <!-- ROOM TYPE -->
-
-                    <div>
-
-                        <label class="block text-lg font-semibold mb-2">
-
-                            Room Type
-
-                        </label>
-
-                        <select name="room_type"
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                            required>
-
-                            <option value="">
-                                Select Room Type
-                            </option>
-
-                            <option value="theory">
-                                Theory Room
-                            </option>
-
-                            <option value="lab">
-                                Laboratory
-                            </option>
-
-                            <option value="seminar">
-                                Seminar Hall
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                <!-- BUTTON -->
-
-                <div class="mt-8">
-
-                    <button type="submit"
-                        class="w-full bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white text-xl font-bold py-4 rounded-2xl shadow-xl transition duration-300">
-
-                        Add Room
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-        <!-- ROOM TABLE -->
-
-        <div class="bg-white rounded-3xl shadow-xl p-8">
-
-            <div class="flex justify-between items-center mb-8">
-
-                <h2 class="text-3xl font-bold text-indigo-700">
-
-                    Available Rooms
-
-                </h2>
+                </p>
 
             </div>
 
+
+            <!-- ACTIVE ROOMS -->
+
+            <div class="bg-white rounded-3xl shadow-lg p-6
+                        border border-gray-100">
+
+                <p class="text-gray-500 font-medium">
+
+                    Active Rooms
+
+                </p>
+
+                <p class="text-4xl font-extrabold
+                          text-green-600 mt-3">
+
+                    {{ total_active_rooms }}
+
+                </p>
+
+            </div>
+
+
+            <!-- EXCLUSIVE -->
+
+            <div class="bg-white rounded-3xl shadow-lg p-6
+                        border border-gray-100">
+
+                <p class="text-gray-500 font-medium">
+
+                    Exclusive Rooms
+
+                </p>
+
+                <p class="text-4xl font-extrabold
+                          text-purple-600 mt-3">
+
+                    {{ total_exclusive_rooms }}
+
+                </p>
+
+            </div>
+
+
+            <!-- SHARED -->
+
+            <div class="bg-white rounded-3xl shadow-lg p-6
+                        border border-gray-100">
+
+                <p class="text-gray-500 font-medium">
+
+                    Shared Rooms
+
+                </p>
+
+                <p class="text-4xl font-extrabold
+                          text-blue-600 mt-3">
+
+                    {{ total_shared_rooms }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             INFORMATION NOTICE
+        =================================================== -->
+
+        <div class="bg-indigo-50 border border-indigo-200
+                    rounded-2xl p-5 mb-8">
+
+            <div class="flex items-start gap-3">
+
+                <div class="text-indigo-700 text-xl">
+
+                    ℹ
+
+                </div>
+
+                <div>
+
+                    <h3 class="font-bold text-indigo-800">
+
+                        Room Allocation Information
+
+                    </h3>
+
+                    <p class="text-indigo-700 mt-1 text-sm md:text-base">
+
+                        Rooms are managed by the administrator.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             ROOM TABLE CARD
+        =================================================== -->
+
+        <div class="bg-white rounded-3xl shadow-xl
+                    overflow-hidden">
+
+
+            <!-- TABLE HEADER -->
+
+            <div class="px-6 md:px-8 py-7
+                        border-b border-gray-200">
+
+                <div class="flex flex-col md:flex-row
+                            md:items-center md:justify-between gap-3">
+
+                    <div>
+
+                        <h2 class="text-3xl font-bold
+                                   text-indigo-700">
+
+                            Class Rooms and Laboratories
+
+                        </h2>
+
+                
+
+                    </div>
+
+
+                    <div class="text-sm text-gray-500">
+
+                        {{ total_rooms }} room{{ total_rooms|pluralize }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 TABLE
+            =================================================== -->
+
             <div class="overflow-x-auto">
 
-                <table class="min-w-full border border-gray-200 rounded-xl overflow-hidden">
+                <table class="min-w-full">
+
+
+                    <!-- TABLE HEAD -->
 
                     <thead class="bg-indigo-700 text-white">
 
                         <tr>
 
-                            <th class="p-4 text-center">
-                                Building
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
+                                Building Name
+
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
+                                Building Number
+
+                            </th>
+
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
                                 Room Number
+
                             </th>
 
-                            <th class="p-4 text-center">
-                                Capacity
-                            </th>
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
 
-                            <th class="p-4 text-center">
                                 Type
+
                             </th>
 
-                            <th class="p-4 text-center">
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
+                                Capacity
+
+                            </th>
+
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
+                                Access
+
+                            </th>
+
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
+                                Department(s)
+
+                            </th>
+
+                            <th class="px-5 py-4 text-center
+                                       text-sm font-semibold whitespace-nowrap">
+
                                 Status
-                            </th>
 
-                            <th class="p-4 text-center">
-                                Action
                             </th>
 
                         </tr>
 
                     </thead>
 
-                    <tbody>
+
+                    <!-- TABLE BODY -->
+
+                    <tbody class="divide-y divide-gray-200">
+
 
                         {% for room in rooms %}
 
-                        <tr class="border-b hover:bg-gray-50 transition">
+                        <tr class="hover:bg-indigo-50/50
+                                   transition duration-200">
 
-                            <td class="p-4 text-center">
+
+                            <!-- BUILDING NAME -->
+
+                            <td class="px-5 py-5 text-center
+                                       text-gray-800 font-medium
+                                       whitespace-nowrap">
 
                                 {{ room.building.building_name }}
 
                             </td>
 
-                            <td class="p-4 font-semibold text-center">
 
-                                {{ room.room_number }}
+                            <!-- BUILDING NUMBER -->
+
+                            <td class="px-5 py-5 text-center
+                                       text-gray-700 whitespace-nowrap">
+
+                                {{ room.building.building_number }}
 
                             </td>
 
-                            <td class="p-4 text-center">
+
+                            <!-- ROOM NUMBER -->
+
+                            <td class="px-5 py-5 text-center
+                                       whitespace-nowrap">
+
+                                <span class="inline-flex items-center
+                                             justify-center
+                                             bg-indigo-100
+                                             text-indigo-700
+                                             px-4 py-2
+                                             rounded-xl
+                                             font-bold">
+
+                                    {{ room.room_number }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- ROOM TYPE -->
+
+                            <td class="px-5 py-5 text-center
+                                       whitespace-nowrap">
+
+                                {% if room.room_type == 'lab' %}
+
+                                    <span class="bg-purple-100
+                                                 text-purple-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-semibold">
+
+                                        Laboratory
+
+                                    </span>
+
+                                {% elif room.room_type == 'theory' %}
+
+                                    <span class="bg-blue-100
+                                                 text-blue-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-semibold">
+
+                                        Theory Room
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="bg-gray-100
+                                                 text-gray-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-semibold">
+
+                                        {{ room.get_room_type_display }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- CAPACITY -->
+
+                            <td class="px-5 py-5 text-center
+                                       text-gray-700 font-semibold">
 
                                 {{ room.capacity }}
 
                             </td>
 
-                            <td class="p-4 text-center">
 
-                                {{ room.room_type | title}}
+                            <!-- ACCESS TYPE -->
 
-                            </td>
+                            <td class="px-5 py-5 text-center
+                                       whitespace-nowrap">
 
-                            <td class="p-4 text-center">
+                                {% if room.access_type == 'exclusive' %}
 
-                                {% if room.is_active %}
+                                    <span class="bg-purple-100
+                                                 text-purple-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-bold">
 
-                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-bold">
+                                        Exclusive
 
-                                    Active
+                                    </span>
 
-                                </span>
+                                {% elif room.access_type == 'shared' %}
+
+                                    <span class="bg-blue-100
+                                                 text-blue-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-bold">
+
+                                        Shared
+
+                                    </span>
 
                                 {% else %}
 
-                                <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-bold">
+                                    <span class="bg-gray-100
+                                                 text-gray-600
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-bold">
 
-                                    Inactive
+                                        Not Assigned
 
-                                </span>
+                                    </span>
 
                                 {% endif %}
 
                             </td>
-                            <td class="p-4 text-center">
 
-                                <a href="{% url 'delete_room' room.id %}"
-                                    onclick="return confirm('Are you sure you want to delete this room?')"
-                                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
 
-                                    Delete
+                            <!-- DEPARTMENTS -->
 
-                                </a>
+                            <td class="px-5 py-5 text-center">
+
+                                <div class="flex flex-wrap
+                                            justify-center gap-2">
+
+                                    {% for dept in room.departments.all %}
+
+                                        <span class="bg-gray-100
+                                                     text-gray-700
+                                                     px-3 py-1
+                                                     rounded-full
+                                                     text-xs font-semibold">
+
+                                            {{ dept.name }}
+
+                                        </span>
+
+                                    {% empty %}
+
+                                        <span class="text-gray-400">
+
+                                            Not Assigned
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td class="px-5 py-5 text-center
+                                       whitespace-nowrap">
+
+                                {% if room.is_active %}
+
+                                    <span class="inline-flex items-center
+                                                 gap-2
+                                                 bg-green-100
+                                                 text-green-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-bold">
+
+                                        <span class="w-2 h-2
+                                                     bg-green-500
+                                                     rounded-full">
+                                        </span>
+
+                                        Active
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="inline-flex items-center
+                                                 gap-2
+                                                 bg-red-100
+                                                 text-red-700
+                                                 px-4 py-2
+                                                 rounded-full
+                                                 text-sm font-bold">
+
+                                        <span class="w-2 h-2
+                                                     bg-red-500
+                                                     rounded-full">
+                                        </span>
+
+                                        Inactive
+
+                                    </span>
+
+                                {% endif %}
 
                             </td>
 
                         </tr>
+
 
                         {% empty %}
 
+
+                        <!-- NO ROOMS -->
+
                         <tr>
 
-                            <td colspan="5" class="text-center p-8 text-gray-500 text-lg">
+                            <td colspan="8"
+                                class="text-center py-16">
 
-                                No Rooms Available
+                                <div class="max-w-md mx-auto">
+
+                                    <div class="text-5xl mb-4">
+
+                                        🏫
+
+                                    </div>
+
+                                    <h3 class="text-xl font-bold
+                                               text-gray-700">
+
+                                        No Rooms Available
+
+                                    </h3>
+
+                                    <p class="text-gray-500 mt-2">
+
+                                        No rooms are currently allocated
+                                        to the {{ department.name }}
+                                        department.
+
+                                    </p>
+
+                                </div>
 
                             </td>
 
                         </tr>
+
 
                         {% endfor %}
 
@@ -292,8 +630,12 @@
 
         </div>
 
+
+        {% endif %}
+
     </div>
 
 </div>
+
 
 {% endblock content %}

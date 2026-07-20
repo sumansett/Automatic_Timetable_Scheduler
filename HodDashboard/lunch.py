@@ -1,5 +1,3 @@
-# HodDashboard/lunch.py
-
 import random
 from datetime import time
 
@@ -32,6 +30,7 @@ MAX_TEACHING_HOURS_PER_DAY = 6
 
 # Lunch is allowed only in these middle slots
 ALLOWED_LUNCH_WINDOWS = [
+    (time(10, 0), time(11, 0)),
     (time(11, 0), time(12, 0)),
     (time(12, 0), time(13, 0)),
     (time(13, 0), time(14, 0)),
@@ -166,7 +165,7 @@ def get_lunch_load_for_slot(section, lunch_slot):
     return TimeTable.objects.filter(
         is_lunch=True,
         time_slot=lunch_slot,
-        section__department=section.department,
+        section__program__department=section.program.department,
         section__year=section.year,
         section__semester=section.semester
     ).exclude(
@@ -362,13 +361,15 @@ def get_available_room(entry, target_slot, exclude_ids):
             normalize_type(entry.room.room_type) == subject_type and
             entry.room.capacity >= student_count and
             entry.room.is_active and
-            entry.room.department == entry.section.department
+            entry.room.departments.filter(
+                id=entry.section.program.department_id
+            ).exists()
         ):
             return entry.room
 
     # Otherwise find another room from same department
     rooms = Room.objects.filter(
-        department=entry.section.department,
+        departments=entry.section.program.department,
         room_type__iexact=subject_type,
         capacity__gte=student_count,
         is_active=True
@@ -841,7 +842,7 @@ def allocate_lunch_for_all_sections(
     if department:
 
         sections = sections.filter(
-            department=department
+            program__department=department
         )
 
     if year:

@@ -1,130 +1,210 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Edit Teacher{% endblock %}
+
 {% block content %}
-{% include 'hod_sidebar.html' %}
 
-<div class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow">
 
-    <h2 class="text-2xl font-bold mb-6">
-        Edit Teacher
-    </h2>
-
-    <form method="POST">
-
-        {% csrf_token %}
-
-        <!-- Teacher Name -->
-        <div class="mb-4">
-
-            <label class="block font-semibold text-gray-700 mb-2">
-                Name
-            </label>
-
-            <input
-                type="text"
-                name="teacher_name"
-                value="{{ teacher.name }}"
-                class="w-full border p-3 rounded"
-            >
-
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-8 md:p-10 mb-10 text-white">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold">Edit Teacher</h1>
+                    <p class="mt-3 text-indigo-100">Update teacher details and eligible teaching subjects.</p>
+                </div>
+                <a
+                    href="{% url 'hod_teacher_profile' teacher.id %}"
+                    class="bg-white text-indigo-700 px-6 py-3 rounded-xl font-bold text-center"
+                >
+                    View Profile
+                </a>
+            </div>
         </div>
 
-        <!-- Username -->
-        <div class="mb-4">
-
-            <label class="block font-semibold text-gray-700 mb-2">
-                Username
-            </label>
-
-            <input
-                type="text"
-                name="username"
-                value="{{ teacher.user.username }}"
-                class="w-full border p-3 rounded"
-            >
-
-        </div>
-
-        <!-- Password -->
-        <div class="mb-4">
-
-            <label class="block font-semibold text-gray-700 mb-2">
-                New Password
-            </label>
-
-            <input
-                type="text"
-                name="password"
-                placeholder="Leave blank to keep current password"
-                class="w-full border p-3 rounded"
-            >
-
-        </div>
-
-        <!-- Subjects -->
-        <div class="mb-4">
-
-            <label class="block font-semibold text-gray-700 mb-2">
-                Subjects
-            </label>
-
-            <div class="border rounded p-4 h-48 overflow-y-auto bg-gray-50">
-
-                {% for subject in subjects %}
-
-                    <label class="flex items-center gap-2 mb-2 text-gray-700">
-
-                        <input
-                            type="checkbox"
-                            name="subjects"
-                            value="{{ subject.id }}"
-                            class="w-4 h-4 text-blue-600"
-                            {% if subject in teacher.subjects.all %}
-                                checked
-                            {% endif %}
-                        >
-
-                        <span class="text-sm font-medium">
-
-                            {{ subject.subject_name|title }}
-
-                            {% if subject.subject_code %}
-                                <span class="text-gray-500">
-                                    ({{ subject.subject_code }})
-                                </span>
-                            {% endif %}
-
-                            <span class="text-indigo-600 font-semibold">
-                                - Sem {{ subject.semester }}
-                            </span>
-
-                        </span>
-
-                    </label>
-
-                {% empty %}
-
-                    <p class="text-sm text-gray-500">
-                        No subjects found.
-                    </p>
-
-                {% endfor %}
-
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            <div class="px-8 py-6 border-b border-gray-200">
+                <h2 class="text-3xl font-bold text-indigo-700">{{ teacher.name }}</h2>
+                <p class="text-gray-500 mt-1">{{ department.name }}</p>
             </div>
 
+            <form method="POST" class="p-6 md:p-8">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Teacher Name</label>
+                        <input
+                            type="text"
+                            name="teacher_name"
+                            value="{{ form_data.teacher_name }}"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ form_data.email }}"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+                        <input
+                            type="text"
+                            name="username"
+                            value="{{ form_data.username }}"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">New Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                            placeholder="Leave blank to keep current password"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Maximum Hours Per Day</label>
+                        <input
+                            type="number"
+                            name="max_hours_per_day"
+                            value="{{ form_data.max_hours_per_day }}"
+                            min="1"
+                            max="12"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Working Days Per Week</label>
+                        <input
+                            type="number"
+                            name="working_days"
+                            value="{{ form_data.working_days }}"
+                            min="1"
+                            max="7"
+                            required
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                    </div>
+                </div>
+
+                <div
+                    id="teacher-subject-selector"
+                    data-initial-program="{{ initial_program_id }}"
+                    data-initial-semester="{{ initial_semester }}"
+                    class="mt-10 border-2 border-gray-200 rounded-3xl p-6 md:p-8"
+                >
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-7">
+                        <div>
+                            <h3 class="text-2xl font-bold text-indigo-700">Eligible Teaching Subjects</h3>
+                            <p class="text-gray-500 mt-1">
+                                Existing selections remain checked while you move between Programs and Semesters.
+                            </p>
+                        </div>
+
+                        <div class="bg-indigo-100 text-indigo-700 rounded-full px-5 py-2 font-bold">
+                            Selected: <span id="selected_subject_count">0</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="subject_program" class="block text-sm font-semibold text-gray-700 mb-2">1. Select Program</label>
+                        <select
+                            id="subject_program"
+                            class="w-full border-2 border-gray-200 rounded-xl p-4 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        >
+                            <option value="">Select Program</option>
+                            {% for program in programs %}
+                            <option value="{{ program.id }}">{{ program.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mt-6">
+                        <p class="block text-sm font-semibold text-gray-700 mb-3">2. Select Semester</p>
+                        <div id="semester_buttons" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <div class="mt-7">
+                        <p class="block text-sm font-semibold text-gray-700 mb-3">3. Select Multiple Subjects</p>
+
+                        <div id="subject_initial_message" class="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-center text-gray-500">
+                            Select a Program to view its available Semesters and Subjects.
+                        </div>
+
+                        <div id="subject_empty_message" class="hidden bg-yellow-50 border border-yellow-200 rounded-2xl p-8 text-center text-yellow-700">
+                            No subjects are available for the selected Program and Semester.
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {% for subject in subjects %}
+                            <label
+                                class="subject-option hidden border-2 border-gray-200 rounded-2xl p-4 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer transition"
+                                data-program="{{ subject.program_id }}"
+                                data-program-name="{{ subject.program.name }}"
+                                data-semester="{{ subject.semester }}"
+                                data-subject-name="{{ subject.subject_name }}"
+                                data-subject-code="{{ subject.subject_code }}"
+                            >
+                                <div class="flex items-start gap-3">
+                                    <input
+                                        type="checkbox"
+                                        name="subjects"
+                                        value="{{ subject.id }}"
+                                        class="subject-checkbox mt-1 h-5 w-5 accent-indigo-700"
+                                        {% if subject.id in selected_subject_ids %}checked{% endif %}
+                                    >
+                                    <div>
+                                        <p class="font-bold text-gray-800">{{ subject.subject_name }}</p>
+                                        <p class="text-sm text-gray-500 mt-1">
+                                            {{ subject.subject_code }} · Semester {{ subject.semester }} · {{ subject.get_subject_type_display }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="text-lg font-bold text-gray-800 mb-3">Selected Subject Summary</h4>
+                        <div id="selected_subject_summary" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row justify-end gap-4">
+                    <a
+                        href="{% url 'upload_teachers' %}"
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-4 rounded-xl font-bold text-center"
+                    >
+                        Cancel
+                    </a>
+                    <button
+                        type="submit"
+                        class="bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white px-10 py-4 rounded-xl font-bold shadow-lg"
+                    >
+                        Update Teacher
+                    </button>
+                </div>
+            </form>
         </div>
-
-        <!-- Submit Button -->
-        <button
-            type="submit"
-            class="mt-5 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded"
-        >
-            Update Teacher
-        </button>
-
-    </form>
-
+    </div>
 </div>
 
+<script src="{% static 'js/teacher_subject_selector.js' %}"></script>
 {% endblock %}

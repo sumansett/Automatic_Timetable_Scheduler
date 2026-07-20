@@ -1,0 +1,420 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    My Subjects
+{% endblock %}
+
+{% block content %}
+
+
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
+
+
+    <div class="max-w-7xl mx-auto">
+
+
+        {% if student %}
+
+
+            <!-- ==============================================
+                 HEADER
+            =============================================== -->
+
+            <div class="bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8
+                        text-white">
+
+
+                <div class="flex
+                            flex-col
+                            md:flex-row
+                            md:items-center
+                            md:justify-between
+                            gap-5">
+
+
+                    <div>
+
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wide">
+
+                            Academic Subjects
+
+                        </p>
+
+                        <h1 class="text-4xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   mt-2">
+
+                            My Subjects
+
+                        </h1>
+
+                        <p class="text-indigo-100
+                                  mt-3">
+
+                            {{ student.section.program.name }}
+
+                            &nbsp;|&nbsp;
+
+                            Semester
+                            {{ student.section.semester }}
+
+                            &nbsp;|&nbsp;
+
+                            Section
+                            {{ student.section.section_name }}
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'student_dashboard' %}"
+                       class="inline-flex
+                              items-center
+                              justify-center
+                              bg-white
+                              hover:bg-indigo-50
+                              text-indigo-700
+                              px-6
+                              py-3
+                              rounded-xl
+                              font-bold
+                              transition">
+
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==============================================
+                 SUBJECT TABLE
+            =============================================== -->
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-3xl
+                        shadow-xl
+                        overflow-hidden">
+
+
+                <div class="px-7
+                            py-6
+                            border-b
+                            border-slate-200">
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                gap-4">
+
+                        <div>
+
+                            <h2 class="text-2xl
+                                       font-bold
+                                       text-slate-900">
+
+                                Subject List
+
+                            </h2>
+
+                            <p class="text-slate-500
+                                      mt-1">
+
+                                Subjects currently assigned
+                                to your section.
+
+                            </p>
+
+                        </div>
+
+
+                        <span class="bg-indigo-50
+                                     text-indigo-700
+                                     px-4
+                                     py-2
+                                     rounded-xl
+                                     font-semibold">
+
+                            {{ total_subjects }}
+                            Subject{{ total_subjects|pluralize }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+
+                    <table class="min-w-full">
+
+
+                        <thead class="bg-slate-900
+                                      text-white">
+
+                            <tr>
+
+                                <th class="px-5 py-4 text-center">
+                                    Subject Code
+                                </th>
+
+                                <th class="px-5 py-4 text-center">
+                                    Subject Name
+                                </th>
+
+                                <th class="px-5 py-4 text-center">
+                                    Type
+                                </th>
+
+                                <th class="px-5 py-4 text-center">
+                                    Weekly Hours
+                                </th>
+
+                                <th class="px-5 py-4 text-center">
+                                    Main Teacher
+                                </th>
+
+                                <th class="px-5 py-4 text-center">
+                                    Assistant Teacher
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y
+                                      divide-slate-200">
+
+
+                            {% for assignment in subject_assignments %}
+
+
+                                <tr class="hover:bg-slate-50
+                                           transition">
+
+
+                                    <!-- SUBJECT CODE -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        <span class="bg-slate-100
+                                                     text-slate-700
+                                                     px-3
+                                                     py-2
+                                                     rounded-lg
+                                                     font-semibold">
+
+                                            {{ assignment.subject.subject_code }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- SUBJECT NAME -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               font-bold
+                                               text-slate-900">
+
+                                        {{ assignment.subject.subject_name }}
+
+                                    </td>
+
+
+                                    <!-- TYPE -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+
+                                        {% if assignment.subject.subject_type == "lab" %}
+
+                                            <span class="bg-purple-100
+                                                         text-purple-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-sm
+                                                         font-semibold">
+
+                                                Laboratory
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="bg-green-100
+                                                         text-green-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-sm
+                                                         font-semibold">
+
+                                                Theory
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- WEEKLY HOURS -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700
+                                               font-semibold">
+
+                                        {{ assignment.subject.weekly_hours }}
+
+                                    </td>
+
+
+                                    <!-- MAIN TEACHER -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-800
+                                               font-semibold">
+
+                                        {{ assignment.teacher.name }}
+
+                                    </td>
+
+
+                                    <!-- ASSISTANT -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+
+                                        {% if assignment.assistant_teacher %}
+
+                                            <span class="text-slate-800
+                                                         font-semibold">
+
+                                                {{ assignment.assistant_teacher.name }}
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="text-slate-400">
+
+                                                Not Assigned
+
+                                            </span>
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% empty %}
+
+
+                                <tr>
+
+                                    <td colspan="6"
+                                        class="text-center
+                                               py-16
+                                               text-slate-500">
+
+                                        No subjects are currently
+                                        assigned to your section.
+
+                                    </td>
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        border
+                        border-red-200
+                        rounded-3xl
+                        shadow-xl
+                        p-10
+                        text-center">
+
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900">
+
+                    Student Profile Not Found
+
+                </h1>
+
+                <p class="text-slate-500
+                          mt-3">
+
+                    Your account is not linked
+                    with a student profile.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

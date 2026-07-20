@@ -373,7 +373,7 @@ def create_tasks(section, year, semester):
     tasks = []
 
     subjects = Subject.objects.filter(
-        department=section.department,
+        program=section.program,
         year=year,
         semester=semester
     ).order_by(
@@ -858,7 +858,7 @@ def check_timetable_resources(section, year, semester):
     resource_rows = []
 
     subjects = Subject.objects.filter(
-        department=section.department,
+        program=section.program,
         year=year,
         semester=semester
     ).order_by(
@@ -929,7 +929,7 @@ def check_timetable_resources(section, year, semester):
                 )
 
         rooms = Room.objects.filter(
-            department=section.department,
+            departments=section.program.department,
             capacity__gte=student_count,
             room_type__iexact=subject_type,
             is_active=True
@@ -1203,7 +1203,7 @@ def backtrack(tasks, index=0):
 
     rooms = list(
         Room.objects.filter(
-            department=section.department,
+            departments=section.program.department,
             capacity__gte=student_count,
             room_type__iexact=subject_type,
             is_active=True
@@ -1506,7 +1506,7 @@ def generate_timetable(section, year, semester):
             "status": "failed",
             "message": (
                 f"No subjects found for "
-                f"{section.department.name} - "
+                f"{section.program.department.name} - "
                 f"Year {section.year} - "
                 f"Semester {section.semester} - "
                 f"Section {section.section_name}."
@@ -1520,7 +1520,7 @@ def generate_timetable(section, year, semester):
             "message": (
                 f"Not enough weekly classes to allot at least one class "
                 f"on every working day for "
-                f"{section.department.name} - "
+                f"{section.program.department.name} - "
                 f"Year {section.year} - "
                 f"Semester {section.semester} - "
                 f"Section {section.section_name}."
@@ -1583,7 +1583,7 @@ def generate_timetable(section, year, semester):
             "status": "failed",
             "message": (
                 f"No valid timetable found for "
-                f"{section.department.name} - "
+                f"{section.program.department.name} - "
                 f"Year {section.year} - "
                 f"Semester {section.semester} - "
                 f"Section {section.section_name}. "
@@ -1612,7 +1612,7 @@ def generate_timetable(section, year, semester):
                 "message": (
                     f"{day} has more than "
                     f"{MAX_TEACHING_HOURS_PER_DAY} teaching hours for "
-                    f"{section.department.name} - "
+                    f"{section.program.department.name} - "
                     f"Year {section.year} - "
                     f"Semester {section.semester} - "
                     f"Section {section.section_name}."
@@ -1644,7 +1644,7 @@ def generate_timetable(section, year, semester):
                 "message": (
                     f"{subject.subject_name} could not be allocated "
                     f"for {expected_hours} lab hours in "
-                    f"{section.department.name} - "
+                    f"{section.program.department.name} - "
                     f"Year {section.year} - "
                     f"Semester {section.semester} - "
                     f"Section {section.section_name}."
@@ -1666,7 +1666,7 @@ def generate_timetable(section, year, semester):
                 "status": "failed",
                 "message": (
                     f"{subject.subject_name} lab is not continuous in "
-                    f"{section.department.name} - "
+                    f"{section.program.department.name} - "
                     f"Year {section.year} - "
                     f"Semester {section.semester} - "
                     f"Section {section.section_name}."
@@ -1695,7 +1695,7 @@ def generate_timetable(section, year, semester):
             "status": "failed",
             "message": (
                 f"Lunch/layout could not be completed for "
-                f"{section.department.name} - "
+                f"{section.program.department.name} - "
                 f"Year {section.year} - "
                 f"Semester {section.semester} - "
                 f"Section {section.section_name}. "
@@ -1723,7 +1723,7 @@ def generate_timetable(section, year, semester):
                 "status": "failed",
                 "message": (
                     f"No class allotted on {day} for "
-                    f"{section.department.name} - "
+                    f"{section.program.department.name} - "
                     f"Year {section.year} - "
                     f"Semester {section.semester} - "
                     f"Section {section.section_name}. "
@@ -1737,7 +1737,7 @@ def generate_timetable(section, year, semester):
         "status": "success",
         "message": (
             f"Timetable generated successfully for "
-            f"{section.department.name} - "
+            f"{section.program.department.name} - "
             f"Year {section.year} - "
             f"Semester {section.semester} - "
             f"Section {section.section_name}."

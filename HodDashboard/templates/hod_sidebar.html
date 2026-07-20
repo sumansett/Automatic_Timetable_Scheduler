@@ -1,81 +1,569 @@
+<!-- ==================================================
+     HOD SIDEBAR OVERLAY
+=================================================== -->
 
-    <!-- Hamburger -->
-    <button id="menuBtn"
-    class="absolute left-4 top-4  text-[#432DD7] text-3xl p-4 hover:font-bold">
-    ☰
-    </button>
-<!-- Sidebar -->
-<aside id="sidebar"
-    class="fixed top-0 left-0 w-72 h-screen overflow-y-auto bg-slate-900 transform -translate-x-full transition-transform duration-300 z-50">
+<div
+    id="hodSidebarOverlay"
+    class="fixed inset-0
+           z-50
+           hidden
+           bg-black/50
+           backdrop-blur-[1px]"
+>
+</div>
 
-    <div class="flex items-center justify-between p-6 border-b border-slate-700">
 
-        <h2 class="text-2xl text-white font-bold">
-            HOD Dashboard
-        </h2>
+<!-- ==================================================
+     HOD SIDEBAR
+=================================================== -->
 
-        <button id="closeBtn"
-            class="text-white text-2xl hover:text-red-500">
-            ✕
+<aside
+    id="hodSidebar"
+    aria-label="HOD navigation"
+    class="fixed
+           left-0 top-0
+           z-[60]
+           h-dvh
+           w-[85vw]
+           max-w-72
+           -translate-x-full
+           overflow-y-auto
+           bg-slate-900
+           shadow-2xl
+           transition-transform
+           duration-300
+           ease-in-out
+           sm:w-72"
+>
+
+
+    <!-- ==================================================
+         SIDEBAR HEADER
+    =================================================== -->
+
+    <div
+        class="sticky top-0
+               z-10
+               flex items-center
+               justify-between
+               border-b
+               border-slate-700
+               bg-slate-900
+               px-5 py-5"
+    >
+
+
+        <div class="min-w-0">
+
+
+            <h2
+                class="truncate
+                       text-xl
+                       font-bold
+                       text-white"
+            >
+                HOD Dashboard
+            </h2>
+
+
+            {% if user.department %}
+
+                <p
+                    class="mt-1
+                           truncate
+                           text-xs
+                           text-slate-400"
+                >
+                    {{ user.department.name }}
+                </p>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            type="button"
+            id="hodSidebarClose"
+            aria-label="Close HOD menu"
+            class="ml-3
+                   flex h-10 w-10
+                   flex-shrink-0
+                   items-center
+                   justify-center
+                   rounded-xl
+                   text-slate-300
+                   transition
+                   hover:bg-slate-800
+                   hover:text-white
+                   focus:outline-none
+                   focus:ring-2
+                   focus:ring-indigo-500"
+        >
+
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                />
+
+            </svg>
+
         </button>
+
 
     </div>
 
-    <nav class="py-4">
 
-        <a href="{% url 'hod_dashboard' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Dashboard</a>
+    <!-- ==================================================
+         SIDEBAR NAVIGATION
+    =================================================== -->
 
-        <a href="{% url 'add_subject' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Subjects</a>
+    <nav class="space-y-1 px-4 py-5">
 
-        <a href="{% url 'upload_teachers' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Teachers</a>
 
-        <a href="{% url 'upload_students' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Students</a>
+        <!-- DASHBOARD -->
 
-        <a href="{% url 'add_rooms' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Add Rooms</a>
+        <a
+            href="{% url 'hod_dashboard' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
 
-        <a href="{% url 'upload_sections' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Sections</a>
+                   {% if request.resolver_match.url_name == 'hod_dashboard' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Dashboard
+        </a>
 
-        <a href="{% url 'assign_teachers' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Assign Teachers</a>
 
-        <a href="{% url 'generate_timetable' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Generate Timetable</a>
+        <!-- SUBJECTS -->
 
-        <a href="{% url 'view_timetable' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">View Timetable</a>
+        <a
+            href="{% url 'add_subject' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
 
-        <a href="{% url 'hod_password_reset' %}" class="block px-6 py-3 text-blue-200 hover:bg-blue-600 hover:text-white">Reset Password</a>
+                   {% if request.resolver_match.url_name == 'add_subject' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            View Subjects
+        </a>
 
-        <div class="border-t border-slate-700 my-4"></div>
 
-        <a href="{% url 'logout' %}"
-            class="block mx-4 text-center py-3 rounded-lg bg-red-600 text-white hover:bg-red-700">
+        <!-- TEACHERS -->
+
+        <a
+            href="{% url 'upload_teachers' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'upload_teachers' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Manage Teachers
+        </a>
+
+
+        <!-- STUDENTS -->
+
+        <a
+            href="{% url 'upload_students' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'upload_students' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Manage Students
+        </a>
+
+
+        <!-- ROOMS -->
+
+        <a
+            href="{% url 'add_rooms' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'add_rooms' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            View Rooms
+        </a>
+
+
+        <!-- SECTIONS -->
+
+        <a
+            href="{% url 'upload_sections' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'upload_sections' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            View Sections
+        </a>
+
+
+        <!-- ASSIGN CLASSES -->
+
+        <a
+            href="{% url 'assign_teachers' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'assign_teachers' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Assign Classes
+        </a>
+
+
+        <!-- GENERATE TIMETABLE -->
+
+        <a
+            href="{% url 'generate_timetable' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'generate_timetable' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Generate Timetable
+        </a>
+
+
+        <!-- VIEW TIMETABLE -->
+
+        <a
+            href="{% url 'view_timetable' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'view_timetable' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            View Timetable
+        </a>
+
+
+        <!-- RESET PASSWORD -->
+
+        <a
+            href="{% url 'hod_password_reset' %}"
+            class="block
+                   rounded-xl
+                   px-4 py-3
+                   font-medium
+                   transition
+
+                   {% if request.resolver_match.url_name == 'hod_password_reset' %}
+                       bg-indigo-600 text-white
+                   {% else %}
+                       text-slate-300 hover:bg-slate-800 hover:text-white
+                   {% endif %}"
+        >
+            Reset Password
+        </a>
+
+
+        <!-- ==================================================
+             DIVIDER
+        =================================================== -->
+
+        <div class="my-5 border-t border-slate-700">
+        </div>
+
+
+        <!-- ==================================================
+             LOGOUT
+        =================================================== -->
+
+        <a
+            href="{% url 'logout' %}"
+            class="block
+                   rounded-xl
+                   bg-red-600
+                   px-4 py-3
+                   text-center
+                   font-bold
+                   text-white
+                   transition
+                   hover:bg-red-700"
+        >
             Logout
         </a>
 
+
     </nav>
 
+
 </aside>
-    <!-- Your page content -->
-</div>
+
+
+<!-- ==================================================
+     HOD SIDEBAR JAVASCRIPT
+=================================================== -->
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    const sidebar = document.getElementById("sidebar");
-    const menuBtn = document.getElementById("menuBtn");
-    const closeBtn = document.getElementById("closeBtn");
-    const overlay = document.getElementById("overlay");
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-    function openSidebar() {
-    sidebar.classList.remove("-translate-x-full");
-    overlay.classList.remove("hidden");
-}
+        const sidebar =
+            document.getElementById(
+                "hodSidebar"
+            );
 
-function closeSidebar() {
-    sidebar.classList.add("-translate-x-full");
-    overlay.classList.add("hidden");
-}
+        const overlay =
+            document.getElementById(
+                "hodSidebarOverlay"
+            );
 
-    menuBtn.addEventListener("click", openSidebar);
-    closeBtn.addEventListener("click", closeSidebar);
-    overlay.addEventListener("click", closeSidebar);
+        const openButton =
+            document.getElementById(
+                "hodSidebarOpen"
+            );
 
-});
+        const closeButton =
+            document.getElementById(
+                "hodSidebarClose"
+            );
+
+
+        // ==========================================
+        // SAFETY CHECK
+        // ==========================================
+
+        if (
+            !sidebar
+            ||
+            !openButton
+        ) {
+
+            return;
+
+        }
+
+
+        // ==========================================
+        // OPEN SIDEBAR
+        // ==========================================
+
+        function openSidebar() {
+
+            sidebar.classList.remove(
+                "-translate-x-full"
+            );
+
+
+            if (overlay) {
+
+                overlay.classList.remove(
+                    "hidden"
+                );
+
+            }
+
+
+            document.body.classList.add(
+                "overflow-hidden"
+            );
+
+
+            openButton.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+        }
+
+
+        // ==========================================
+        // CLOSE SIDEBAR
+        // ==========================================
+
+        function closeSidebar() {
+
+            sidebar.classList.add(
+                "-translate-x-full"
+            );
+
+
+            if (overlay) {
+
+                overlay.classList.add(
+                    "hidden"
+                );
+
+            }
+
+
+            document.body.classList.remove(
+                "overflow-hidden"
+            );
+
+
+            openButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+
+        // ==========================================
+        // OPEN BUTTON
+        // ==========================================
+
+        openButton.addEventListener(
+            "click",
+            function () {
+
+                openSidebar();
+
+            }
+        );
+
+
+        // ==========================================
+        // CLOSE BUTTON
+        // ==========================================
+
+        if (closeButton) {
+
+            closeButton.addEventListener(
+                "click",
+                closeSidebar
+            );
+
+        }
+
+
+        // ==========================================
+        // CLICK OUTSIDE SIDEBAR
+        // ==========================================
+
+        if (overlay) {
+
+            overlay.addEventListener(
+                "click",
+                closeSidebar
+            );
+
+        }
+
+
+        // ==========================================
+        // ESCAPE KEY
+        // ==========================================
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key
+                    ===
+                    "Escape"
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        // ==========================================
+        // CLOSE AFTER CLICKING SIDEBAR LINK
+        // ==========================================
+
+        sidebar
+            .querySelectorAll("a")
+            .forEach(
+
+                function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        closeSidebar
+                    );
+
+                }
+
+            );
+
+    }
+);
+
 </script>

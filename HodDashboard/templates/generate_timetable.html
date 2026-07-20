@@ -1,66 +1,165 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block content %}
-{% include 'hod_sidebar.html' %}
 
-<div class="min-h-screen bg-slate-100 py-10 px-4">
 
-    <div class="max-w-7xl mx-auto">
 
-        <!-- Header -->
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-10 text-white mb-8">
+<div class="min-h-screen bg-slate-100 px-4 py-10 lg:px-8">
 
-            <h1 class="text-5xl font-bold mb-3">
+    <div class="mx-auto max-w-7xl">
+
+        <!-- ==================================================
+             PAGE HEADER
+        =================================================== -->
+
+        <div class="mb-8 rounded-3xl bg-gradient-to-r
+                    from-indigo-700 to-purple-700 p-8
+                    text-white shadow-2xl lg:p-10">
+
+            <h1 class="text-4xl font-extrabold lg:text-5xl">
                 Generate Timetable
             </h1>
 
-            <p class="text-lg text-indigo-100">
-                Select Year, Semester and Section to check basic resources or generate timetable.
+            <p class="mt-3 text-lg text-indigo-100">
+                Select Program, Year, Semester and Section to
+                check resources or generate a timetable.
             </p>
+
+            {% if department %}
+
+                <p class="mt-2 text-sm text-indigo-100">
+                    Department:
+                    <span class="font-bold text-white">
+                        {{ department.name }}
+                    </span>
+                </p>
+
+            {% endif %}
 
         </div>
 
-        
-        <!-- Form Card -->
-        <div class="bg-white rounded-3xl shadow-xl p-8">
+
+    
+        <!-- ==================================================
+             SELECTION FORM
+        =================================================== -->
+
+        <div class="rounded-3xl bg-white p-7 shadow-xl lg:p-9">
 
             <form method="POST">
 
                 {% csrf_token %}
 
-                <div class="grid md:grid-cols-2 gap-6">
+                <div class="grid gap-6 md:grid-cols-3">
 
-                    <!-- Year -->
+                    <!-- ======================================
+                         PROGRAM
+                    ======================================= -->
+
                     <div>
 
-                        <label class="block text-lg font-semibold text-gray-700 mb-2">
+                        <label
+                            for="program"
+                            class="mb-2 block text-lg font-semibold
+                                   text-slate-700"
+                        >
+                            Select Program
+                        </label>
+
+                        <select
+                            id="program"
+                            name="program"
+                            class="w-full rounded-xl border-2
+                                   border-slate-200 bg-white p-4
+                                   outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4 focus:ring-indigo-100"
+                            required
+                        >
+
+                            <option value="">
+                                Choose Program
+                            </option>
+
+                            {% for program in programs %}
+
+                                <option
+                                    value="{{ program.id }}"
+                                    {% if selected_program == program.id|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ program.name }}
+                                </option>
+
+                            {% empty %}
+
+                                <option value="" disabled>
+                                    No active Program available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         YEAR
+                    ======================================= -->
+
+                    <div>
+
+                        <label
+                            for="year"
+                            class="mb-2 block text-lg font-semibold
+                                   text-slate-700"
+                        >
                             Select Year
                         </label>
 
                         <select
+                            id="year"
                             name="year"
+                            class="w-full rounded-xl border-2
+                                   border-slate-200 bg-white p-4
+                                   outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4 focus:ring-indigo-100"
                             required
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
                         >
 
                             <option value="">
                                 Choose Year
                             </option>
 
-                            <option value="1" {% if selected_year == "1" %}selected{% endif %}>
+                            <option
+                                value="1"
+                                {% if selected_year == "1" %}selected{% endif %}
+                            >
                                 1st Year
                             </option>
 
-                            <option value="2" {% if selected_year == "2" %}selected{% endif %}>
+                            <option
+                                value="2"
+                                {% if selected_year == "2" %}selected{% endif %}
+                            >
                                 2nd Year
                             </option>
 
-                            <option value="3" {% if selected_year == "3" %}selected{% endif %}>
+                            <option
+                                value="3"
+                                {% if selected_year == "3" %}selected{% endif %}
+                            >
                                 3rd Year
                             </option>
 
-                            <option value="4" {% if selected_year == "4" %}selected{% endif %}>
+                            <option
+                                value="4"
+                                {% if selected_year == "4" %}selected{% endif %}
+                            >
                                 4th Year
                             </option>
 
@@ -68,27 +167,45 @@
 
                     </div>
 
-                    <!-- Semester -->
+
+                    <!-- ======================================
+                         SEMESTER
+                    ======================================= -->
+
                     <div>
 
-                        <label class="block text-lg font-semibold text-gray-700 mb-2">
+                        <label
+                            for="semester"
+                            class="mb-2 block text-lg font-semibold
+                                   text-slate-700"
+                        >
                             Select Semester
                         </label>
 
                         <select
+                            id="semester"
                             name="semester"
+                            class="w-full rounded-xl border-2
+                                   border-slate-200 bg-white p-4
+                                   outline-none transition
+                                   focus:border-indigo-500
+                                   focus:ring-4 focus:ring-indigo-100"
                             required
-                            class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
                         >
 
                             <option value="">
                                 Choose Semester
                             </option>
 
-                            {% for i in "12345678" %}
+                            {% for semester_number in "12345678" %}
 
-                                <option value="{{ i }}" {% if selected_semester == i %}selected{% endif %}>
-                                    Semester {{ i }}
+                                <option
+                                    value="{{ semester_number }}"
+                                    {% if selected_semester == semester_number %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    Semester {{ semester_number }}
                                 </option>
 
                             {% endfor %}
@@ -99,32 +216,49 @@
 
                 </div>
 
-                <!-- Load Sections Button -->
-                <div class="mt-6">
 
-                    <button
-                        type="submit"
-                        name="action"
-                        value="load"
-                        formnovalidate
-                        class="bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white py-4 rounded-xl font-bold text-lg w-full"
-                    >
-                        Load Sections
-                    </button>
+                <!-- ==========================================
+                     LOAD SECTIONS
+                =========================================== -->
 
-                </div>
+                <button
+                    type="submit"
+                    name="action"
+                    value="load"
+                    formnovalidate
+                    class="mt-6 w-full rounded-xl
+                           bg-gradient-to-r from-indigo-700
+                           to-purple-700 py-4 text-lg font-bold
+                           text-white transition
+                           hover:from-indigo-800 hover:to-purple-800"
+                >
+                    Load Sections
+                </button>
 
-                <!-- Section -->
+
+                <!-- ==========================================
+                     SECTION
+                =========================================== -->
+
                 <div class="mt-8">
 
-                    <label class="block text-lg font-semibold text-gray-700 mb-2">
+                    <label
+                        for="section"
+                        class="mb-2 block text-lg font-semibold
+                               text-slate-700"
+                    >
                         Select Section
                     </label>
 
                     <select
+                        id="section"
                         name="section"
+                        class="w-full rounded-xl border-2
+                               border-slate-200 bg-white p-4
+                               outline-none transition
+                               focus:border-indigo-500
+                               focus:ring-4 focus:ring-indigo-100"
                         required
-                        class="w-full border-2 border-gray-200 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500"
                     >
 
                         <option value="">
@@ -139,33 +273,43 @@
                                     selected
                                 {% endif %}
                             >
-                                Section {{ section.section_name }}
+                                {{ section.program.name }}
+                                — Year {{ section.year }}
+                                — Semester {{ section.semester }}
+                                — Section {{ section.section_name }}
                             </option>
 
                         {% empty %}
 
-                            <option disabled>
-                                No Sections Found
+                            <option value="" disabled>
+                                No Sections loaded
                             </option>
 
                         {% endfor %}
 
                     </select>
 
-                    <p class="text-sm text-gray-500 mt-2">
-                        First select Year and Semester, then click Load Sections.
+                    <p class="mt-2 text-sm text-slate-500">
+                        First select Program, Year and Semester, then
+                        click <strong>Load Sections</strong>.
                     </p>
 
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="grid md:grid-cols-2 gap-4 mt-8">
+
+                <!-- ==========================================
+                     ACTION BUTTONS
+                =========================================== -->
+
+                <div class="mt-8 grid gap-4 md:grid-cols-2">
 
                     <button
                         type="submit"
                         name="action"
                         value="check"
-                        class="bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg"
+                        class="rounded-xl bg-blue-600 py-4
+                               text-lg font-bold text-white
+                               transition hover:bg-blue-700"
                     >
                         Check Resources
                     </button>
@@ -174,7 +318,10 @@
                         type="submit"
                         name="action"
                         value="generate"
-                        class="bg-gradient-to-r from-indigo-700 to-purple-700 hover:from-indigo-800 hover:to-purple-800 text-white py-4 rounded-xl font-bold text-lg"
+                        class="rounded-xl bg-gradient-to-r
+                               from-indigo-700 to-purple-700 py-4
+                               text-lg font-bold text-white transition
+                               hover:from-indigo-800 hover:to-purple-800"
                     >
                         Generate Timetable
                     </button>
@@ -185,38 +332,37 @@
 
         </div>
 
-        <!-- Generation Error Details -->
+
+        <!-- ==================================================
+             GENERATION ERROR DETAILS
+        =================================================== -->
+
         {% if generation_error %}
 
-            <div class="bg-red-50 border border-red-200 rounded-3xl shadow-xl p-8 mt-8">
+            <div class="mt-8 rounded-3xl border border-red-200
+                        bg-red-50 p-8 shadow-xl">
 
-                <h2 class="text-3xl font-bold text-red-700 mb-4">
+                <h2 class="mb-4 text-3xl font-bold text-red-700">
                     Timetable Generation Failed
                 </h2>
 
-                {% if generation_error.problem %}
-
-                    <p class="text-red-700 font-semibold mb-4">
+                <p class="mb-5 font-semibold text-red-700">
+                    {% if generation_error.problem %}
                         {{ generation_error.problem }}
-                    </p>
-
-                {% else %}
-
-                    <p class="text-red-700 font-semibold mb-4">
+                    {% else %}
                         {{ generation_error.message }}
-                    </p>
-
-                {% endif %}
+                    {% endif %}
+                </p>
 
                 {% if generation_error.possible_reasons %}
 
-                    <div class="bg-white rounded-2xl p-5 border mb-5">
+                    <div class="mb-5 rounded-2xl border bg-white p-5">
 
-                        <h3 class="font-bold text-red-700 mb-3">
+                        <h3 class="mb-3 font-bold text-red-700">
                             Possible Reasons
                         </h3>
 
-                        <ul class="list-disc ml-5 text-gray-700">
+                        <ul class="ml-5 list-disc text-slate-700">
 
                             {% for reason in generation_error.possible_reasons %}
 
@@ -234,13 +380,13 @@
 
                 {% if generation_error.solutions %}
 
-                    <div class="bg-white rounded-2xl p-5 border">
+                    <div class="rounded-2xl border bg-white p-5">
 
-                        <h3 class="font-bold text-blue-700 mb-3">
+                        <h3 class="mb-3 font-bold text-blue-700">
                             Solutions
                         </h3>
 
-                        <ol class="list-decimal ml-5 text-gray-700">
+                        <ol class="ml-5 list-decimal text-slate-700">
 
                             {% for solution in generation_error.solutions %}
 
@@ -260,13 +406,22 @@
 
         {% endif %}
 
-        <!-- Resource Information -->
+
+        <!-- ==================================================
+             RESOURCE INFORMATION
+        =================================================== -->
+
         {% if resource_data %}
 
-            <div class="bg-white rounded-3xl shadow-xl p-8 mt-8">
+            <div class="mt-8 rounded-3xl bg-white p-8 shadow-xl">
 
-                <!-- Resource Header -->
-                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
+                <!-- ==========================================
+                     RESOURCE HEADER
+                =========================================== -->
+
+                <div class="mb-8 flex flex-col gap-4
+                            md:flex-row md:items-center
+                            md:justify-between">
 
                     <div>
 
@@ -274,21 +429,26 @@
                             Resource Check Result
                         </h2>
 
-                        <p class="text-gray-500 mt-2">
-                            This fast check shows missing teachers, rooms, students, and lab-hour problems.
+                        <p class="mt-2 text-slate-500">
+                            This check reports missing Teachers, Rooms,
+                            Students and invalid Lab-hour settings.
                         </p>
 
                     </div>
 
                     {% if resource_data.ok %}
 
-                        <div class="bg-green-100 text-green-700 px-6 py-3 rounded-full font-bold border border-green-300">
+                        <div class="rounded-full border border-green-300
+                                    bg-green-100 px-6 py-3 font-bold
+                                    text-green-700">
                             READY TO GENERATE
                         </div>
 
                     {% else %}
 
-                        <div class="bg-red-100 text-red-700 px-6 py-3 rounded-full font-bold border border-red-300">
+                        <div class="rounded-full border border-red-300
+                                    bg-red-100 px-6 py-3 font-bold
+                                    text-red-700">
                             ACTION REQUIRED
                         </div>
 
@@ -296,96 +456,91 @@
 
                 </div>
 
-                <!-- Summary Cards -->
-                <div class="grid md:grid-cols-5 gap-4 mb-8">
 
-                    <div class="bg-indigo-50 p-5 rounded-2xl">
+                <!-- ==========================================
+                     SUMMARY CARDS
+                =========================================== -->
 
-                        <p class="text-sm text-gray-500">
-                            Section
+                <div class="mb-8 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+
+                    <div class="rounded-2xl bg-indigo-50 p-5">
+                        <p class="text-sm text-slate-500">Program</p>
+                        <p class="mt-1 font-bold text-indigo-700">
+                            {{ resource_data.program }}
                         </p>
+                    </div>
 
-                        <p class="font-bold text-indigo-700 mt-1">
+                    <div class="rounded-2xl bg-indigo-50 p-5">
+                        <p class="text-sm text-slate-500">Section</p>
+                        <p class="mt-1 font-bold text-indigo-700">
                             {{ resource_data.section }}
                         </p>
-
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl">
-
-                        <p class="text-sm text-gray-500">
-                            Students
-                        </p>
-
-                        <p class="text-2xl font-bold text-indigo-700 mt-1">
+                    <div class="rounded-2xl bg-slate-50 p-5">
+                        <p class="text-sm text-slate-500">Students</p>
+                        <p class="mt-1 text-2xl font-bold text-indigo-700">
                             {{ resource_data.student_count }}
                         </p>
-
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl">
-
-                        <p class="text-sm text-gray-500">
-                            Allocated Weekly Hours
+                    <div class="rounded-2xl bg-slate-50 p-5">
+                        <p class="text-sm text-slate-500">
+                            Required Weekly Hours
                         </p>
-
-                        <p class="text-2xl font-bold text-green-700 mt-1">
+                        <p class="mt-1 text-2xl font-bold text-green-700">
                             {{ resource_data.total_weekly_hours }}
                         </p>
-
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl">
-
-                        <p class="text-sm text-gray-500">
-                            Max Weekly Hours
+                    <div class="rounded-2xl bg-slate-50 p-5">
+                        <p class="text-sm text-slate-500">
+                            Maximum Weekly Hours
                         </p>
-
-                        <p class="text-2xl font-bold text-orange-700 mt-1">
+                        <p class="mt-1 text-2xl font-bold text-orange-700">
                             {{ resource_data.max_weekly_hours }}
                         </p>
-
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl">
-
-                        <p class="text-sm text-gray-500">
-                            Working Days
-                        </p>
-
-                        <p class="text-2xl font-bold text-purple-700 mt-1">
+                    <div class="rounded-2xl bg-slate-50 p-5">
+                        <p class="text-sm text-slate-500">Working Days</p>
+                        <p class="mt-1 text-2xl font-bold text-purple-700">
                             {{ resource_data.working_days|default:"5" }}
                         </p>
-
                     </div>
 
                 </div>
 
-                <!-- Final Status Message -->
-                {% if resource_data.ok %}
 
-                    <div class="bg-green-50 border border-green-200 text-green-700 p-5 rounded-2xl mb-8 font-semibold">
-                        {{ resource_data.final_message }}
-                    </div>
+                <!-- ==========================================
+                     FINAL STATUS
+                =========================================== -->
 
-                {% else %}
+                <div class="mb-8 rounded-2xl border p-5 font-semibold
 
-                    <div class="bg-red-50 border border-red-200 text-red-700 p-5 rounded-2xl mb-8 font-semibold">
-                        {{ resource_data.final_message }}
-                    </div>
+                            {% if resource_data.ok %}
+                                border-green-200 bg-green-50 text-green-700
+                            {% else %}
+                                border-red-200 bg-red-50 text-red-700
+                            {% endif %}">
+                    {{ resource_data.final_message }}
+                </div>
 
-                {% endif %}
 
-                <!-- Main Problems -->
+                <!-- ==========================================
+                     SECTION-LEVEL PROBLEMS
+                =========================================== -->
+
                 {% if resource_data.problems %}
 
-                    <div class="bg-red-50 border border-red-200 rounded-2xl p-6 mb-8">
+                    <div class="mb-8 rounded-2xl border border-red-200
+                                bg-red-50 p-6">
 
-                        <h3 class="text-xl font-bold text-red-700 mb-4">
+                        <h3 class="mb-4 text-xl font-bold text-red-700">
                             Main Problems
                         </h3>
 
-                        <ul class="list-disc ml-6 text-red-700">
+                        <ul class="ml-6 list-disc text-red-700">
 
                             {% for problem in resource_data.problems %}
 
@@ -401,23 +556,29 @@
 
                 {% endif %}
 
-                <!-- Subject Wise Resource Cards -->
+
+                <!-- ==========================================
+                     SUBJECT-WISE PROBLEM CARDS
+                =========================================== -->
+
                 <div class="space-y-6">
 
                     {% for row in resource_data.problem_resources %}
 
-                        <div class="rounded-3xl border p-6 bg-red-50 border-red-200">
+                        <div class="rounded-3xl border border-red-200
+                                    bg-red-50 p-6">
 
-                            <!-- Subject Header -->
-                            <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-5">
+                            <div class="mb-5 flex flex-col gap-4
+                                        md:flex-row md:items-center
+                                        md:justify-between">
 
                                 <div>
 
-                                    <h3 class="text-2xl font-bold text-gray-800">
+                                    <h3 class="text-2xl font-bold text-slate-800">
                                         {{ row.subject }}
                                     </h3>
 
-                                    <p class="text-gray-600 mt-1">
+                                    <p class="mt-1 text-slate-600">
                                         Type: {{ row.subject_type|title }}
                                         |
                                         Weekly Hours: {{ row.weekly_hours }}
@@ -425,18 +586,20 @@
 
                                 </div>
 
-                                <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full font-bold text-center border border-red-300">
+                                <span class="rounded-full border border-red-300
+                                             bg-red-100 px-4 py-2 text-center
+                                             font-bold text-red-700">
                                     PROBLEM
                                 </span>
 
                             </div>
 
-                            <!-- Teacher and Room Info -->
-                            <div class="grid md:grid-cols-2 gap-4 mb-5">
 
-                                <div class="bg-white rounded-2xl p-4 border">
+                            <div class="mb-5 grid gap-4 md:grid-cols-2">
 
-                                    <p class="text-sm text-gray-500">
+                                <div class="rounded-2xl border bg-white p-4">
+
+                                    <p class="text-sm text-slate-500">
                                         Assigned Teachers
                                     </p>
 
@@ -446,23 +609,24 @@
 
                                     {% if row.teacher_names %}
 
-                                        <p class="text-sm text-gray-600 mt-2">
+                                        <p class="mt-2 text-sm text-slate-600">
                                             {{ row.teacher_names|join:", " }}
                                         </p>
 
                                     {% else %}
 
-                                        <p class="text-sm text-red-600 mt-2">
-                                            No teacher assigned
+                                        <p class="mt-2 text-sm text-red-600">
+                                            No Teacher assigned
                                         </p>
 
                                     {% endif %}
 
                                 </div>
 
-                                <div class="bg-white rounded-2xl p-4 border">
 
-                                    <p class="text-sm text-gray-500">
+                                <div class="rounded-2xl border bg-white p-4">
+
+                                    <p class="text-sm text-slate-500">
                                         Available Rooms
                                     </p>
 
@@ -472,14 +636,14 @@
 
                                     {% if row.room_names %}
 
-                                        <p class="text-sm text-gray-600 mt-2">
+                                        <p class="mt-2 text-sm text-slate-600">
                                             {{ row.room_names|join:", " }}
                                         </p>
 
                                     {% else %}
 
-                                        <p class="text-sm text-red-600 mt-2">
-                                            No suitable room found
+                                        <p class="mt-2 text-sm text-red-600">
+                                            No suitable Room found
                                         </p>
 
                                     {% endif %}
@@ -488,17 +652,16 @@
 
                             </div>
 
-                            <!-- Problem / Solution / Steps -->
-                            <div class="grid md:grid-cols-3 gap-4">
 
-                                <!-- Problem -->
-                                <div class="bg-white rounded-2xl p-5 border">
+                            <div class="grid gap-4 md:grid-cols-3">
 
-                                    <h4 class="font-bold text-red-700 mb-3">
+                                <div class="rounded-2xl border bg-white p-5">
+
+                                    <h4 class="mb-3 font-bold text-red-700">
                                         Problem
                                     </h4>
 
-                                    <ul class="list-disc ml-5 text-gray-700">
+                                    <ul class="ml-5 list-disc text-slate-700">
 
                                         {% for problem in row.problems %}
 
@@ -512,14 +675,14 @@
 
                                 </div>
 
-                                <!-- Solution -->
-                                <div class="bg-white rounded-2xl p-5 border">
 
-                                    <h4 class="font-bold text-blue-700 mb-3">
+                                <div class="rounded-2xl border bg-white p-5">
+
+                                    <h4 class="mb-3 font-bold text-blue-700">
                                         Solution
                                     </h4>
 
-                                    <ul class="list-disc ml-5 text-gray-700">
+                                    <ul class="ml-5 list-disc text-slate-700">
 
                                         {% for solution in row.solutions %}
 
@@ -533,14 +696,14 @@
 
                                 </div>
 
-                                <!-- Quick Fix Steps -->
-                                <div class="bg-white rounded-2xl p-5 border">
 
-                                    <h4 class="font-bold text-purple-700 mb-3">
+                                <div class="rounded-2xl border bg-white p-5">
+
+                                    <h4 class="mb-3 font-bold text-purple-700">
                                         Quick Fix Steps
                                     </h4>
 
-                                    <ol class="list-decimal ml-5 text-gray-700">
+                                    <ol class="ml-5 list-decimal text-slate-700">
 
                                         {% for step in row.quick_fix_steps %}
 
@@ -560,13 +723,14 @@
 
                     {% empty %}
 
-                        <div class="bg-green-50 border border-green-200 p-8 rounded-2xl text-center">
+                        <div class="rounded-2xl border border-green-200
+                                    bg-green-50 p-8 text-center">
 
                             <h3 class="text-2xl font-bold text-green-700">
                                 All resources are ready
                             </h3>
 
-                            <p class="text-gray-600 mt-2">
+                            <p class="mt-2 text-slate-600">
                                 You can generate the timetable now.
                             </p>
 

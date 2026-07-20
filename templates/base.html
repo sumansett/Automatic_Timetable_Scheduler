@@ -1,23 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Timetable Management System
+        {% endblock %}
+    </title>
+
+
+    <!-- TAILWIND CSS -->
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title >{% block title %}Timetable Management System{% endblock %}</title>
-    
+
 </head>
-<body class="m-0 p-0">
-    <header>
+
+
+<body class="m-0 flex min-h-screen flex-col bg-slate-50 p-0">
+
+
+    <!-- ==================================================
+         MAIN NAVBAR
+    =================================================== -->
+
+    <header class="relative z-40">
+
         {% include 'nav.html' %}
-          {% include "messages.html" %}
+
     </header>
-    <main>
+
+
+    <!-- ==================================================
+         HOD SIDEBAR
+
+         Automatically available on every page
+         when logged-in user is HOD.
+    =================================================== -->
+
+    {% if user.is_authenticated and user.role == 'hod' %}
+
+        {% include 'hod_sidebar.html' %}
+
+    {% endif %}
+
+
+    <!-- ==================================================
+         DJANGO MESSAGES
+    =================================================== -->
+
+    {% include "messages.html" %}
+
+
+    <!-- ==================================================
+         PAGE CONTENT
+    =================================================== -->
+
+    <main class="flex-1">
+
         {% block content %}
-        {% endblock  %}
+
+        {% endblock %}
+
     </main>
+
+
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
+
     <footer>
-    {% include 'footer.html' %}
+
+        {% include 'footer.html' %}
+
     </footer>
+
+
 </body>
+
 </html>

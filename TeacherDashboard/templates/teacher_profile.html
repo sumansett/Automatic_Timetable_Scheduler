@@ -1,147 +1,498 @@
 {% extends 'base.html' %}
 
-{% block title %}Teacher Profile{% endblock %}
+{% block title %}
+    Teacher Profile
+{% endblock %}
 
 {% block content %}
 
-<div class="min-h-screen bg-gray-100 py-10 px-4">
 
-    <div class="max-w-6xl mx-auto">
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
 
-        <!-- Header -->
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-xl p-8 text-white mb-8">
+    <div class="max-w-7xl mx-auto">
 
-            <h1 class="text-4xl font-bold">
-                My Profile
-            </h1>
 
-            <p class="mt-2 text-indigo-100">
-                View your academic and professional information.
+        {% if teacher %}
+
+
+            <!-- ==================================================
+                 PAGE HEADER
+            =================================================== -->
+
+            <div class="bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8">
+
+                <div class="flex
+                            flex-col
+                            lg:flex-row
+                            lg:items-center
+                            lg:justify-between
+                            gap-6">
+
+                    <div>
+
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wider">
+
+                            Teacher Account
+
+                        </p>
+
+                        <h1 class="text-4xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   text-white
+                                   mt-2">
+
+                            My Profile
+
+                        </h1>
+
+                        <p class="text-indigo-100
+                                  text-lg
+                                  mt-3">
+
+                            View your account information,
+                            teaching capacity and eligible subjects.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'teacher_dashboard' %}"
+                       class="inline-flex
+                              items-center
+                              justify-center
+                              bg-white
+                              text-indigo-700
+                              hover:bg-indigo-50
+                              px-6
+                              py-3
+                              rounded-xl
+                              font-bold
+                              shadow-md
+                              transition">
+
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 PROFILE INFORMATION
+            =================================================== -->
+
+            <div class="bg-white
+                        rounded-3xl
+                        shadow-xl
+                        border
+                        border-slate-200
+                        overflow-hidden
+                        mb-8">
+
+                <div class="p-7 md:p-10">
+
+                    <div class="flex
+                                flex-col
+                                lg:flex-row
+                                lg:items-start
+                                gap-10">
+
+
+                        <!-- ==================================================
+                             PROFILE PICTURE
+                        =================================================== -->
+
+                        <div class="flex
+                                    flex-col
+                                    items-center
+                                    lg:items-start
+                                    flex-shrink-0">
+
+
+                            {% if teacher.profile_picture %}
+
+                                <img
+                                    src="{{ teacher.profile_picture.url }}"
+                                    alt="{{ teacher.name }}"
+                                    class="w-40
+                                           h-40
+                                           rounded-2xl
+                                           object-cover
+                                           border-4
+                                           border-indigo-100
+                                           shadow-lg"
+                                >
+
+                            {% else %}
+
+                                <div class="w-40
+                                            h-40
+                                            rounded-2xl
+                                            bg-gradient-to-br
+                                            from-indigo-600
+                                            to-purple-600
+                                            flex
+                                            items-center
+                                            justify-center
+                                            text-white
+                                            text-6xl
+                                            font-extrabold
+                                            shadow-lg">
+
+                                    {{ teacher.name|slice:":1"|upper }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="mt-5
+                                        text-center
+                                        lg:text-left">
+
+                                <h2 class="text-2xl
+                                           font-bold
+                                           text-slate-900">
+
+                                    {{ teacher.name }}
+
+                                </h2>
+
+                                <p class="text-slate-500
+                                          mt-1">
+
+                                    Faculty Member
+
+                                </p>
+
+                                <span class="inline-flex
+                                             mt-3
+                                             bg-indigo-50
+                                             border
+                                             border-indigo-200
+                                             text-indigo-700
+                                             px-4
+                                             py-2
+                                             rounded-lg
+                                             text-sm
+                                             font-semibold">
+
+                                    {{ teacher.department.name }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             ACCOUNT DETAILS
+                        =================================================== -->
+
+                        <div class="flex-1">
+
+
+                            <div class="flex
+                                        flex-col
+                                        md:flex-row
+                                        md:items-center
+                                        md:justify-between
+                                        gap-4
+                                        mb-7">
+
+                                <div>
+
+                                    <h3 class="text-2xl
+                                               font-bold
+                                               text-slate-900">
+
+                                        Account Information
+
+                                    </h3>
+
+                                    <p class="text-slate-500
+                                              mt-1">
+
+                                        Personal and professional
+                                        information linked to your account.
+
+                                    </p>
+
+                                </div>
+
+
+                                <a href="{% url 'password_reset' %}"
+                                   class="inline-flex
+                                          items-center
+                                          justify-center
+                                          bg-red-50
+                                          hover:bg-red-100
+                                          border
+                                          border-red-200
+                                          text-red-700
+                                          px-5
+                                          py-3
+                                          rounded-xl
+                                          font-semibold
+                                          transition">
+
+                                    Reset Password
+
+                                </a>
+
+                            </div>
+
+
+                            <div class="grid
+                                        grid-cols-1
+                                        md:grid-cols-2
+                                        gap-5">
+
+
+                                <!-- USERNAME -->
+
+                                <div class="bg-slate-50
+                                            border
+                                            border-slate-200
+                                            rounded-2xl
+                                            p-5">
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-slate-500">
+
+                                        Username
+
+                                    </p>
+
+                                    <p class="text-lg
+                                              font-bold
+                                              text-slate-900
+                                              mt-2">
+
+                                        {{ teacher.user.username }}
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- EMAIL -->
+
+                                <div class="bg-slate-50
+                                            border
+                                            border-slate-200
+                                            rounded-2xl
+                                            p-5">
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-slate-500">
+
+                                        Email Address
+
+                                    </p>
+
+                                    <p class="text-lg
+                                              font-bold
+                                              text-slate-900
+                                              mt-2
+                                              break-all">
+
+                                        {% if teacher.user.email %}
+
+                                            {{ teacher.user.email }}
+
+                                        {% else %}
+
+                                            Not Available
+
+                                        {% endif %}
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- DEPARTMENT -->
+
+                                <div class="bg-slate-50
+                                            border
+                                            border-slate-200
+                                            rounded-2xl
+                                            p-5">
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-slate-500">
+
+                                        Department
+
+                                    </p>
+
+                                    <p class="text-lg
+                                              font-bold
+                                              text-slate-900
+                                              mt-2">
+
+                                        {{ teacher.department.name }}
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- MAX HOURS PER DAY -->
+
+                                <div class="bg-slate-50
+                                            border
+                                            border-slate-200
+                                            rounded-2xl
+                                            p-5">
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-slate-500">
+
+                                        Maximum Teaching Hours / Day
+
+                                    </p>
+
+                                    <p class="text-lg
+                                              font-bold
+                                              text-slate-900
+                                              mt-2">
+
+                                        {{ teacher.max_hours_per_day }}
+                                        hours
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- WORKING DAYS -->
+
+                                <div class="bg-slate-50
+                                            border
+                                            border-slate-200
+                                            rounded-2xl
+                                            p-5">
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-slate-500">
+
+                                        Working Days / Week
+
+                                    </p>
+
+                                    <p class="text-lg
+                                              font-bold
+                                              text-slate-900
+                                              mt-2">
+
+                                        {{ teacher.working_days }}
+                                        days
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- ASSIGNED SECTIONS -->
+
+                                <a href="{% url 'view_subjects' %}"
+   class="block
+          bg-slate-50
+          border
+          border-slate-200
+          hover:border-indigo-300
+          hover:bg-indigo-50
+          rounded-2xl
+          p-5
+          transition
+          duration-200">
+
+    <div class="flex
+                items-center
+                justify-between
+                gap-4">
+
+        <div>
+
+            <p class="text-sm
+                      font-medium
+                      text-slate-500">
+
+                Assigned Sections
+
+            </p>
+
+            <p class="text-lg
+                      font-bold
+                      text-slate-900
+                      mt-2">
+
+                {{ assigned_sections_count }}
+
             </p>
 
         </div>
 
-        <!-- Main Profile Card -->
-        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
 
-            <div class="p-8">
+        <div class="text-right">
 
-                <div class="flex flex-col lg:flex-row items-center gap-8">
+            <span class="text-sm
+                         font-semibold
+                         text-indigo-600">
 
-                    <!-- Profile Image -->
-                    <div>
+                View Subjects
 
-                        {% if teacher.profile_picture %}
-                            <img
-                                src="{{ teacher.profile_picture.url }}"
-                                alt="Teacher Photo"
-                                class="w-44 h-44 rounded-full object-cover border-4 border-indigo-600 shadow-lg"
-                            >
-                        {% else %}
-                            <img
-                                src="https://ui-avatars.com/api/?name={{ teacher.name }}&size=300"
-                                alt="Teacher Photo"
-                                class="w-44 h-44 rounded-full border-4 border-indigo-600 shadow-lg"
-                            >
-                        {% endif %}
+            </span>
 
-                    </div>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="w-5 h-5
+                        text-indigo-600
+                        inline-block
+                        ml-1"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke="currentColor">
 
-                    <!-- Details -->
-                    <div class="flex-1">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"/>
 
-                        <h2 class="text-3xl font-bold text-gray-800">
-                            {{ teacher.name }}
-                        </h2>
+            </svg>
 
-                        <p class="text-gray-500 mt-2">
-                            Faculty Member
-                        </p>
+        </div>
 
-                        <div class="grid md:grid-cols-2 gap-5 mt-8">
+    </div>
 
-                            <div class="bg-gray-50 p-4 rounded-xl">
-                                <h4 class="text-sm text-gray-500">
-                                    Teacher ID
-                                </h4>
+</a>
 
-                                <p class="font-semibold text-lg text-gray-800">
-                                    {{ teacher.id }}
-                                </p>
+
                             </div>
-
-                            <div class="bg-gray-50 p-4 rounded-xl">
-                                <h4 class="text-sm text-gray-500">
-                                    Department
-                                </h4>
-
-                                <p class="font-semibold text-lg text-gray-800">
-                                    {{ teacher.department }}
-                                </p>
-                            </div>
-
-                         <div class="bg-gray-50 p-4 rounded-xl">
-    <h4 class="text-sm text-gray-500">
-        Subjects
-    </h4>
-
-    <p class="font-semibold text-lg text-gray-800">
-    {% for sub in teacher.subjects.all %}
-        {{ sub.subject_name|title }}-Sem{{ sub.semester }}{% if not forloop.last %}, {% endif %}
-    {% empty %}
-        No subjects assigned
-    {% endfor %}
-</p>
-</div>
-
-                            <div class="bg-gray-50 p-4 rounded-xl">
-                                <h4 class="text-sm text-gray-500">
-                                    Username
-                                </h4>
-
-                                <p class="font-semibold text-lg text-gray-800">
-                                    {{ teacher.user.username }}
-                                </p>
-                            </div>
-
-                          <div class="bg-gray-50 p-4 rounded-xl">
-    <h4 class="text-sm text-gray-500">
-        Maximum Hours / Week
-    </h4>
-
-    <p class="font-semibold text-lg text-gray-800">
-        {{ teacher.max_weekly_hours }}
-    </p>
-</div>
-
-<div class="bg-gray-50 p-4 rounded-xl">
-    <h4 class="text-sm text-gray-500">
-        Allotted Hours / Week
-    </h4>
-
-    <p class="font-semibold text-lg text-gray-800">
-        {{ teacher.allotted_weekly_hours }}
-    </p>
-</div>
-
-                        </div>
-
-                        <!-- Buttons -->
-                        <div class="flex flex-wrap gap-4 mt-8">
-
-                            <a href="{% url 'password_reset' %}"
-                               class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg">
-
-                                Reset Password
-
-                            </a>
-
-                            <a href="{% url 'teacher_dashboard' %}"
-                               class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg">
-
-                                Back to Dashboard
-
-                            </a>
 
                         </div>
 
@@ -151,14 +502,719 @@
 
             </div>
 
-        </div>
 
-        <!-- Quick Information Cards -->
-    
+            <!-- ==================================================
+                 WORKLOAD AND SUBJECTS
+            =================================================== -->
+
+            <div class="grid
+                        grid-cols-1
+                        xl:grid-cols-3
+                        gap-7">
+
+
+                <!-- ==================================================
+                     TEACHING WORKLOAD
+                =================================================== -->
+
+                <div class="xl:col-span-1
+                            bg-white
+                            rounded-3xl
+                            shadow-xl
+                            border
+                            border-slate-200
+                            overflow-hidden">
+
+
+                    <div class="px-7
+                                py-6
+                                border-b
+                                border-slate-200">
+
+                        <div class="flex
+                                    items-center
+                                    justify-between
+                                    gap-4">
+
+                            <div>
+
+                                <h2 class="text-2xl
+                                           font-bold
+                                           text-slate-900">
+
+                                    Teaching Workload
+
+                                </h2>
+
+                                <p class="text-sm
+                                          text-slate-500
+                                          mt-1">
+
+                                    Current weekly teaching allocation.
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="px-4
+                                         py-2
+                                         rounded-full
+                                         text-sm
+                                         font-bold
+
+                                         {% if workload_percentage >= 100 %}
+
+                                             bg-red-100
+                                             text-red-700
+
+                                         {% elif workload_percentage >= 80 %}
+
+                                             bg-amber-100
+                                             text-amber-700
+
+                                         {% else %}
+
+                                             bg-green-100
+                                             text-green-700
+
+                                         {% endif %}">
+
+                                {{ workload_percentage }}%
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-7">
+
+
+                        <!-- PROGRESS BAR -->
+
+                        <div>
+
+                            <div class="flex
+                                        justify-between
+                                        text-sm
+                                        mb-2">
+
+                                <span class="text-slate-500">
+
+                                    Workload Utilization
+
+                                </span>
+
+                                <span class="font-semibold
+                                             text-slate-700">
+
+                                    {{ allotted_weekly_hours }}
+                                    /
+                                    {{ weekly_capacity }}
+                                    hours
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="w-full
+                                        h-3
+                                        bg-slate-200
+                                        rounded-full
+                                        overflow-hidden">
+
+                                <div class="h-full
+                                            bg-gradient-to-r
+                                            from-indigo-600
+                                            to-purple-600
+                                            rounded-full"
+                                     style="width: {{ progress_percentage }}%;">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- WORKLOAD DETAILS -->
+
+                        <div class="space-y-4
+                                    mt-8">
+
+
+                            <!-- WEEKLY CAPACITY -->
+
+                            <div class="flex
+                                        items-center
+                                        justify-between
+                                        bg-slate-50
+                                        border
+                                        border-slate-200
+                                        rounded-xl
+                                        p-4">
+
+                                <div>
+
+                                    <p class="text-sm
+                                              text-slate-500">
+
+                                        Weekly Capacity
+
+                                    </p>
+
+                                    <p class="text-xs
+                                              text-slate-400
+                                              mt-1">
+
+                                        Maximum available teaching hours
+
+                                    </p>
+
+                                </div>
+
+                                <p class="text-xl
+                                          font-bold
+                                          text-slate-900">
+
+                                    {{ weekly_capacity }}
+                                    <span class="text-sm
+                                                 font-medium
+                                                 text-slate-500">
+
+                                        hrs
+
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ALLOTTED HOURS -->
+
+                            <div class="flex
+                                        items-center
+                                        justify-between
+                                        bg-indigo-50
+                                        border
+                                        border-indigo-100
+                                        rounded-xl
+                                        p-4">
+
+                                <div>
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-indigo-700">
+
+                                        Allotted Hours
+
+                                    </p>
+
+                                    <p class="text-xs
+                                              text-indigo-500
+                                              mt-1">
+
+                                        Currently assigned teaching hours
+
+                                    </p>
+
+                                </div>
+
+                                <p class="text-xl
+                                          font-bold
+                                          text-indigo-700">
+
+                                    {{ allotted_weekly_hours }}
+
+                                    <span class="text-sm
+                                                 font-medium">
+
+                                        hrs
+
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- REMAINING HOURS -->
+
+                            <div class="flex
+                                        items-center
+                                        justify-between
+                                        bg-green-50
+                                        border
+                                        border-green-100
+                                        rounded-xl
+                                        p-4">
+
+                                <div>
+
+                                    <p class="text-sm
+                                              font-medium
+                                              text-green-700">
+
+                                        Remaining Capacity
+
+                                    </p>
+
+                                    <p class="text-xs
+                                              text-green-600
+                                              mt-1">
+
+                                        Available teaching hours
+
+                                    </p>
+
+                                </div>
+
+                                <p class="text-xl
+                                          font-bold
+                                          text-green-700">
+
+                                    {{ remaining_hours }}
+
+                                    <span class="text-sm
+                                                 font-medium">
+
+                                        hrs
+
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     ELIGIBLE SUBJECTS
+                =================================================== -->
+
+                <div class="xl:col-span-2
+                            bg-white
+                            rounded-3xl
+                            shadow-xl
+                            border
+                            border-slate-200
+                            overflow-hidden">
+
+
+                    <!-- HEADER -->
+
+                    <div class="px-7
+                                py-6
+                                border-b
+                                border-slate-200">
+
+                        <div class="flex
+                                    flex-col
+                                    sm:flex-row
+                                    sm:items-center
+                                    sm:justify-between
+                                    gap-4">
+
+                            <div>
+
+                                <h2 class="text-2xl
+                                           font-bold
+                                           text-slate-900">
+
+                                    Eligible Subjects
+
+                                </h2>
+
+                                <p class="text-sm
+                                          text-slate-500
+                                          mt-1">
+
+                                    Subjects you are registered
+                                    and eligible to teach.
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="inline-flex
+                                         items-center
+                                         justify-center
+                                         bg-purple-50
+                                         border
+                                         border-purple-100
+                                         text-purple-700
+                                         px-4
+                                         py-2
+                                         rounded-xl
+                                         text-sm
+                                         font-bold">
+
+                                {{ eligible_subjects_count }}
+                                Subject{{ eligible_subjects_count|pluralize }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT LIST -->
+
+                    <div class="p-6">
+
+
+                        {% if eligible_subjects_count %}
+
+
+                            <div class="grid
+                                        grid-cols-1
+                                        md:grid-cols-2
+                                        gap-5">
+
+
+                                {% for sub in teacher.subjects.all %}
+
+
+                                    <div class="border
+                                                border-slate-200
+                                                hover:border-indigo-300
+                                                rounded-2xl
+                                                p-5
+                                                transition
+                                                duration-200">
+
+
+                                        <!-- SUBJECT HEADER -->
+
+                                        <div class="flex
+                                                    items-start
+                                                    justify-between
+                                                    gap-4">
+
+
+                                            <div>
+
+                                                <h3 class="text-lg
+                                                           font-bold
+                                                           text-slate-900">
+
+                                                    {{ sub.subject_name }}
+
+                                                </h3>
+
+                                                <p class="text-sm
+                                                          font-medium
+                                                          text-slate-500
+                                                          mt-1">
+
+                                                    {{ sub.subject_code }}
+
+                                                </p>
+
+                                            </div>
+
+
+                                            {% if sub.subject_type == "lab" %}
+
+                                                <span class="bg-purple-100
+                                                             text-purple-700
+                                                             px-3
+                                                             py-1.5
+                                                             rounded-full
+                                                             text-xs
+                                                             font-bold">
+
+                                                    Laboratory
+
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="bg-green-100
+                                                             text-green-700
+                                                             px-3
+                                                             py-1.5
+                                                             rounded-full
+                                                             text-xs
+                                                             font-bold">
+
+                                                    Theory
+
+                                                </span>
+
+                                            {% endif %}
+
+
+                                        </div>
+
+
+                                        <!-- SUBJECT DETAILS -->
+
+                                        <div class="border-t
+                                                    border-slate-100
+                                                    mt-5
+                                                    pt-4
+                                                    space-y-3">
+
+
+                                            <!-- PROGRAM -->
+
+                                            <div class="flex
+                                                        justify-between
+                                                        gap-4">
+
+                                                <span class="text-sm
+                                                             text-slate-500">
+
+                                                    Program
+
+                                                </span>
+
+                                                <span class="text-sm
+                                                             font-semibold
+                                                             text-slate-800
+                                                             text-right">
+
+                                                    {{ sub.program.name }}
+
+                                                </span>
+
+                                            </div>
+
+
+                                            <!-- SEMESTER -->
+
+                                            <div class="flex
+                                                        justify-between
+                                                        gap-4">
+
+                                                <span class="text-sm
+                                                             text-slate-500">
+
+                                                    Semester
+
+                                                </span>
+
+                                                <span class="text-sm
+                                                             font-semibold
+                                                             text-slate-800">
+
+                                                    Semester
+                                                    {{ sub.semester }}
+
+                                                </span>
+
+                                            </div>
+
+
+                                            <!-- YEAR -->
+
+                                            <div class="flex
+                                                        justify-between
+                                                        gap-4">
+
+                                                <span class="text-sm
+                                                             text-slate-500">
+
+                                                    Year
+
+                                                </span>
+
+                                                <span class="text-sm
+                                                             font-semibold
+                                                             text-slate-800">
+
+                                                    Year
+                                                    {{ sub.year }}
+
+                                                </span>
+
+                                            </div>
+
+
+                                            <!-- WEEKLY HOURS -->
+
+                                            <div class="flex
+                                                        justify-between
+                                                        gap-4">
+
+                                                <span class="text-sm
+                                                             text-slate-500">
+
+                                                    Weekly Hours
+
+                                                </span>
+
+                                                <span class="text-sm
+                                                             font-semibold
+                                                             text-slate-800">
+
+                                                    {{ sub.weekly_hours }}
+                                                    hours
+
+                                                </span>
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+
+                                {% endfor %}
+
+
+                            </div>
+
+
+                        {% else %}
+
+
+                            <!-- ==================================================
+                                 NO SUBJECTS
+                            =================================================== -->
+
+                            <div class="py-14
+                                        text-center">
+
+
+                                <h3 class="text-xl
+                                           font-bold
+                                           text-slate-800">
+
+                                    No Eligible Subjects
+
+                                </h3>
+
+                                <p class="text-slate-500
+                                          mt-2
+                                          max-w-md
+                                          mx-auto">
+
+                                    No subjects are currently
+                                    registered as eligible subjects
+                                    for your teacher account.
+
+                                </p>
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ==================================================
+                 TEACHER PROFILE NOT FOUND
+            =================================================== -->
+
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        rounded-3xl
+                        shadow-xl
+                        border
+                        border-red-200
+                        p-10
+                        text-center">
+
+
+                <div class="w-16
+                            h-16
+                            mx-auto
+                            rounded-full
+                            bg-red-100
+                            border
+                            border-red-200
+                            flex
+                            items-center
+                            justify-center">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-8 h-8 text-red-600"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+
+                    </svg>
+
+                </div>
+
+
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900
+                           mt-6">
+
+                    Teacher Profile Not Found
+
+                </h1>
+
+
+                <p class="text-slate-500
+                          mt-3">
+
+                    Your login account is not linked
+                    with a teacher profile.
+                    Please contact the administrator.
+
+                </p>
+
+
+                <a href="{% url 'teacher_dashboard' %}"
+                   class="inline-flex
+                          mt-7
+                          bg-indigo-600
+                          hover:bg-indigo-700
+                          text-white
+                          px-6
+                          py-3
+                          rounded-xl
+                          font-bold
+                          transition">
+
+                    Back to Dashboard
+
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
 
     </div>
 
 </div>
 
-{% endblock %}
 
+{% endblock %}

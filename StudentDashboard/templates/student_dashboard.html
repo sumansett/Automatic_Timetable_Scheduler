@@ -1,235 +1,706 @@
 {% extends 'base.html' %}
 
-{% block title %}Student Dashboard{% endblock %}
+{% block title %}
+    Student Dashboard
+{% endblock %}
+
 
 {% block content %}
 
-<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
+
 
     <div class="max-w-7xl mx-auto">
 
-        <!-- Header -->
-        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 rounded-3xl shadow-2xl p-8 mb-8 text-white">
 
-            <div class="flex flex-col md:flex-row justify-between items-center">
+        {% if student %}
 
-                <div>
-                    <h1 class="text-4xl font-bold">
-                        Student Dashboard
-                    </h1>
 
-                    <p class="mt-2 text-indigo-100">
-                        Welcome back, {{ student.student_name }}
-                    </p>
+            <!-- ==================================================
+                 PAGE HEADER
+            =================================================== -->
+
+            <div class="relative
+                        overflow-hidden
+                        bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8
+                        text-white">
+
+
+                <div class="absolute
+                            -top-24
+                            -right-24
+                            w-72
+                            h-72
+                            bg-white/10
+                            rounded-full">
+
                 </div>
 
-                <div class="flex items-center gap-4 mt-4 md:mt-0">
 
-                    <span class="bg-white/20 backdrop-blur px-4 py-2 rounded-xl font-semibold">
-                        {{ student_department }}
-                    </span>
+                <div class="relative
+                            flex
+                            flex-col
+                            lg:flex-row
+                            lg:items-center
+                            lg:justify-between
+                            gap-6">
 
-                    <a href="{% url 'student_password_reset' %}"
-                        class="bg-red-500 hover:bg-red-600 px-5 py-2 rounded-xl font-semibold shadow-lg transition duration-300">
 
-                        Reset Password
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Profile Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-
-            <!-- Student Profile -->
-            <div class="bg-white rounded-3xl shadow-lg p-6 border-l-4 border-indigo-600">
-
-                <div class="flex items-center gap-4 mb-4">
-
-                    <div
-                        class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center text-2xl">
-
-                        🎓
-
-                    </div>
+                    <!-- STUDENT WELCOME -->
 
                     <div>
 
-                        <h2 class="text-xl font-bold text-gray-800">
-                            {{ student.student_name }}
-                        </h2>
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wider">
 
-                        <p class="text-gray-500 text-sm">
-                            Student Profile
+                            Student Dashboard
+
                         </p>
+
+
+                        <h1 class="text-3xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   mt-2">
+
+                            Welcome, {{ student.student_name }}
+
+                        </h1>
+
+
+                        <p class="text-indigo-100
+                                  text-base
+                                  md:text-lg
+                                  mt-3">
+
+                            Access your academic information,
+                            assigned subjects and class timetable.
+
+                        </p>
+
+
+                        {% if student_department %}
+
+                            <span class="inline-flex
+                                         mt-5
+                                         bg-white/15
+                                         border
+                                         border-white/20
+                                         px-4
+                                         py-2
+                                         rounded-xl
+                                         text-sm
+                                         font-semibold">
+
+                                {{ student_department.name }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PASSWORD RESET -->
+
+                    <div>
+
+                        <a href="{% url 'student_password_reset' %}"
+                           class="inline-flex
+                                  items-center
+                                  justify-center
+                                  bg-white
+                                  hover:bg-red-50
+                                  text-red-700
+                                  px-6
+                                  py-3
+                                  rounded-xl
+                                  font-bold
+                                  shadow-md
+                                  transition">
+
+                            Reset Password
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ACADEMIC INFORMATION
+            =================================================== -->
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-3xl
+                        shadow-xl
+                        overflow-hidden
+                        mb-8">
+
+
+                <div class="px-7
+                            md:px-8
+                            py-6
+                            border-b
+                            border-slate-200">
+
+                    <h2 class="text-2xl
+                               font-bold
+                               text-slate-900">
+
+                        Academic Information
+
+                    </h2>
+
+                    <p class="text-slate-500
+                              mt-1">
+
+                        Your current academic details
+                        registered in the system.
+
+                    </p>
+
+                </div>
+
+
+                <div class="p-7 md:p-8">
+
+
+                    <div class="grid
+                                grid-cols-1
+                                sm:grid-cols-2
+                                lg:grid-cols-3
+                                gap-5">
+
+
+                        <!-- STUDENT CODE -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Student Code
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-slate-900
+                                      mt-2">
+
+                                {{ student.student_code }}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- PROGRAM -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Program
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-indigo-700
+                                      mt-2">
+
+                                {% if student_program %}
+
+                                    {{ student_program.name }}
+
+                                {% else %}
+
+                                    Not Assigned
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Department
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-slate-900
+                                      mt-2">
+
+                                {% if student_department %}
+
+                                    {{ student_department.name }}
+
+                                {% else %}
+
+                                    Not Assigned
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- YEAR -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Current Year
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-slate-900
+                                      mt-2">
+
+                                Year {{ student_year }}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- SEMESTER -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Current Semester
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-slate-900
+                                      mt-2">
+
+                                Semester {{ student_semester }}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- SECTION -->
+
+                        <div class="bg-slate-50
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    p-5">
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Section
+
+                            </p>
+
+                            <p class="text-lg
+                                      font-bold
+                                      text-slate-900
+                                      mt-2">
+
+                                {{ student_section.section_name }}
+
+                            </p>
+
+                        </div>
+
 
                     </div>
 
                 </div>
 
-                <div class="space-y-2 text-gray-700">
-                    <p>
-                        <strong>Student Code:</strong>
-                        {{ student.student_code }}
-                    </p>
-                    <p>
-                        <strong>Semester:</strong>
-                        {{ student_semester }}
-                    </p>
-
-                    <p>
-                        <strong>Section:</strong>
-                        {{ student.section.section_name }}
-                    </p>
-
-                </div>
-
             </div>
 
-            <!-- Department Card -->
-            <div class="bg-white rounded-3xl shadow-lg p-6 border-l-4 border-purple-600">
 
-                <h2 class="text-gray-500 font-medium">
-                    Course Name
+            <!-- ==================================================
+                 STUDENT SERVICES
+            =================================================== -->
+
+            <div class="mb-5">
+
+                <h2 class="text-2xl
+                           font-bold
+                           text-slate-900">
+
+                    Academic Services
+
                 </h2>
 
-                <p class="text-3xl font-bold text-purple-700 mt-4">
-                    {{ student.course }}
+                <p class="text-slate-500
+                          mt-1">
+
+                    Access your assigned subjects
+                    and class timetable.
+
                 </p>
 
             </div>
 
-            <!-- Semester Card -->
-            <div class="bg-white rounded-3xl shadow-lg p-6 border-l-4 border-green-600">
 
-                <h2 class="text-gray-500 font-medium">
-                    Current Year
-                </h2>
+            <div class="grid
+                        grid-cols-1
+                        lg:grid-cols-2
+                        gap-6">
 
-                <p class="text-4xl font-bold text-green-700 mt-4">
-                    {{ student.section.year }}
-                </p>
+
+                <!-- ==================================================
+                     MY SUBJECTS
+                =================================================== -->
+
+                <a href="{% url 'student_subjects' %}"
+                   class="group
+                          bg-white
+                          border
+                          border-slate-200
+                          rounded-3xl
+                          shadow-lg
+                          p-7
+                          hover:border-indigo-300
+                          hover:shadow-xl
+                          transition-all
+                          duration-300">
+
+
+                    <div class="flex
+                                items-start
+                                justify-between
+                                gap-6">
+
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-semibold
+                                      text-indigo-600
+                                      uppercase
+                                      tracking-wide">
+
+                                Subjects
+
+                            </p>
+
+
+                            <h3 class="text-2xl
+                                       font-bold
+                                       text-slate-900
+                                       mt-2">
+
+                                My Subjects
+
+                            </h3>
+
+
+                            <p class="text-slate-500
+                                      mt-2">
+
+                                View all subjects assigned
+                                to your current section,
+                                including subject codes
+                                and teaching faculty.
+
+                            </p>
+
+
+                            <div class="mt-6">
+
+                                <span class="inline-flex
+                                             items-center
+                                             bg-indigo-50
+                                             border
+                                             border-indigo-100
+                                             text-indigo-700
+                                             px-4
+                                             py-2
+                                             rounded-lg
+                                             text-sm
+                                             font-bold">
+
+                                    {{ total_subjects }}
+                                    Subject{{ total_subjects|pluralize }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex-shrink-0">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6
+                                        h-6
+                                        text-indigo-600
+                                        group-hover:translate-x-1
+                                        transition-transform"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M9 5l7 7-7 7"/>
+
+                            </svg>
+
+                        </div>
+
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================================
+                     MY TIMETABLE
+                =================================================== -->
+
+                <a href="{% url 'student_timetable' %}?section={{ student_section.id }}"
+                   class="group
+                          bg-white
+                          border
+                          border-slate-200
+                          rounded-3xl
+                          shadow-lg
+                          p-7
+                          hover:border-purple-300
+                          hover:shadow-xl
+                          transition-all
+                          duration-300">
+
+
+                    <div class="flex
+                                items-start
+                                justify-between
+                                gap-6">
+
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-semibold
+                                      text-purple-600
+                                      uppercase
+                                      tracking-wide">
+
+                                Schedule
+
+                            </p>
+
+
+                            <h3 class="text-2xl
+                                       font-bold
+                                       text-slate-900
+                                       mt-2">
+
+                                My Timetable
+
+                            </h3>
+
+
+                            <p class="text-slate-500
+                                      mt-2">
+
+                                View the complete class timetable
+                                generated for your current
+                                semester and section.
+
+                            </p>
+
+
+                            <div class="flex
+                                        flex-wrap
+                                        gap-2
+                                        mt-6">
+
+
+                                <span class="inline-flex
+                                             bg-purple-50
+                                             border
+                                             border-purple-100
+                                             text-purple-700
+                                             px-3
+                                             py-2
+                                             rounded-lg
+                                             text-sm
+                                             font-semibold">
+
+                                    Semester
+                                    {{ student_semester }}
+
+                                </span>
+
+
+                                <span class="inline-flex
+                                             bg-slate-100
+                                             border
+                                             border-slate-200
+                                             text-slate-700
+                                             px-3
+                                             py-2
+                                             rounded-lg
+                                             text-sm
+                                             font-semibold">
+
+                                    Section
+                                    {{ student_section.section_name }}
+
+                                </span>
+
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex-shrink-0">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6
+                                        h-6
+                                        text-purple-600
+                                        group-hover:translate-x-1
+                                        transition-transform"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M9 5l7 7-7 7"/>
+
+                            </svg>
+
+                        </div>
+
+
+                    </div>
+
+                </a>
+
 
             </div>
 
-        </div>
 
-        <!-- Timetable Section -->
-        <div class="bg-white shadow-xl rounded-3xl p-8">
+        {% else %}
 
-            <h2 class="text-3xl font-bold text-gray-800 mb-2">
-                Academic Timetable
-            </h2>
 
-            <p class="text-gray-500 mb-8">
-                View your semester timetable and download it as a PDF.
-            </p>
+            <!-- ==================================================
+                 STUDENT PROFILE NOT FOUND
+            =================================================== -->
 
-            <form method="GET" action="{% url 'student_timetable' %}">
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        border
+                        border-red-200
+                        rounded-3xl
+                        shadow-xl
+                        p-10
+                        text-center">
 
-                <!-- Department -->
-                <div class="mb-5">
 
-                    <label class="block text-gray-700 font-semibold mb-2">
-                        Department
-                    </label>
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900">
 
-                    <input
-                        type="text"
-                        value="{{ student_department }}"
-                        readonly
-                        class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-gray-100"
-                    >
+                    Student Profile Not Found
 
-                </div>
+                </h1>
 
-                <!-- Semester -->
-                <div class="mb-5">
 
-                    <label class="block text-gray-700 font-semibold mb-2">
-                        Semester
-                    </label>
+                <p class="text-slate-500
+                          mt-3">
 
-                    <input
-                        type="text"
-                        value="{{ student_semester }}"
-                        readonly
-                        class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-gray-100"
-                    >
+                    Your login account is not linked
+                    with a student profile.
+                    Please contact the administrator.
 
-                </div>
+                </p>
 
-                <!-- Hidden Fields -->
-                <input
-                    type="hidden"
-                    name="department"
-                    value="{{ student_department.id }}"
-                >
 
-                <input
-                    type="hidden"
-                    name="semester"
-                    value="{{ student_semester }}"
-                >
+            </div>
 
-                <!-- Section -->
-                <div class="mb-8">
 
-                    <label class="block text-gray-700 font-semibold mb-2">
-                        Select Section
-                    </label>
+        {% endif %}
 
-                    <select
-                        name="section"
-                        required
-                        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                    >
-
-                        <option value="">
-                            Select Section
-                        </option>
-
-                        {% for section in sections %}
-
-                            <option value="{{ section.id }}">
-                                {{ section.section_name }}
-                            </option>
-
-                        {% empty %}
-
-                            <option disabled>
-                                No Section Available
-                            </option>
-
-                        {% endfor %}
-
-                    </select>
-
-                </div>
-
-                <!-- Buttons -->
-                <div class="flex flex-wrap gap-4">
-
-                    <button
-                        type="submit"
-                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-semibold shadow-lg transition">
-
-                        View Timetable
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
 
     </div>
 
 </div>
+
 
 {% endblock %}

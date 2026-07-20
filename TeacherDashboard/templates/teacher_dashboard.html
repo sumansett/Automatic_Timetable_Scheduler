@@ -1,227 +1,1280 @@
 {% extends 'base.html' %}
 
-{% block title %}Teacher Dashboard{% endblock %}
+{% block title %}
+    Teacher Dashboard
+{% endblock %}
+
 
 {% block content %}
 
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-slate-100 py-10 px-4">
+
+<div class="min-h-screen
+            bg-slate-100
+            py-8 md:py-10
+            px-4">
 
     <div class="max-w-7xl mx-auto">
 
-        <!-- Header -->
 
-        <div class="bg-white shadow-xl rounded-2xl p-6 mb-8 border-l-8 border-indigo-700 flex flex-col md:flex-row md:items-center md:justify-between">
+        {% if teacher %}
 
-            <div>
 
-                <h1 class="text-3xl font-bold text-slate-800">
-                    Teacher Dashboard
+            <!-- ==================================================
+                 DASHBOARD HEADER
+            =================================================== -->
+
+            <div class="relative
+                        overflow-hidden
+                        bg-gradient-to-r
+                        from-indigo-700
+                        to-purple-700
+                        rounded-3xl
+                        shadow-xl
+                        p-8 md:p-10
+                        mb-8
+                        text-white">
+
+
+                <!-- BACKGROUND DECORATION -->
+
+                <div class="absolute
+                            -top-24
+                            -right-24
+                            w-72
+                            h-72
+                            bg-white/10
+                            rounded-full">
+                </div>
+
+
+                <div class="relative
+                            flex
+                            flex-col
+                            lg:flex-row
+                            lg:items-center
+                            lg:justify-between
+                            gap-8">
+
+
+                    <!-- ==================================================
+                         TEACHER INFORMATION
+                    =================================================== -->
+
+                    <div class="max-w-2xl">
+
+                        <p class="text-indigo-200
+                                  text-sm
+                                  font-semibold
+                                  uppercase
+                                  tracking-wider">
+
+                            Teacher Dashboard
+
+                        </p>
+
+
+                        <h1 class="text-3xl
+                                   md:text-5xl
+                                   font-extrabold
+                                   mt-2">
+
+                            Welcome, {{ teacher.name }}
+
+                        </h1>
+
+
+                        <p class="text-indigo-100
+                                  text-base
+                                  md:text-lg
+                                  mt-4">
+
+                            View your teaching schedule,
+                            subject eligibility and current
+                            workload information.
+
+                        </p>
+
+
+                        <div class="flex
+                                    flex-wrap
+                                    gap-3
+                                    mt-6">
+
+
+                            <!-- DEPARTMENT -->
+
+                            <span class="inline-flex
+                                         items-center
+                                         bg-white/15
+                                         border
+                                         border-white/20
+                                         px-4
+                                         py-2
+                                         rounded-xl
+                                         text-sm
+                                         font-semibold">
+
+                                Department:
+                                {{ teacher.department.name }}
+
+                            </span>
+
+
+                            <!-- DATE -->
+
+                            <span class="inline-flex
+                                         items-center
+                                         bg-white/15
+                                         border
+                                         border-white/20
+                                         px-4
+                                         py-2
+                                         rounded-xl
+                                         text-sm">
+
+                                {{ today_date|date:"l, d F Y" }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================================
+                         NEXT CLASS
+                    =================================================== -->
+
+                    <div class="w-full
+                                lg:w-96
+                                bg-white/15
+                                border
+                                border-white/20
+                                rounded-2xl
+                                p-6
+                                backdrop-blur-sm">
+
+
+                        <p class="text-sm
+                                  font-medium
+                                  text-indigo-100">
+
+                            Next Class Today
+
+                        </p>
+
+
+                        {% if next_class %}
+
+
+                            <h2 class="text-2xl
+                                       font-bold
+                                       mt-3">
+
+                                {{ next_class.subject.subject_name }}
+
+                            </h2>
+
+
+                            <p class="text-indigo-100
+                                      mt-2">
+
+                                {{ next_class.time_slot.start_time|time:"h:i A" }}
+                                -
+                                {{ next_class.time_slot.end_time|time:"h:i A" }}
+
+                            </p>
+
+
+                            <div class="border-t
+                                        border-white/20
+                                        mt-5
+                                        pt-4
+                                        text-sm
+                                        text-indigo-100">
+
+                                <p>
+
+                                    {{ next_class.section.program.name }}
+
+                                </p>
+
+                                <p class="mt-1">
+
+                                    Semester
+                                    {{ next_class.section.semester }}
+
+                                    &nbsp;|&nbsp;
+
+                                    Section
+                                    {{ next_class.section.section_name }}
+
+                                </p>
+
+                            </div>
+
+
+                        {% else %}
+
+
+                            <h2 class="text-xl
+                                       font-bold
+                                       mt-3">
+
+                                No Upcoming Class
+
+                            </h2>
+
+
+                            <p class="text-indigo-100
+                                      text-sm
+                                      mt-2">
+
+                                There are no more classes
+                                scheduled for you today.
+
+                            </p>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 UNIQUE SUMMARY CARDS
+            =================================================== -->
+
+            <div class="grid
+                        grid-cols-1
+                        sm:grid-cols-2
+                        xl:grid-cols-4
+                        gap-5
+                        mb-8">
+
+
+                <!-- ==================================================
+                     TODAY'S CLASSES
+                =================================================== -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-lg
+                            p-6">
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                gap-5">
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Today's Classes
+
+                            </p>
+
+                            <p class="text-4xl
+                                      font-extrabold
+                                      text-indigo-700
+                                      mt-2">
+
+                                {{ today_classes }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="w-12
+                                    h-12
+                                    flex
+                                    items-center
+                                    justify-center
+                                    bg-indigo-50
+                                    text-indigo-700
+                                    rounded-xl">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     ELIGIBLE SUBJECTS
+                =================================================== -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-lg
+                            p-6">
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                gap-5">
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Eligible Subjects
+
+                            </p>
+
+                            <p class="text-4xl
+                                      font-extrabold
+                                      text-purple-700
+                                      mt-2">
+
+                                {{ eligible_subjects }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="w-12
+                                    h-12
+                                    flex
+                                    items-center
+                                    justify-center
+                                    bg-purple-50
+                                    text-purple-700
+                                    rounded-xl">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5A5.5 5.5 0 002 10.5V19a5.5 5.5 0 015.5-5.5c1.746 0 3.332.477 4.5 1.253m0-8.5C13.168 5.477 14.754 5 16.5 5a5.5 5.5 0 015.5 5.5V19a5.5 5.5 0 00-5.5-5.5c-1.746 0-3.332.477-4.5 1.253"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     ASSIGNED WEEKLY HOURS
+                =================================================== -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-lg
+                            p-6">
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                gap-5">
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Assigned Weekly Hours
+
+                            </p>
+
+                            <div class="flex
+                                        items-end
+                                        gap-2
+                                        mt-2">
+
+                                <p class="text-4xl
+                                          font-extrabold
+                                          text-blue-700">
+
+                                    {{ assigned_weekly_hours }}
+
+                                </p>
+
+                                <span class="text-sm
+                                             font-semibold
+                                             text-slate-400
+                                             mb-1">
+
+                                    hrs
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="w-12
+                                    h-12
+                                    flex
+                                    items-center
+                                    justify-center
+                                    bg-blue-50
+                                    text-blue-700
+                                    rounded-xl">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     REMAINING CAPACITY
+                =================================================== -->
+
+                <div class="bg-white
+                            border
+                            border-slate-200
+                            rounded-2xl
+                            shadow-lg
+                            p-6">
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                gap-5">
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-medium
+                                      text-slate-500">
+
+                                Remaining Capacity
+
+                            </p>
+
+                            <div class="flex
+                                        items-end
+                                        gap-2
+                                        mt-2">
+
+                                <p class="text-4xl
+                                          font-extrabold
+                                          {% if overload_hours %}
+                                              text-red-600
+                                          {% else %}
+                                              text-green-600
+                                          {% endif %}">
+
+                                    {{ remaining_hours }}
+
+                                </p>
+
+                                <span class="text-sm
+                                             font-semibold
+                                             text-slate-400
+                                             mb-1">
+
+                                    hrs
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="w-12
+                                    h-12
+                                    flex
+                                    items-center
+                                    justify-center
+                                    rounded-xl
+                                    {% if overload_hours %}
+                                        bg-red-50
+                                        text-red-600
+                                    {% else %}
+                                        bg-green-50
+                                        text-green-700
+                                    {% endif %}">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M5 13l4 4L19 7"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if overload_hours %}
+
+                        <p class="text-xs
+                                  text-red-600
+                                  font-medium
+                                  mt-3">
+
+                            Workload exceeds capacity by
+                            {{ overload_hours }} hours.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 QUICK ACCESS
+            =================================================== -->
+
+            <div class="grid
+                        grid-cols-1
+                        md:grid-cols-3
+                        gap-5
+                        mb-8">
+
+
+                <!-- ==================================================
+                     TIMETABLE
+                =================================================== -->
+
+                <a href="{% url 'teacher_timetable' %}"
+                   class="group
+                          bg-white
+                          border
+                          border-slate-200
+                          rounded-2xl
+                          shadow-lg
+                          p-6
+                          hover:border-blue-300
+                          hover:shadow-xl
+                          transition-all
+                          duration-300">
+
+                    <div class="flex
+                                items-start
+                                justify-between
+                                gap-4">
+
+                        <div>
+
+                            <h3 class="text-xl
+                                       font-bold
+                                       text-slate-900">
+
+                                My Timetable
+
+                            </h3>
+
+                            <p class="text-sm
+                                      text-slate-500
+                                      mt-2">
+
+                                View your complete weekly
+                                teaching schedule.
+
+                            </p>
+
+                        </div>
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-6 h-6
+                                    text-blue-600
+                                    flex-shrink-0"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M9 5l7 7-7 7"/>
+
+                        </svg>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================================
+                     SUBJECTS
+                =================================================== -->
+
+                <a href="{% url 'view_subjects' %}"
+                   class="group
+                          bg-white
+                          border
+                          border-slate-200
+                          rounded-2xl
+                          shadow-lg
+                          p-6
+                          hover:border-purple-300
+                          hover:shadow-xl
+                          transition-all
+                          duration-300">
+
+                    <div class="flex
+                                items-start
+                                justify-between
+                                gap-4">
+
+                        <div>
+
+                            <h3 class="text-xl
+                                       font-bold
+                                       text-slate-900">
+
+                                My Subjects
+
+                            </h3>
+
+                            <p class="text-sm
+                                      text-slate-500
+                                      mt-2">
+
+                                Review the subjects you are
+                                eligible to teach.
+
+                            </p>
+
+                        </div>
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-6 h-6
+                                    text-purple-600
+                                    flex-shrink-0"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M9 5l7 7-7 7"/>
+
+                        </svg>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================================
+                     PROFILE
+                =================================================== -->
+
+                <a href="{% url 'teacher_profile' %}"
+                   class="group
+                          bg-white
+                          border
+                          border-slate-200
+                          rounded-2xl
+                          shadow-lg
+                          p-6
+                          hover:border-indigo-300
+                          hover:shadow-xl
+                          transition-all
+                          duration-300">
+
+                    <div class="flex
+                                items-start
+                                justify-between
+                                gap-4">
+
+                        <div>
+
+                            <h3 class="text-xl
+                                       font-bold
+                                       text-slate-900">
+
+                                My Profile
+
+                            </h3>
+
+                            <p class="text-sm
+                                      text-slate-500
+                                      mt-2">
+
+                                View your account and
+                                professional information.
+
+                            </p>
+
+                        </div>
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-6 h-6
+                                    text-indigo-600
+                                    flex-shrink-0"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M9 5l7 7-7 7"/>
+
+                        </svg>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- ==================================================
+                 TODAY'S SCHEDULE
+            =================================================== -->
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-3xl
+                        shadow-xl
+                        overflow-hidden">
+
+
+                <!-- SCHEDULE HEADER -->
+
+                <div class="px-6
+                            md:px-8
+                            py-7
+                            border-b
+                            border-slate-200">
+
+                    <h2 class="text-2xl
+                               md:text-3xl
+                               font-bold
+                               text-slate-900">
+
+                        Today's Schedule
+
+                    </h2>
+
+                    <p class="text-slate-500
+                              mt-2">
+
+                        {{ today }}
+
+                        &nbsp;|&nbsp;
+
+                        {{ today_classes }}
+
+                        class{{ today_classes|pluralize }}
+                        scheduled
+
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================================
+                     TABLE
+                =================================================== -->
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full">
+
+
+                        <thead class="bg-slate-900
+                                      text-white">
+
+                            <tr>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Time
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Subject
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Role
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Program
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Semester
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Section
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Building
+
+                                </th>
+
+                                <th class="px-5 py-4
+                                           text-center
+                                           text-sm
+                                           font-semibold">
+
+                                    Room
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y
+                                      divide-slate-200">
+
+
+                            {% for tt in timetables %}
+
+
+                                <tr class="hover:bg-slate-50
+                                           transition">
+
+
+                                    <!-- TIME -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               whitespace-nowrap">
+
+                                        <p class="font-bold
+                                                  text-slate-900">
+
+                                            {{ tt.time_slot.start_time|time:"h:i A" }}
+
+                                        </p>
+
+                                        <p class="text-xs
+                                                  text-slate-500
+                                                  mt-1">
+
+                                            {{ tt.time_slot.end_time|time:"h:i A" }}
+
+                                        </p>
+
+                                    </td>
+
+
+                                    <!-- SUBJECT -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        <p class="font-bold
+                                                  text-slate-900">
+
+                                            {{ tt.subject.subject_name }}
+
+                                        </p>
+
+
+                                        {% if tt.subject.subject_type == "lab" %}
+
+                                            <span class="inline-flex
+                                                         mt-2
+                                                         bg-purple-100
+                                                         text-purple-700
+                                                         px-3
+                                                         py-1
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Laboratory
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="inline-flex
+                                                         mt-2
+                                                         bg-green-100
+                                                         text-green-700
+                                                         px-3
+                                                         py-1
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Theory
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- ROLE -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        {% if tt.teacher_id == teacher.id %}
+
+                                            <span class="inline-flex
+                                                         bg-blue-100
+                                                         text-blue-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Main Teacher
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="inline-flex
+                                                         bg-purple-100
+                                                         text-purple-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-full
+                                                         text-xs
+                                                         font-bold">
+
+                                                Assistant Teacher
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- PROGRAM -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700">
+
+                                        {{ tt.section.program.name }}
+
+                                    </td>
+
+
+                                    <!-- SEMESTER -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700
+                                               whitespace-nowrap">
+
+                                        Semester
+                                        {{ tt.section.semester }}
+
+                                    </td>
+
+
+                                    <!-- SECTION -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        <span class="inline-flex
+                                                     bg-slate-100
+                                                     text-slate-700
+                                                     px-3
+                                                     py-1.5
+                                                     rounded-lg
+                                                     font-semibold">
+
+                                            {{ tt.section.section_name }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- BUILDING -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center
+                                               text-slate-700
+                                               whitespace-nowrap">
+
+                                        {% if tt.room and tt.room.building %}
+
+                                            {{ tt.room.building.building_name }}
+
+                                            {% if tt.room.building.building_number %}
+
+                                                -
+                                                {{ tt.room.building.building_number }}
+
+                                            {% endif %}
+
+                                        {% else %}
+
+                                            Not Assigned
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- ROOM -->
+
+                                    <td class="px-5
+                                               py-5
+                                               text-center">
+
+                                        {% if tt.room %}
+
+                                            <span class="inline-flex
+                                                         bg-indigo-50
+                                                         text-indigo-700
+                                                         px-3
+                                                         py-1.5
+                                                         rounded-lg
+                                                         font-semibold">
+
+                                                {{ tt.room.room_number }}
+
+                                            </span>
+
+                                        {% else %}
+
+                                            Not Assigned
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% empty %}
+
+
+                                <tr>
+
+                                    <td colspan="8"
+                                        class="text-center
+                                               py-16
+                                               px-6">
+
+                                        <h3 class="text-xl
+                                                   font-bold
+                                                   text-slate-800">
+
+                                            No Classes Today
+
+                                        </h3>
+
+                                        <p class="text-slate-500
+                                                  mt-2">
+
+                                            You have no classes
+                                            scheduled for {{ today }}.
+
+                                        </p>
+
+                                    </td>
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ==================================================
+                 PROFILE NOT FOUND
+            =================================================== -->
+
+            <div class="max-w-2xl
+                        mx-auto
+                        bg-white
+                        border
+                        border-red-200
+                        rounded-3xl
+                        shadow-xl
+                        p-10
+                        text-center">
+
+
+                <div class="w-16
+                            h-16
+                            mx-auto
+                            bg-red-50
+                            border
+                            border-red-200
+                            rounded-full
+                            flex
+                            items-center
+                            justify-center">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-8 h-8 text-red-600"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+
+                    </svg>
+
+                </div>
+
+
+                <h1 class="text-3xl
+                           font-bold
+                           text-slate-900
+                           mt-6">
+
+                    Teacher Profile Not Found
+
                 </h1>
 
-                <p class="text-slate-500 mt-2">
-                    Welcome, {{ teacher.name }}
+
+                <p class="text-slate-500
+                          mt-3">
+
+                    Your login account is not linked
+                    with a teacher profile.
+                    Please contact the administrator.
+
                 </p>
 
             </div>
 
-            <div class="mt-4 md:mt-0">
 
-                <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">
-                    Department: {{ request.user.department }}
-                </span>
+        {% endif %}
 
-            </div>
-
-        </div>
-
-        <!-- Summary Cards -->
-
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-
-    <!-- Timetable -->
-
-    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
-
-        <div>
-    <h3 class="text-xl font-semibold text-slate-800 mb-3">
-        View Timetable
-    </h3>
-
-    <p class="text-slate-500 text-sm mb-4">
-        Check your teaching schedule.
-    </p>
-</div>
-
-<a href="{% url 'teacher_timetable' %}"
-   class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-
-    Open
-
-</a>
-</div>
-    <!-- Subjects -->
-
-    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
-
-        <div>
-            <h3 class="text-xl font-semibold text-slate-800 mb-3">
-                My Subjects
-            </h3>
-
-            <p class="text-slate-500 text-sm mb-4">
-                View assigned subjects.
-            </p>
-        </div>
-
-        <a href="{% url 'view_subjects' %}"
-           class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-
-            Open
-
-        </a>
-
-    </div>
-
-    <!-- Settings -->
-
-    <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
-
-        <div>
-            <h3 class="text-xl font-semibold text-slate-800 mb-3">
-                Profile Settings
-            </h3>
-
-            <p class="text-slate-500 text-sm mb-4">
-                Manage account settings.
-            </p>
-        </div>
-
-        <a href="{% url 'teacher_profile' %}"
-           class="inline-block text-center bg-slate-700 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition">
-
-            Open
-
-        </a>
 
     </div>
 
 </div>
-        <!-- Today's Schedule -->
 
-        <div class="bg-white shadow-xl rounded-2xl p-6 border-t-4 border-slate-700">
-
-            <h2 class="text-2xl font-semibold text-slate-800 mb-4">
-                Today's Schedule
-            </h2>
-
-            <div class="overflow-x-auto">
-
-                <table class="w-full border border-slate-200">
-
-                    <thead class="bg-slate-800 text-white">
-
-                        <tr>
-
-                            <th class="px-4 py-3 text-center">
-                                Day
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                Start Time
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                End Time
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                Subject
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                Semester
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                Section
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                                 Building
-                            </th>
-
-                            <th class="px-4 py-3 text-center">
-                               Room
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {% for tt in timetables %}
-
-                        <tr class="border-b hover:bg-slate-50 text-center">
-
-                            <td class="px-4 py-3">
-                                {{ tt.time_slot.day }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                                {{ tt.time_slot.start_time|time:"h:i A" }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                               {{ tt.time_slot.end_time|time:"h:i A" }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                                {{ tt.subject.subject_name }}-{{ tt.subject.subject_type |title }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                                {{ tt.section.semester }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                                {{ tt.section.section_name }}
-                            </td>
-                            <td class="px-4 py-3">
-                                {{tt.room.building.building_name}}-{{ tt.room.building.building_number }}
-                            </td>
-                            <td class="px-4 py-3">
-                                {{ tt.room.room_number }}
-                            </td>
-
-                    
-
-                        </tr>
-
-                        {% empty %}
-
-                        <tr>
-
-                            <td colspan="8" class="text-center py-6 text-slate-500">
-
-                                No classes scheduled today.
-
-                            </td>
-
-                        </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
 {% endblock %}
