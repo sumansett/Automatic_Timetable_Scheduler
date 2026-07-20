@@ -1,0 +1,2571 @@
+/* =========================================================
+   TIMETABLE SCHEDULER
+   CUSTOM DJANGO ADMIN DESIGN
+========================================================= */
+
+
+/* =========================================================
+   COLOR SYSTEM
+========================================================= */
+
+:root,
+html[data-theme="light"] {
+
+    /* Main pastel indigo */
+
+    --primary: #5b5bd6;
+    --secondary: #6969df;
+    --accent: #818cf8;
+
+    --primary-fg: #ffffff;
+
+
+    /* Body */
+
+    --body-fg: #263348;
+    --body-bg: #f6f8fc;
+
+    --body-quiet-color: #718096;
+    --body-medium-color: #526077;
+
+
+    /* Header */
+
+    --header-color: #ffffff;
+    --header-branding-color: #ffffff;
+    --header-bg: #5656c7;
+    --header-link-color: #ffffff;
+
+
+    /* Breadcrumb */
+
+    --breadcrumbs-fg: #4f46a5;
+    --breadcrumbs-link-fg: #4338a0;
+    --breadcrumbs-bg: #eef0ff;
+
+
+    /* Links */
+
+    --link-fg: #5252bd;
+    --link-hover-color: #3f3fa0;
+    --link-selected-fg: #4545a8;
+
+
+    /* Borders */
+
+    --hairline-color: #e5e9f2;
+    --border-color: #d6dce8;
+
+
+    /* Messages */
+
+    --error-fg: #b4233c;
+
+    --message-success-bg: #ebf8ef;
+    --message-warning-bg: #fff7e6;
+    --message-error-bg: #fff0f2;
+
+
+    /* Backgrounds */
+
+    --darkened-bg: #f0f3f8;
+    --selected-bg: #eeeeff;
+    --selected-row: #f1f1ff;
+
+
+    /* Buttons */
+
+    --button-fg: #ffffff;
+    --button-bg: #6262d9;
+    --button-hover-bg: #5050c2;
+
+    --default-button-bg: #5353bd;
+    --default-button-hover-bg: #42429c;
+
+    --close-button-bg: #7b8798;
+    --close-button-hover-bg: #626e7e;
+
+    --delete-button-bg: #dc6675;
+    --delete-button-hover-bg: #c94b5d;
+
+}
+
+
+/* =========================================================
+   GENERAL PAGE
+========================================================= */
+
+html,
+body {
+
+    background: #f6f8fc;
+
+}
+
+
+body {
+
+    color: #263348;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+}
+
+
+#container {
+
+    min-height: 100vh;
+
+}
+
+
+a {
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+/* =========================================================
+   TOP ADMIN HEADER
+========================================================= */
+
+#header {
+
+    min-height: 70px;
+
+    padding:
+        0 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5252b8 0%,
+            #6262d4 55%,
+            #7373df 100%
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 18px
+        rgba(
+            61,
+            61,
+            140,
+            0.15
+        );
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+#branding {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+#site-name {
+
+    margin: 0;
+
+}
+
+
+#site-name a {
+
+    display: flex;
+
+    flex-direction: column;
+
+    text-decoration: none;
+
+}
+
+
+.admin-brand-title {
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.3px;
+
+}
+
+
+.admin-brand-subtitle {
+
+    margin-top: 4px;
+
+    color: #e5e7ff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.3px;
+
+}
+
+
+/* =========================================================
+   USER TOOLS
+========================================================= */
+
+#user-tools {
+
+    color: #eeeefe;
+
+    font-size: 13px;
+
+}
+
+
+#user-tools a {
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    padding:
+        5px 7px;
+
+    border-radius: 6px;
+
+}
+
+
+#user-tools a:hover {
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.13
+        );
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   THEME TOGGLE
+========================================================= */
+
+.theme-toggle {
+
+    color: #ffffff !important;
+
+}
+
+
+.theme-toggle svg {
+
+    fill: #ffffff;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   BREADCRUMBS
+========================================================= */
+
+div.breadcrumbs {
+
+    padding:
+        12px 28px;
+
+    background: #eef0ff;
+
+    color: #5b5bab;
+
+    border-bottom:
+        1px solid #dde1f4;
+
+    font-size: 13px;
+
+}
+
+
+div.breadcrumbs a {
+
+    color: #4747a5;
+
+    font-weight: 700;
+
+}
+
+
+div.breadcrumbs a:hover {
+
+    color: #31318a;
+
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+#content {
+
+    padding: 28px;
+
+}
+
+
+#content-main {
+
+    width: 100%;
+
+}
+
+
+h1 {
+
+    margin-bottom: 24px;
+
+    color: #263348;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+}
+
+
+h2 {
+
+    color: #334155;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   MODULES
+========================================================= */
+
+.module {
+
+    margin-bottom: 22px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e2e7f0;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(
+            44,
+            62,
+            80,
+            0.05
+        );
+
+}
+
+
+/* =========================================================
+   MODULE HEADINGS
+   SOFT PASTEL
+========================================================= */
+
+.module h2,
+.module caption,
+.inline-group h2 {
+
+    margin: 0;
+
+    padding:
+        13px 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e9e9ff,
+            #f0efff
+        ) !important;
+
+    color: #3f4670 !important;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.2px;
+
+}
+
+
+/* Make caption links clearly visible */
+
+.module caption a,
+.module caption a.section,
+.module h2 a {
+
+    color: #3f4670 !important;
+
+    font-weight: 800 !important;
+
+}
+
+
+.module caption a:hover,
+.module h2 a:hover {
+
+    color: #4f46b7 !important;
+
+}
+
+
+/* =========================================================
+   ADMIN DASHBOARD
+========================================================= */
+
+.dashboard #content {
+
+    max-width: 1500px;
+
+    margin:
+        0 auto;
+
+}
+
+
+.dashboard .module {
+
+    border-radius: 12px;
+
+}
+
+
+.dashboard .module table {
+
+    width: 100%;
+
+}
+
+
+.dashboard .module table th {
+
+    font-weight: 700;
+
+}
+
+
+.dashboard .module table th a {
+
+    color: #334155;
+
+    font-weight: 700;
+
+}
+
+
+.dashboard .module table td a {
+
+    color: #5555bb;
+
+    font-weight: 600;
+
+}
+
+
+.dashboard .module table tr {
+
+    border-bottom:
+        1px solid #e8ecf3;
+
+}
+
+
+.dashboard .module table tr:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.dashboard .module table tr:hover {
+
+    background: #f7f7ff;
+
+}
+
+
+/* =========================================================
+   NAVIGATION SIDEBAR
+========================================================= */
+
+#nav-sidebar {
+
+    background: #ffffff;
+
+    border-right:
+        1px solid #e1e6ef;
+
+}
+
+
+#nav-sidebar .module {
+
+    margin-bottom: 8px;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   SIDEBAR APP HEADINGS
+   FIXES YOUR SCREENSHOT ISSUE
+========================================================= */
+
+#nav-sidebar .module caption {
+
+    padding:
+        13px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7e8ff,
+            #efeeff
+        ) !important;
+
+    border-top:
+        1px solid #dde1f3;
+
+    border-bottom:
+        1px solid #dde1f3;
+
+}
+
+
+#nav-sidebar .module caption a,
+#nav-sidebar caption a.section {
+
+    color: #3e466f !important;
+
+    font-size: 13px;
+
+    font-weight: 800 !important;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* Sidebar rows */
+
+#nav-sidebar .module table tr {
+
+    background: #ffffff;
+
+    border-bottom:
+        1px solid #e8ecf2;
+
+}
+
+
+#nav-sidebar .module table tr:nth-child(even) {
+
+    background: #f8fafc;
+
+}
+
+
+#nav-sidebar .module table tr:hover {
+
+    background: #f0f1ff;
+
+}
+
+
+#nav-sidebar .module table th {
+
+    padding:
+        11px 20px;
+
+}
+
+
+#nav-sidebar .module table td {
+
+    padding:
+        11px 12px;
+
+}
+
+
+#nav-sidebar a {
+
+    color: #344054;
+
+    font-weight: 600;
+
+}
+
+
+#nav-sidebar a:hover {
+
+    color: #5050bd;
+
+}
+
+
+#nav-sidebar .current-model {
+
+    background: #ededff !important;
+
+}
+
+
+#nav-sidebar .current-model a {
+
+    color: #4848ad;
+
+    font-weight: 800;
+
+}
+
+
+/* Add button */
+
+#nav-sidebar .addlink {
+
+    color: #558a43 !important;
+
+}
+
+
+/* Change button */
+
+#nav-sidebar .changelink {
+
+    color: #5555b8 !important;
+
+}
+
+
+/* =========================================================
+   NAV SIDEBAR FILTER
+========================================================= */
+
+#nav-filter {
+
+    margin:
+        10px 10px 12px;
+
+    padding:
+        9px 11px;
+
+    width:
+        calc(
+            100% - 20px
+        );
+
+    box-sizing:
+        border-box;
+
+    border:
+        1px solid #d4dbea;
+
+    border-radius: 8px;
+
+    background: #fafbfe;
+
+    color: #334155;
+
+}
+
+
+#nav-filter:focus {
+
+    border-color: #8888df;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            99,
+            102,
+            241,
+            0.12
+        );
+
+}
+
+
+/* =========================================================
+   CHANGE LIST
+========================================================= */
+
+#changelist {
+
+    background: transparent;
+
+}
+
+
+#changelist .results {
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e6ef;
+
+    border-radius: 12px;
+
+}
+
+
+#result_list {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+/* Table header */
+
+#result_list thead th {
+
+    padding:
+        12px 10px;
+
+    background: #e8e9fb;
+
+    color: #3d4668;
+
+    border-bottom:
+        1px solid #d8ddec;
+
+}
+
+
+#result_list thead th a {
+
+    color: #3d4668;
+
+    font-weight: 800;
+
+}
+
+
+#result_list thead th.sorted {
+
+    background: #dfe1f8;
+
+}
+
+
+/* Rows */
+
+#result_list tbody tr {
+
+    transition:
+        background-color 0.15s ease;
+
+}
+
+
+#result_list tbody tr:nth-child(even) {
+
+    background: #f8fafc;
+
+}
+
+
+#result_list tbody tr:hover {
+
+    background: #f0f1ff;
+
+}
+
+
+#result_list tbody td,
+#result_list tbody th {
+
+    padding:
+        12px 10px;
+
+    border-bottom:
+        1px solid #e5e9f0;
+
+}
+
+
+/* =========================================================
+   SEARCH BAR
+========================================================= */
+
+#toolbar {
+
+    margin-bottom: 16px;
+
+    padding: 12px;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e6ef;
+
+    border-radius: 12px;
+
+}
+
+
+#toolbar form input[type="text"] {
+
+    min-height: 40px;
+
+    padding:
+        8px 12px;
+
+    background: #fafbfe;
+
+    border:
+        1px solid #d4dae7;
+
+    border-radius: 8px;
+
+}
+
+
+#toolbar form input[type="text"]:focus {
+
+    border-color: #8585dd;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            99,
+            102,
+            241,
+            0.12
+        );
+
+}
+
+
+/* =========================================================
+   CHANGE LIST FILTER SIDEBAR
+========================================================= */
+
+#changelist-filter {
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e6ef;
+
+    border-radius: 12px;
+
+}
+
+
+#changelist-filter h2 {
+
+    padding:
+        13px 16px;
+
+    background: #e8e9fb;
+
+    color: #3f466c;
+
+    font-weight: 800;
+
+}
+
+
+#changelist-filter h3 {
+
+    padding:
+        12px 15px 6px;
+
+    color: #475569;
+
+    font-weight: 700;
+
+}
+
+
+#changelist-filter li.selected a {
+
+    color: #5050b5;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   FIELDSETS
+========================================================= */
+
+fieldset.module {
+
+    margin-bottom: 22px;
+
+}
+
+
+fieldset.module > h2 {
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7e9fb,
+            #f0efff
+        ) !important;
+
+    color: #3f466c !important;
+
+}
+
+
+fieldset .description {
+
+    padding:
+        12px 16px;
+
+    background: #f4f5ff;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   FORM ROWS
+========================================================= */
+
+.form-row {
+
+    padding:
+        16px 14px;
+
+    border-bottom:
+        1px solid #e8ecf2;
+
+}
+
+
+.form-row:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.aligned label {
+
+    padding-top: 8px;
+
+    color: #3e4a5e;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   FORM CONTROLS
+========================================================= */
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="time"],
+input[type="date"],
+select,
+textarea {
+
+    min-height: 42px;
+
+    padding:
+        9px 12px;
+
+    background: #ffffff;
+
+    color: #263348;
+
+    border:
+        1px solid #cfd7e5;
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+textarea {
+
+    min-height: 100px;
+
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline: none;
+
+    border-color: #8484de;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            99,
+            102,
+            241,
+            0.13
+        );
+
+}
+
+
+/* =========================================================
+   READ-ONLY
+========================================================= */
+
+.readonly,
+input[readonly] {
+
+    background: #f1f4f8;
+
+    color: #64748b;
+
+}
+
+
+/* =========================================================
+   CHECKBOX SUBJECT / DEPARTMENT LISTS
+========================================================= */
+
+ul[id$="_subjects"],
+ul[id$="_departments"] {
+
+    max-height: 340px;
+
+    overflow-y: auto;
+
+    padding: 12px;
+
+    background: #fafbfe;
+
+    border:
+        1px solid #d8deea;
+
+    border-radius: 10px;
+
+}
+
+
+ul[id$="_subjects"] li,
+ul[id$="_departments"] li {
+
+    padding:
+        7px 8px;
+
+    border-radius: 6px;
+
+}
+
+
+ul[id$="_subjects"] li:hover,
+ul[id$="_departments"] li:hover {
+
+    background: #eeeeff;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+
+    min-height: 40px;
+
+    padding:
+        10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #6262d5;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+
+}
+
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+
+    background: #5050bb;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 10px
+        rgba(
+            80,
+            80,
+            180,
+            0.18
+        );
+
+}
+
+
+.submit-row input.default {
+
+    background: #5353bd;
+
+}
+
+
+.submit-row input.default:hover {
+
+    background: #42429f;
+
+}
+
+
+/* Delete */
+
+.deletelink,
+.deletelink-box a {
+
+    background: #dc6675 !important;
+
+    color: #ffffff !important;
+
+    border-radius: 8px;
+
+}
+
+
+.deletelink:hover,
+.deletelink-box a:hover {
+
+    background: #c74f60 !important;
+
+}
+
+
+/* =========================================================
+   SUBMIT ROW
+========================================================= */
+
+.submit-row {
+
+    padding: 14px;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e6ef;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 3px 10px
+        rgba(
+            15,
+            23,
+            42,
+            0.04
+        );
+
+}
+
+
+/* =========================================================
+   OBJECT TOOLS
+========================================================= */
+
+.object-tools a {
+
+    background: #6262d5;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+}
+
+
+.object-tools a:hover {
+
+    background: #5050b8;
+
+}
+
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.messagelist {
+
+    padding:
+        12px 28px 0;
+
+}
+
+
+.messagelist li {
+
+    padding:
+        13px 16px;
+
+    border:
+        1px solid transparent;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+}
+
+
+.messagelist li.success {
+
+    background: #edf9f0;
+
+    color: #287243;
+
+    border-color: #ccebd5;
+
+}
+
+
+.messagelist li.warning {
+
+    background: #fff8e8;
+
+    color: #8a6522;
+
+    border-color: #f3e0ae;
+
+}
+
+
+.messagelist li.error {
+
+    background: #fff0f2;
+
+    color: #a83c4c;
+
+    border-color: #f2ccd2;
+
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.paginator {
+
+    margin-top: 18px;
+
+    padding: 14px;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e6ef;
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+
+body.login {
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        radial-gradient(
+            circle at top right,
+            rgba(
+                199,
+                210,
+                254,
+                0.65
+            ),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            rgba(
+                221,
+                214,
+                254,
+                0.65
+            ),
+            transparent 38%
+        ),
+
+        linear-gradient(
+            135deg,
+            #eef2ff 0%,
+            #f7f7ff 50%,
+            #f0f5ff 100%
+        );
+
+}
+
+
+/* Login card */
+
+.login #container {
+
+    min-height: 0 !important;
+
+    width:
+        min(
+            430px,
+            calc(
+                100% - 32px
+            )
+        );
+
+    margin: 40px auto;
+
+    background: #ffffff;
+
+    border:
+        1px solid
+        rgba(
+            203,
+            210,
+            230,
+            0.75
+        );
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px
+        rgba(
+            65,
+            70,
+            120,
+            0.16
+        );
+
+}
+
+
+/* Login header */
+
+.login #header {
+
+    min-height: auto;
+
+    padding:
+        25px 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b5bc7,
+            #7777df
+        );
+
+    box-shadow: none;
+
+}
+
+
+.login #branding {
+
+    width: 100%;
+
+    justify-content: center;
+
+}
+
+
+.login #site-name a {
+
+    align-items: center;
+
+}
+
+
+.login .admin-brand-title {
+
+    font-size: 25px;
+
+    color: #ffffff;
+
+}
+
+
+.login .admin-brand-subtitle {
+
+    margin-top: 5px;
+
+    color: #e6e7ff;
+
+}
+
+
+/* Remove unnecessary large areas */
+
+.login #main {
+
+    min-height: 0 !important;
+
+}
+
+
+.login #content {
+
+    min-height: 0 !important;
+
+    padding:
+        30px 28px 32px;
+
+}
+
+
+.login #content-main {
+
+    width: 100%;
+
+}
+
+
+/* Login form */
+
+.login form {
+
+    margin: 0;
+
+}
+
+
+.login .form-row {
+
+    padding:
+        8px 0;
+
+    border: none;
+
+}
+
+
+.login .form-row label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #3b465b;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.login input[type="text"],
+.login input[type="password"] {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding:
+        10px 12px;
+
+    background: #fbfcfe;
+
+    border:
+        1px solid #cdd5e3;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+}
+
+
+.login input[type="text"]:focus,
+.login input[type="password"]:focus {
+
+    background: #ffffff;
+
+    border-color: #8585dd;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            99,
+            102,
+            241,
+            0.13
+        );
+
+}
+
+
+/* Login button */
+
+.login .submit-row {
+
+    margin-top: 12px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+.login .submit-row input {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    margin: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6262d5,
+            #7474df
+        );
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+
+.login .submit-row input:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #5151bb,
+            #6262cf
+        );
+
+}
+
+
+/* Hide breadcrumb on login */
+
+.login .breadcrumbs {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+html[data-theme="dark"] {
+
+    --primary: #8b8be8;
+    --secondary: #7777d7;
+
+    --body-fg: #e5e7eb;
+    --body-bg: #171923;
+
+    --header-bg: #393986;
+
+    --darkened-bg: #202331;
+    --selected-bg: #2d3044;
+
+    --border-color: #394050;
+
+}
+
+
+html[data-theme="dark"] body:not(.login) {
+
+    background: #171923;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar {
+
+    background: #1e2230;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar .module caption {
+
+    background: #2b2f45 !important;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar .module caption a {
+
+    color: #d9dcff !important;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar .module table tr {
+
+    background: #1e2230;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar .module table tr:nth-child(even) {
+
+    background: #222635;
+
+}
+
+
+html[data-theme="dark"] #nav-sidebar a {
+
+    color: #d5d9e5;
+
+}
+
+
+html[data-theme="dark"] .module {
+
+    background: #1e2230;
+
+    border-color: #343a4a;
+
+}
+
+
+html[data-theme="dark"] .module h2,
+html[data-theme="dark"] .module caption {
+
+    background: #2b2f45 !important;
+
+    color: #d9dcff !important;
+
+}
+
+
+html[data-theme="dark"] .module caption a {
+
+    color: #d9dcff !important;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media
+(
+    max-width: 1024px
+) {
+
+    #header {
+
+        padding:
+            12px 18px;
+
+    }
+
+
+    #content {
+
+        padding: 20px;
+
+    }
+
+
+    .admin-brand-title {
+
+        font-size: 20px;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media
+(
+    max-width: 767px
+) {
+
+    #header {
+
+        min-height: auto;
+
+        padding:
+            14px 16px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+
+    #user-tools {
+
+        width: 100%;
+
+        text-align: left;
+
+    }
+
+
+    div.breadcrumbs {
+
+        padding:
+            10px 16px;
+
+    }
+
+
+    #content {
+
+        padding: 16px;
+
+    }
+
+
+    h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .module {
+
+        border-radius: 10px;
+
+    }
+
+
+    .aligned .form-row {
+
+        display: block;
+
+    }
+
+
+    .aligned label {
+
+        width: auto;
+
+        display: block;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="url"],
+    input[type="time"],
+    input[type="date"],
+    select,
+    textarea {
+
+        width: 100%;
+
+        max-width: 100%;
+
+    }
+
+
+    .submit-row {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+
+    .submit-row input,
+    .submit-row a {
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+        text-align: center;
+
+    }
+
+
+    .object-tools {
+
+        float: none;
+
+        margin:
+            0 0 16px;
+
+    }
+
+
+    .object-tools li {
+
+        display: block;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .object-tools a {
+
+        display: block;
+
+        text-align: center;
+
+    }
+
+
+    .messagelist {
+
+        padding:
+            10px 16px 0;
+
+    }
+
+
+    /* LOGIN MOBILE */
+
+    body.login {
+
+        align-items: flex-start;
+
+        padding-top: 35px;
+
+    }
+
+
+    .login #container {
+
+        width:
+            calc(
+                100% - 28px
+            );
+
+        margin:
+            0 auto;
+
+        border-radius: 14px;
+
+    }
+
+
+    .login #header {
+
+        padding:
+            22px 16px;
+
+    }
+
+
+    .login .admin-brand-title {
+
+        font-size: 21px;
+
+    }
+
+
+    .login #content {
+
+        padding:
+            24px 20px 26px;
+
+    }
+
+}
+/* =========================================================
+   USER CHANGE PAGE - PASSWORD RESET BUTTON
+========================================================= */
+
+/* Password field row */
+.field-password .readonly {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* Password hash information */
+.field-password .readonly > div:first-child {
+    margin-bottom: 12px;
+}
+
+
+/* Reset Password button */
+.field-password .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 36px;
+
+    margin-top: 10px;
+    margin-bottom: 8px;
+
+    padding: 8px 16px;
+
+    background: #6969d8;
+    color: #ffffff !important;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 2px 6px
+        rgba(80, 80, 170, 0.15);
+}
+
+
+.field-password .button:hover {
+    background: #5757c4;
+    color: #ffffff !important;
+}
+
+
+/* Help text below password */
+.field-password .help,
+.field-password .helptext,
+.field-password p {
+    margin-top: 8px;
+
+    color: #718096;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .field-password .button {
+        width: auto;
+        max-width: 100%;
+    }
+
+}
+/* =========================================================
+   ADMIN FORM SECTIONS / FIELDSETS
+   Personal Info, Permissions, Important Dates, etc.
+========================================================= */
+
+fieldset.module,
+fieldset.module.aligned {
+
+    margin: 0 0 24px 0 !important;
+
+    padding: 0 !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e1e6ef !important;
+
+    border-radius: 12px !important;
+
+    overflow: hidden !important;
+
+    box-shadow:
+        0 3px 12px
+        rgba(30, 41, 59, 0.045) !important;
+
+}
+
+
+/* =========================================================
+   FIELDSET TITLE
+========================================================= */
+
+fieldset.module > h2,
+fieldset.module.aligned > h2 {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+
+    padding: 13px 16px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0f1ff,
+            #f5f5ff
+        ) !important;
+
+    color: #404968 !important;
+
+    border: none !important;
+
+    border-bottom:
+        1px solid #e1e4f2 !important;
+
+    border-radius: 0 !important;
+
+    outline: none !important;
+
+    box-shadow: none !important;
+
+    font-size: 14px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+
+}
+
+
+/* Remove blue borders that may come from Django styles */
+fieldset.module h2,
+fieldset.module h2:first-child,
+fieldset.module h2:last-child {
+
+    border-top: none !important;
+
+    border-left: none !important;
+
+    border-right: none !important;
+
+}
+
+
+/* =========================================================
+   FORM ROWS INSIDE EACH SECTION
+========================================================= */
+
+fieldset.module .form-row {
+
+    margin: 0 !important;
+
+    padding: 16px 18px !important;
+
+    background: #ffffff !important;
+
+    border: none !important;
+
+    border-bottom:
+        1px solid #edf0f5 !important;
+
+}
+
+
+/* Remove border from last field */
+fieldset.module .form-row:last-child {
+
+    border-bottom: none !important;
+
+}
+
+
+/* Soft hover effect */
+fieldset.module .form-row:hover {
+
+    background: #fbfcff !important;
+
+}
+
+
+/* =========================================================
+   FIELDSET DESCRIPTION
+========================================================= */
+
+fieldset.module .description {
+
+    margin: 0 !important;
+
+    padding: 11px 16px !important;
+
+    background: #f8f8ff !important;
+
+    color: #667085 !important;
+
+    border-bottom:
+        1px solid #e8eaf3 !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.6 !important;
+
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+fieldset.module .form-row label {
+
+    color: #344054 !important;
+
+    font-weight: 700 !important;
+
+}
+
+
+/* =========================================================
+   COLLAPSIBLE FIELDSETS
+========================================================= */
+
+fieldset.module.collapse {
+
+    border:
+        1px solid #e1e6ef !important;
+
+}
+
+
+fieldset.module.collapse h2 {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0f1ff,
+            #f5f5ff
+        ) !important;
+
+    border-bottom:
+        1px solid #e1e4f2 !important;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    fieldset.module,
+    fieldset.module.aligned {
+
+        margin-bottom: 18px !important;
+
+        border-radius: 10px !important;
+
+    }
+
+
+    fieldset.module > h2,
+    fieldset.module.aligned > h2 {
+
+        padding: 12px 14px !important;
+
+        font-size: 13px !important;
+
+    }
+
+
+    fieldset.module .form-row {
+
+        padding: 14px !important;
+
+    }
+
+}
+/* =========================================================
+   FINAL ADMIN CHANGELIST RESPONSIVE FIX
+   Table + Filter + Horizontal Scroll
+========================================================= */
+
+
+/* Entire changelist area */
+#changelist {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+
+/* Container holding table and filter */
+#changelist .changelist-form-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+
+/* Main form */
+#changelist-form {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   TABLE SCROLL AREA
+========================================================= */
+
+#changelist .results {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+
+    -webkit-overflow-scrolling: touch;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Table should become scrollable when it is too wide */
+#result_list {
+    width: max-content !important;
+    min-width: 100% !important;
+
+    border-collapse: collapse;
+}
+
+
+/* Table cells */
+#result_list th,
+#result_list td {
+    box-sizing: border-box;
+    vertical-align: top;
+}
+
+
+/* Keep column headings in one line */
+#result_list thead th {
+    white-space: nowrap;
+}
+
+
+/* Allow normal table content to wrap */
+#result_list tbody td,
+#result_list tbody th {
+    white-space: normal;
+}
+
+
+/* =========================================================
+   DESKTOP
+   Table on left, filter on right
+========================================================= */
+
+@media (min-width: 1101px) {
+
+    #changelist.filtered .changelist-form-container {
+
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            285px !important;
+
+        gap: 22px !important;
+
+        align-items: start !important;
+    }
+
+
+    #changelist.filtered #changelist-form {
+
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        max-width: 100% !important;
+
+        grid-column: 1 !important;
+    }
+
+
+    #changelist.filtered #changelist-filter {
+
+        position: static !important;
+
+        width: 285px !important;
+
+        min-width: 285px !important;
+
+        max-width: 285px !important;
+
+        margin: 0 !important;
+
+        grid-column: 2 !important;
+
+        box-sizing: border-box !important;
+    }
+
+
+    #changelist.filtered .results {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow-x: auto !important;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+   Filter moves below table
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    #changelist.filtered .changelist-form-container {
+
+        display: block !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+    }
+
+
+    #changelist.filtered #changelist-form {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+    }
+
+
+    #changelist-filter {
+
+        position: static !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin:
+            20px 0 0 0 !important;
+
+        box-sizing: border-box !important;
+    }
+
+
+    #changelist .results {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow-x: auto !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    #content {
+
+        max-width: 100% !important;
+
+        overflow-x: hidden;
+    }
+
+
+    #changelist,
+    #changelist-form,
+    #changelist .changelist-form-container {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+    }
+
+
+    #changelist .results {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow-x: auto !important;
+    }
+
+
+    /* Force large admin tables to scroll horizontally */
+    #result_list {
+
+        min-width: 950px !important;
+    }
+
+
+    #changelist-filter {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+    }
+
+}

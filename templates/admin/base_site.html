@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+
+{% block title %}
+
+    {% if subtitle %}
+        {{ subtitle }} |
+    {% endif %}
+
+    {{ title }} | Timetable Scheduler Admin
+
+{% endblock %}
+
+
+{% block extrastyle %}
+
+    {{ block.super }}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'admin/css/custom_admin.css' %}"
+    >
+
+{% endblock %}
+
+
+{% block branding %}
+
+    <div id="site-name">
+
+        <a href="{% url 'admin:index' %}">
+
+            <span class="admin-brand-title">
+                Timetable Scheduler
+            </span>
+
+            <span class="admin-brand-subtitle">
+                Administration Panel
+            </span>
+
+        </a>
+
+    </div>
+
+{% endblock %}
+
+
+{% block nav-global %}
+{% endblock %}
